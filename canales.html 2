@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de Canales - NubaraPlay Admin</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+  <style>
+    .content-header h1 { font-size: 1.5rem; }
+    .form-card { background: #343a40; border-radius: 8px; padding: 20px; color: #fff; }
+    .form-card label { color: #ced4da; font-weight: 600; margin-bottom: 5px; display: block; }
+    .form-card input, .form-card select { 
+      background: #2c3136; border: 1px solid #4b545c; color: #fff; 
+      border-radius: 4px; padding: 10px; width: 100%; margin-bottom: 15px;
+    }
+    .form-card input:focus { border-color: #17a2b8; outline: none; }
+    .btn-guardar { background: #28a745; color: #fff; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; }
+    .btn-guardar:hover { background: #218838; }
+    .btn-limpiar { background: #6c757d; color: #fff; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .btn-importar { background: #ffc107; color: #212529; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .btn-importar:hover { background: #e0a800; }
+    .table-card { background: #fff; border-radius: 8px; overflow: hidden; }
+    .table-card-header { background: #4a6fa5; color: #fff; padding: 15px 20px; font-weight: bold; }
+    .table td { vertical-align: middle; }
+    .table img { width: 50px; height: 50px; object-fit: contain; background: #000; border-radius: 4px; padding: 3px; }
+    .badge-categoria { background: #17a2b8; color: #fff; padding: 5px 10px; border-radius: 12px; font-size: 12px; }
+    .btn-accion { padding: 6px 10px; margin: 0 2px; border-radius: 4px; border: none; cursor: pointer; }
+    .btn-editar { background: #4a6fa5; color: #fff; }
+    .btn-eliminar { background: #dc3545; color: #fff; }
+    .nav-tabs .nav-link { color: #495057; }
+    .nav-tabs .nav-link.active { background: #ffc107; color: #212529; font-weight: bold; }
+    .tab-content { padding: 20px 0; }
+    #fileStatus, #urlStatus { margin-top: 10px; }
+  </style>
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <a href="#" class="navbar-brand"><span class="brand-text font-weight-bold">📺 NubaraPlay Admin</span></a>
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a class="nav-link" href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Web</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="cerrarSesionAdmin()"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+    </ul>
+  </nav>
+
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <a href="admin.html" class="brand-link"><span class="brand-text font-weight-light">Panel Admin</span></a>
+    <div class="sidebar">
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+          <li class="nav-item"><a href="admin.html" class="nav-link"><i class="nav-icon fas fa-chart-line"></i><p>Dashboard</p></a></li>
+          <li class="nav-item"><a href="canales.html" class="nav-link active"><i class="nav-icon fas fa-tv"></i><p>Canales TV</p></a></li>
+          <li class="nav-item"><a href="peliculas.html" class="nav-link"><i class="nav-icon fas fa-film"></i><p>Películas</p></a></li>
+          <li class="nav-item"><a href="agenda.html" class="nav-link"><i class="nav-icon fas fa-calendar-alt"></i><p>Agenda</p></a></li>
+          <li class="nav-item"><a href="usuarios.html" class="nav-link"><i class="nav-icon fas fa-users"></i><p>Usuarios</p></a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="content-wrapper">
+    <div class="content-header">
+      <div class="container-fluid">
+        <h1 class="m-0"><i class="fas fa-tv"></i> Gestión de Canales de TV</h1>
+      </div>
+    </div>
+
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          
+          <!-- FORMULARIO IZQUIERDO -->
+          <div class="col-md-4">
+            <div class="form-card">
+              <h4 style="margin-bottom:20px; color:#ffc107;"><i class="fas fa-plus-circle"></i> Agregar Canal</h4>
+              
+              <label><i class="fas fa-tv"></i> Nombre del Canal</label>
+              <input type="text" id="inputNombre" placeholder="Ej: TUDN, ESPN, CNN">
+              
+              <label><i class="fas fa-image"></i> URL del Logo</label>
+              <input type="url" id="inputLogo" placeholder="https://...">
+              
+              <label><i class="fas fa-link"></i> URL del Stream</label>
+              <input type="url" id="inputUrl" placeholder="https://... (m3u8, php, embed)">
+              
+              <label><i class="fas fa-folder"></i> Categoría</label>
+              <input type="text" id="inputCategoria" placeholder="Ej: Deportes, Noticias, Cine..." list="listaCategorias">
+              <datalist id="listaCategorias">
+                <option value="Deportes">
+                <option value="Noticias">
+                <option value="Cine">
+                <option value="Entretenimiento">
+                <option value="Infantil">
+                <option value="Música">
+                <option value="Variedades">
+              </datalist>
+              <small style="color:#adb5bd; font-size:11px;">Puedes escribir cualquier nombre de categoría nuevo.</small>
+              
+              <button class="btn-guardar" onclick="guardarCanal()">
+                <i class="fas fa-save"></i> Guardar
+              </button>
+              <button class="btn-limpiar" onclick="limpiarFormulario()">
+                <i class="fas fa-eraser"></i> Limpiar
+              </button>
+              <button class="btn-importar" data-toggle="modal" data-target="#modalImportarJSON">
+                <i class="fas fa-file-import"></i> Importar Lista JSON
+              </button>
+            </div>
+          </div>
+
+          <!-- TABLA DERECHA -->
+          <div class="col-md-8">
+            <div class="table-card">
+              <div class="table-card-header">
+                <i class="fas fa-list"></i> Canales Existentes (<span id="totalCanales">0</span>)
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0">
+                    <thead class="thead-light">
+                      <tr>
+                        <th>Logo</th>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodyCanales">
+                      <tr><td colspan="4" class="text-center text-muted">Cargando canales...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="main-footer">
+    <strong>NubaraPlay</strong> - Panel de Administración
+  </footer>
+</div>
+
+<!-- MODAL IMPORTAR JSON -->
+<div class="modal fade" id="modalImportarJSON" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-warning">
+        <h5 class="modal-title"><i class="fas fa-file-import"></i> Importar Canales desde JSON</h5>
+        <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+      </div>
+      <div class="modal-body">
+        
+        <ul class="nav nav-tabs" id="tabsImportar" role="tablist">
+          <li class="nav-item">
+            <a class="nav-link active" id="tab-local-tab" data-toggle="tab" href="#tab-local" role="tab">
+              <i class="fas fa-folder-open"></i> Archivo Local
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="tab-remote-tab" data-toggle="tab" href="#tab-remote" role="tab">
+              <i class="fas fa-globe"></i> URL Remota
+            </a>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          
+          <!-- TAB 1: Archivo Local -->
+          <div class="tab-pane fade show active" id="tab-local" role="tabpanel">
+            <p class="text-muted">Selecciona un archivo <code>.json</code> desde tu computadora.</p>
+            <div class="form-group">
+              <input type="file" id="fileInput" class="form-control-file" accept=".json,application/json">
+            </div>
+            <div id="fileStatus" class="alert" style="display:none;"></div>
+            <pre style="background:#f4f4f4; padding:10px; border-radius:5px; font-size:11px;">
+Ejemplo de formato:
+[
+  {"nombre":"ESPN","url":"https://...stream.m3u8","categoria":"Deportes","logo":"https://...logo.png"},
+  {"nombre":"CNN","url":"https://...player.php","categoria":"Noticias","logo":"https://...logo.png"}
+]
+            </pre>
+          </div>
+
+          <!-- TAB 2: URL Remota -->
+          <div class="tab-pane fade" id="tab-remote" role="tabpanel">
+            <p class="text-muted">Ingresa la URL donde está alojado tu archivo JSON.</p>
+            <div class="form-group">
+              <label>URL del JSON</label>
+              <input type="url" id="urlInput" class="form-control" placeholder="https://tuservidor.com/lista.json">
+            </div>
+            <div id="urlStatus" class="alert" style="display:none;"></div>
+            <button type="button" class="btn btn-primary" onclick="descargarJSON()">
+              <i class="fas fa-download"></i> Descargar y Previsualizar
+            </button>
+            <div class="mt-3">
+              <label>Vista previa del JSON descargado:</label>
+              <textarea id="urlPreview" class="form-control" rows="8" readonly style="background:#f4f4f4; font-size:11px;"></textarea>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-warning" onclick="procesarEImportar()">
+          <i class="fas fa-upload"></i> Importar a Firebase
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+<script>
+  // ✅ Verificar sesión admin
+  function verificarAdmin() {
+    const admin = localStorage.getItem('nubaraPlayAdmin');
+    if (!admin) { window.location.href = 'login.html'; }
+  }
+  verificarAdmin();
+
+  function cerrarSesionAdmin() {
+    localStorage.removeItem('nubaraPlayAdmin');
+    window.location.href = 'login.html';
+  }
+
+  // ✅ Configuración Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
+    authDomain: "nubaraplay.firebaseapp.com",
+    projectId: "nubaraplay",
+    storageBucket: "nubaraplay.firebasestorage.app",
+    messagingSenderId: "873822057409",
+    appId: "1:873822057409:web:f854a974f457eedd0c7540"
+  };
+  
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  // ✅ Cargar canales en tiempo real
+  db.collection("canales").onSnapshot((snapshot) => {
+    const tbody = document.getElementById('tbodyCanales');
+    document.getElementById('totalCanales').textContent = snapshot.size;
+    
+    if (snapshot.empty) {
+      tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">No hay canales registrados</td></tr>';
+      return;
+    }
+
+    let html = '';
+    snapshot.forEach((doc) => {
+      const c = doc.data();
+      const logo = c.logo || 'https://via.placeholder.com/50x50/181818/808080?text=TV';
+      html += `
+        <tr>
+          <td><img src="${logo}" alt="${c.nombre}" onerror="this.src='https://via.placeholder.com/50x50/181818/808080?text=TV'"></td>
+          <td><strong>${c.nombre}</strong></td>
+          <td><span class="badge-categoria">${c.categoria || 'General'}</span></td>
+          <td>
+            <button class="btn-accion btn-editar" onclick="editarCanal('${doc.id}')"><i class="fas fa-edit"></i></button>
+            <button class="btn-accion btn-eliminar" onclick="eliminarCanal('${doc.id}', '${c.nombre}')"><i class="fas fa-trash"></i></button>
+          </td>
+        </tr>
+      `;
+    });
+    tbody.innerHTML = html;
+  });
+
+  // ✅ Guardar canal manual
+  function guardarCanal() {
+    const nombre = document.getElementById('inputNombre').value.trim();
+    const logo = document.getElementById('inputLogo').value.trim();
+    const url = document.getElementById('inputUrl').value.trim();
+    const categoria = document.getElementById('inputCategoria').value.trim();
+
+    if (!nombre || !url) {
+      Swal.fire('Error', 'Nombre y URL del stream son obligatorios', 'error');
+      return;
+    }
+
+    db.collection("canales").add({
+      nombre,
+      logo: logo || 'https://via.placeholder.com/200x120/181818/808080?text=TV',
+      url,
+      categoria: categoria || 'General',
+      tipo: 'auto',
+      visitas: 0,
+      fecha: new Date()
+    }).then(() => {
+      Swal.fire('Éxito', 'Canal agregado correctamente', 'success');
+      limpiarFormulario();
+    }).catch(err => Swal.fire('Error', err.message, 'error'));
+  }
+
+  // ✅ Limpiar formulario
+  function limpiarFormulario() {
+    document.getElementById('inputNombre').value = '';
+    document.getElementById('inputLogo').value = '';
+    document.getElementById('inputUrl').value = '';
+    document.getElementById('inputCategoria').value = '';
+  }
+
+  // ✅ Editar canal (básico)
+  function editarCanal(id) {
+    Swal.fire('Info', 'Función de edición: implementa según tu lógica actual', 'info');
+  }
+
+  // ✅ Eliminar canal
+  function eliminarCanal(id, nombre) {
+    Swal.fire({
+      title: `¿Eliminar "${nombre}"?`,
+      text: "Esta acción no se puede deshacer",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#dc3545',
+      cancelButtonColor: '#6c757d',
+      confirmButtonText: 'Sí, eliminar'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        db.collection("canales").doc(id).delete().then(() => {
+          Swal.fire('Eliminado', 'Canal eliminado', 'success');
+        });
+      }
+    });
+  }
+
+  // ✅ IMPORTAR JSON - Variables
+  let canalesPendientes = [];
+
+  // ✅ TAB 1: Leer archivo local
+  document.getElementById('fileInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      try {
+        const json = JSON.parse(event.target.result);
+        if (!Array.isArray(json)) throw new Error("El JSON debe ser una lista [...]");
+        canalesPendientes = json;
+        document.getElementById('fileStatus').style.display = 'block';
+        document.getElementById('fileStatus').className = 'alert alert-success';
+        document.getElementById('fileStatus').innerHTML = `<i class="fas fa-check-circle"></i> Archivo válido: <strong>${json.length} canales</strong> detectados.`;
+      } catch (err) {
+        document.getElementById('fileStatus').style.display = 'block';
+        document.getElementById('fileStatus').className = 'alert alert-danger';
+        document.getElementById('fileStatus').innerHTML = `<i class="fas fa-exclamation-triangle"></i> Error: ${err.message}`;
+        canalesPendientes = [];
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // ✅ TAB 2: Descargar JSON desde URL
+  async function descargarJSON() {
+    const url = document.getElementById('urlInput').value.trim();
+    const status = document.getElementById('urlStatus');
+    const preview = document.getElementById('urlPreview');
+
+    if (!url) {
+      status.style.display = 'block';
+      status.className = 'alert alert-danger';
+      status.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Ingresa una URL válida';
+      return;
+    }
+
+    status.style.display = 'block';
+    status.className = 'alert alert-info';
+    status.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Descargando...';
+
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const text = await response.text();
+      const json = JSON.parse(text);
+
+      if (!Array.isArray(json)) throw new Error("El JSON debe ser una lista [...]");
+
+      canalesPendientes = json;
+      preview.value = JSON.stringify(json, null, 2);
+      status.className = 'alert alert-success';
+      status.innerHTML = `<i class="fas fa-check-circle"></i> Descargado: <strong>${json.length} canales</strong> detectados.`;
+    } catch (err) {
+      status.className = 'alert alert-danger';
+      status.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Error: ${err.message}`;
+      canalesPendientes = [];
+    }
+  }
+
+  // ✅ PROCESAR E IMPORTAR
+  function procesarEImportar() {
+    if (canalesPendientes.length === 0) {
+      const preview = document.getElementById('urlPreview').value;
+      if (preview) {
+        try { canalesPendientes = JSON.parse(preview); } catch (e) { /* ignorar */ }
+      }
+    }
+
+    if (canalesPendientes.length === 0) {
+      Swal.fire('Error', 'No hay canales válidos. Carga un archivo o URL primero.', 'error');
+      return;
+    }
+
+    Swal.fire({
+      title: `¿Importar ${canalesPendientes.length} canales?`,
+      text: "Se agregarán a tu base de datos actual",
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#ffc107',
+      cancelButtonColor: '#6c757d',
+      confirmButtonText: 'Sí, importar'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire({ title: 'Procesando...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+        const batch = db.batch();
+        let count = 0;
+
+        canalesPendientes.forEach(canal => {
+          if (canal.nombre && canal.url) {
+            const docRef = db.collection("canales").doc();
+            batch.set(docRef, {
+              nombre: canal.nombre.trim(),
+              url: canal.url.trim(),
+              categoria: canal.categoria ? canal.categoria.trim() : "General",
+              logo: canal.logo ? canal.logo.trim() : "https://via.placeholder.com/200x120/181818/808080?text=TV",
+              tipo: canal.tipo ? canal.tipo.trim() : "auto",
+              visitas: 0,
+              fecha: new Date()
+            });
+            count++;
+          }
+        });
+
+        batch.commit().then(() => {
+          Swal.fire('Éxito', `${count} canales importados correctamente.`, 'success');
+          canalesPendientes = [];
+          document.getElementById('fileInput').value = '';
+          document.getElementById('urlInput').value = '';
+          document.getElementById('urlPreview').value = '';
+          document.getElementById('fileStatus').style.display = 'none';
+          document.getElementById('urlStatus').style.display = 'none';
+          $('#modalImportarJSON').modal('hide');
+        }).catch(err => Swal.fire('Error', err.message, 'error'));
+      }
+    });
+  }
+</script>
+</body>
+</html>
