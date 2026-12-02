@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,31 +8,129 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
   <style>
-    .content-header h1 { font-size: 1.5rem; }
-    .form-card { background: #343a40; border-radius: 8px; padding: 20px; color: #fff; }
-    .form-card label { color: #ced4da; font-weight: 600; margin-bottom: 5px; display: block; }
+    /* ✅ VARIABLES DE TEMA */
+    :root {
+      --bg-primary: #1f2329;
+      --bg-secondary: #2c3136;
+      --bg-card: #343a40;
+      --text-primary: #ffffff;
+      --text-secondary: #ced4da;
+      --text-muted: #adb5bd;
+      --border-color: #4b545c;
+      --input-bg: #2c3136;
+      --table-bg: #ffffff;
+      --table-header: #4a6fa5;
+      --table-row-hover: #f5f5f5;
+      --shadow: rgba(0, 0, 0, 0.3);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f4f6f9;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --text-primary: #212529;
+      --text-secondary: #495057;
+      --text-muted: #6c757d;
+      --border-color: #dee2e6;
+      --input-bg: #ffffff;
+      --table-bg: #ffffff;
+      --table-header: #4a6fa5;
+      --table-row-hover: #e9ecef;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    /* ✅ APLICAR TEMAS */
+    body { background: var(--bg-primary) !important; }
+    .main-header { background: var(--bg-secondary) !important; border-bottom: 1px solid var(--border-color); }
+    .main-header .nav-link { color: var(--text-primary) !important; }
+    .brand-text { color: var(--text-primary) !important; }
+    
+    .main-sidebar { background: var(--bg-card) !important; }
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active { background: #e50914 !important; }
+    
+    .content-wrapper { background: var(--bg-primary) !important; }
+    .content-header h1 { color: var(--text-primary); }
+    
+    .main-footer { background: var(--bg-secondary) !important; color: var(--text-secondary); border-top: 1px solid var(--border-color); }
+
+    /* ✅ FORMULARIO */
+    .form-card { 
+      background: var(--bg-card); 
+      border-radius: 8px; 
+      padding: 20px; 
+      color: var(--text-primary);
+      box-shadow: 0 4px 6px var(--shadow);
+    }
+    .form-card label { color: var(--text-secondary); font-weight: 600; margin-bottom: 5px; display: block; }
     .form-card input, .form-card select { 
-      background: #2c3136; border: 1px solid #4b545c; color: #fff; 
-      border-radius: 4px; padding: 10px; width: 100%; margin-bottom: 15px;
+      background: var(--input-bg); 
+      border: 1px solid var(--border-color); 
+      color: var(--text-primary); 
+      border-radius: 4px; 
+      padding: 10px; 
+      width: 100%; 
+      margin-bottom: 15px;
+      transition: all 0.3s;
     }
     .form-card input:focus { border-color: #17a2b8; outline: none; }
+    .form-card input::placeholder { color: var(--text-muted); }
+    
     .btn-guardar { background: #28a745; color: #fff; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; }
     .btn-guardar:hover { background: #218838; }
     .btn-limpiar { background: #6c757d; color: #fff; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
     .btn-importar { background: #ffc107; color: #212529; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
     .btn-importar:hover { background: #e0a800; }
-    .table-card { background: #fff; border-radius: 8px; overflow: hidden; }
-    .table-card-header { background: #4a6fa5; color: #fff; padding: 15px 20px; font-weight: bold; }
-    .table td { vertical-align: middle; }
+
+    /* ✅ TABLA */
+    .table-card { 
+      background: var(--table-bg); 
+      border-radius: 8px; 
+      overflow: hidden;
+      box-shadow: 0 4px 6px var(--shadow);
+    }
+    .table-card-header { background: var(--table-header); color: #fff; padding: 15px 20px; font-weight: bold; }
+    .table td { vertical-align: middle; color: var(--text-primary); }
+    .table thead th { background: var(--bg-secondary); color: var(--text-primary); border-bottom: 2px solid var(--border-color); }
+    .table tbody tr:hover { background: var(--table-row-hover); }
     .table img { width: 50px; height: 50px; object-fit: contain; background: #000; border-radius: 4px; padding: 3px; }
     .badge-categoria { background: #17a2b8; color: #fff; padding: 5px 10px; border-radius: 12px; font-size: 12px; }
     .btn-accion { padding: 6px 10px; margin: 0 2px; border-radius: 4px; border: none; cursor: pointer; }
     .btn-editar { background: #4a6fa5; color: #fff; }
     .btn-eliminar { background: #dc3545; color: #fff; }
-    .nav-tabs .nav-link { color: #495057; }
+
+    /* ✅ TOGGLE TEMA */
+    .theme-toggle { 
+      background: transparent; 
+      border: 2px solid var(--border-color); 
+      color: var(--text-primary); 
+      width: 40px; 
+      height: 40px; 
+      border-radius: 50%; 
+      cursor: pointer; 
+      font-size: 18px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    .theme-toggle:hover { 
+      background: #e50914; 
+      border-color: #e50914; 
+      transform: rotate(180deg);
+    }
+
+    /* ✅ MODAL */
+    .modal-content { background: var(--bg-card); color: var(--text-primary); }
+    .modal-header { border-bottom: 1px solid var(--border-color); }
+    .modal-body { color: var(--text-primary); }
+    .modal-footer { border-top: 1px solid var(--border-color); }
+    .nav-tabs .nav-link { color: var(--text-secondary); }
     .nav-tabs .nav-link.active { background: #ffc107; color: #212529; font-weight: bold; }
     .tab-content { padding: 20px 0; }
     #fileStatus, #urlStatus { margin-top: 10px; }
+
+    /* ✅ TRANSICIÓN SUAVE */
+    * { transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
   </style>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
@@ -40,6 +138,13 @@
   <nav class="main-header navbar navbar-expand navbar-white navbar-light">
     <a href="#" class="navbar-brand"><span class="brand-text font-weight-bold">📺 NubaraPlay Admin</span></a>
     <ul class="navbar-nav ml-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="#" onclick="toggleTema()" title="Cambiar tema">
+          <button class="theme-toggle" id="themeToggleBtn">
+            <i class="fas fa-sun" id="themeIcon"></i>
+          </button>
+        </a>
+      </li>
       <li class="nav-item"><a class="nav-link" href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Web</a></li>
       <li class="nav-item"><a class="nav-link" href="#" onclick="cerrarSesionAdmin()"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
     </ul>
@@ -96,7 +201,7 @@
                 <option value="Música">
                 <option value="Variedades">
               </datalist>
-              <small style="color:#adb5bd; font-size:11px;">Puedes escribir cualquier nombre de categoría nuevo.</small>
+              <small style="color:var(--text-muted); font-size:11px;">Puedes escribir cualquier nombre de categoría nuevo.</small>
               
               <button class="btn-guardar" onclick="guardarCanal()">
                 <i class="fas fa-save"></i> Guardar
@@ -224,6 +329,30 @@ Ejemplo de formato:
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 
 <script>
+  // ✅ TEMA CLARO/OSCURO
+  function toggleTema() {
+    const html = document.documentElement;
+    const icon = document.getElementById('themeIcon');
+    
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.setAttribute('data-theme', 'light');
+      icon.className = 'fas fa-moon';
+      localStorage.setItem('nubaraPlayTema', 'light');
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      icon.className = 'fas fa-sun';
+      localStorage.setItem('nubaraPlayTema', 'dark');
+    }
+  }
+
+  // Cargar tema guardado
+  (function() {
+    const temaGuardado = localStorage.getItem('nubaraPlayTema') || 'dark';
+    document.documentElement.setAttribute('data-theme', temaGuardado);
+    const icon = document.getElementById('themeIcon');
+    icon.className = temaGuardado === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  })();
+
   // ✅ Verificar sesión admin
   function verificarAdmin() {
     const admin = localStorage.getItem('nubaraPlayAdmin');
@@ -312,7 +441,7 @@ Ejemplo de formato:
     document.getElementById('inputCategoria').value = '';
   }
 
-  // ✅ Editar canal (básico)
+  // ✅ Editar canal
   function editarCanal(id) {
     Swal.fire('Info', 'Función de edición: implementa según tu lógica actual', 'info');
   }
