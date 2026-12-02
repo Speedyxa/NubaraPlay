@@ -8,87 +8,279 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
   <style>
+    /* ============ VARIABLES DE TEMA ============ */
     :root {
-      --bg-primary: #1f2329;
-      --bg-secondary: #2c3136;
-      --bg-card: #343a40;
-      --text-primary: #ffffff;
-      --text-secondary: #ced4da;
+      --bg-body: #1f2329;
+      --bg-card: #2b3036;
+      --bg-input: #1a1e23;
+      --bg-hover: #3a4148;
+      --text: #ffffff;
       --text-muted: #adb5bd;
-      --border-color: #4b545c;
-      --input-bg: #2c3136;
-      --table-bg: #ffffff;
-      --table-header: #4a6fa5;
-      --table-row-hover: #f5f5f5;
-      --shadow: rgba(0, 0, 0, 0.3);
+      --border: #4b545c;
+      --accent: #4a6fa5;
     }
     [data-theme="light"] {
-      --bg-primary: #f4f6f9;
-      --bg-secondary: #ffffff;
+      --bg-body: #f4f6f9;
       --bg-card: #ffffff;
-      --text-primary: #212529;
-      --text-secondary: #495057;
+      --bg-input: #ffffff;
+      --bg-hover: #e9ecef;
+      --text: #212529;
       --text-muted: #6c757d;
-      --border-color: #dee2e6;
-      --input-bg: #ffffff;
-      --table-bg: #ffffff;
-      --table-header: #4a6fa5;
-      --table-row-hover: #e9ecef;
-      --shadow: rgba(0, 0, 0, 0.1);
+      --border: #dee2e6;
+      --accent: #4a6fa5;
     }
-    body { background: var(--bg-primary) !important; }
-    .main-header { background: var(--bg-secondary) !important; border-bottom: 1px solid var(--border-color); }
-    .main-header .nav-link { color: var(--text-primary) !important; }
-    .brand-text { color: var(--text-primary) !important; }
-    .main-sidebar { background: var(--bg-card) !important; }
-    .content-wrapper { background: var(--bg-primary) !important; }
-    .content-header h1 { color: var(--text-primary); }
-    .main-footer { background: var(--bg-secondary) !important; color: var(--text-secondary); border-top: 1px solid var(--border-color); }
 
-    .form-card { background: var(--bg-card); border-radius: 8px; padding: 20px; color: var(--text-primary); box-shadow: 0 4px 6px var(--shadow); }
-    .form-card label { color: var(--text-secondary); font-weight: 600; margin-bottom: 5px; display: block; }
-    .form-card input, .form-card select { background: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 4px; padding: 10px; width: 100%; margin-bottom: 15px; transition: all 0.3s; }
-    .form-card input:focus { border-color: #17a2b8; outline: none; }
-    .form-card input::placeholder { color: var(--text-muted); }
+    /* ============ FORZAR TEMA OSCURO EN TODO ============ */
+    body, body.hold-transition, .wrapper, .content-wrapper, .content, .content-header, .container-fluid {
+      background: var(--bg-body) !important;
+      color: var(--text) !important;
+    }
 
-    .btn-guardar { background: #28a745; color: #fff; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; }
-    .btn-guardar:hover { background: #218838; }
-    .btn-limpiar { background: #6c757d; color: #fff; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-    .btn-importar { background: #ffc107; color: #212529; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-    .btn-importar:hover { background: #e0a800; }
+    /* NAVBAR */
+    .main-header.navbar, .main-header.navbar-white {
+      background: var(--bg-card) !important;
+      border-bottom: 1px solid var(--border) !important;
+    }
+    .main-header .nav-link, .main-header .navbar-brand, .brand-text {
+      color: var(--text) !important;
+    }
 
-    .table-card { background: var(--table-bg); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px var(--shadow); }
-    .table-card-header { background: var(--table-header); color: #fff; padding: 15px 20px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
-    .table td { vertical-align: middle; color: var(--text-primary); }
-    .table thead th { background: var(--bg-secondary); color: var(--text-primary); border-bottom: 2px solid var(--border-color); }
-    .table tbody tr:hover { background: var(--table-row-hover); }
-    .table img { width: 50px; height: 50px; object-fit: contain; background: #000; border-radius: 4px; padding: 3px; }
-    .badge-categoria { background: #17a2b8; color: #fff; padding: 5px 10px; border-radius: 12px; font-size: 12px; }
-    .badge-tipo { background: #6c757d; color: #fff; padding: 3px 8px; border-radius: 10px; font-size: 10px; margin-left: 5px; }
-    .btn-accion { padding: 6px 10px; margin: 0 2px; border-radius: 4px; border: none; cursor: pointer; }
-    .btn-editar { background: #4a6fa5; color: #fff; }
-    .btn-editar:hover { background: #3a5a85; }
-    .btn-eliminar { background: #dc3545; color: #fff; }
-    .btn-eliminar:hover { background: #c82333; }
+    /* SIDEBAR */
+    .main-sidebar, .sidebar {
+      background: var(--bg-card) !important;
+    }
+    .nav-sidebar .nav-link p, .brand-link .brand-text {
+      color: var(--text) !important;
+    }
 
-    .theme-toggle { background: transparent; border: 2px solid var(--border-color); color: var(--text-primary); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
-    .theme-toggle:hover { background: #e50914; border-color: #e50914; transform: rotate(180deg); }
+    /* FOOTER */
+    .main-footer {
+      background: var(--bg-card) !important;
+      color: var(--text-muted) !important;
+      border-top: 1px solid var(--border) !important;
+    }
 
-    .modal-content { background: var(--bg-card); color: var(--text-primary); border: none; }
-    .modal-header { border-bottom: 1px solid var(--border-color); }
-    .modal-body { color: var(--text-primary); }
-    .modal-footer { border-top: 1px solid var(--border-color); }
-    .modal-body label { color: var(--text-secondary); font-weight: 600; }
-    .modal-body input, .modal-body select, .modal-body textarea { background: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-primary); }
-    .nav-tabs .nav-link { color: var(--text-secondary); }
-    .nav-tabs .nav-link.active { background: #ffc107; color: #212529; font-weight: bold; }
+    /* CARDS */
+    .card, .form-card, .table-card, .card-primary, .card-body, .card-header {
+      background: var(--bg-card) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+    }
 
+    /* TABLAS - FORZAR TODO */
+    .table, .table-responsive, .table-hover {
+      background: var(--bg-card) !important;
+      color: var(--text) !important;
+    }
+    .table thead th, .table thead.thead-light th, .table thead.thead-dark th {
+      background: var(--bg-hover) !important;
+      color: var(--text) !important;
+      border-bottom: 2px solid var(--border) !important;
+      border-color: var(--border) !important;
+    }
+    .table tbody tr, .table tbody tr td {
+      background: var(--bg-card) !important;
+      color: var(--text) !important;
+      border-color: var(--border) !important;
+    }
+    .table tbody td {
+      background: var(--bg-card) !important;
+      color: var(--text) !important;
+      border-color: var(--border) !important;
+    }
+    .table tbody tr:hover, .table-hover tbody tr:hover {
+      background: var(--bg-hover) !important;
+    }
+    .table tbody tr:hover td {
+      background: var(--bg-hover) !important;
+      color: var(--text) !important;
+    }
+    .table-striped tbody tr:nth-of-type(odd) {
+      background: var(--bg-card) !important;
+    }
+    .table-striped tbody tr:nth-of-type(even) {
+      background: var(--bg-hover) !important;
+    }
+
+    /* INPUTS Y FORMULARIOS */
+    .form-control, input[type="text"], input[type="url"], input[type="number"], input[type="email"], input[type="password"], select, textarea, .form-control-file {
+      background: var(--bg-input) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .form-control:focus, select:focus, textarea:focus {
+      background: var(--bg-input) !important;
+      color: var(--text) !important;
+      border-color: #17a2b8 !important;
+      box-shadow: 0 0 0 0.2rem rgba(23,162,184,0.25) !important;
+    }
+    ::placeholder {
+      color: var(--text-muted) !important;
+      opacity: 1 !important;
+    }
+    select option {
+      background: var(--bg-card) !important;
+      color: var(--text) !important;
+    }
+    label {
+      color: var(--text) !important;
+    }
+
+    /* MODALS */
+    .modal-content {
+      background: var(--bg-card) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .modal-header {
+      background: var(--bg-card) !important;
+      border-bottom: 1px solid var(--border) !important;
+      color: var(--text) !important;
+    }
+    .modal-header .modal-title {
+      color: var(--text) !important;
+    }
+    .modal-body {
+      background: var(--bg-card) !important;
+      color: var(--text) !important;
+    }
+    .modal-body p, .modal-body label, .modal-body small {
+      color: var(--text) !important;
+    }
+    .modal-footer {
+      background: var(--bg-card) !important;
+      border-top: 1px solid var(--border) !important;
+    }
+    .close {
+      color: var(--text) !important;
+      text-shadow: none !important;
+    }
+
+    /* ALERTS */
+    .alert {
+      border: 1px solid var(--border) !important;
+    }
+    .alert-info { background: #0c5460 !important; color: #d1ecf1 !important; }
+    .alert-success { background: #155724 !important; color: #d4edda !important; }
+    .alert-danger { background: #721c24 !important; color: #f8d7da !important; }
+    .alert-warning { background: #856404 !important; color: #fff3cd !important; }
+
+    /* BADGES */
+    .badge-categoria {
+      background: #17a2b8 !important;
+      color: #fff !important;
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+    .badge-tipo {
+      background: #6c757d !important;
+      color: #fff !important;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-size: 10px;
+      margin-left: 5px;
+    }
+
+    /* BOTONES */
+    .btn-accion {
+      padding: 6px 10px;
+      margin: 0 2px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-editar { background: var(--accent) !important; color: #fff !important; }
+    .btn-editar:hover { background: #3a5a85 !important; }
+    .btn-eliminar { background: #dc3545 !important; color: #fff !important; }
+    .btn-eliminar:hover { background: #c82333 !important; }
+
+    .btn-guardar { background: #28a745 !important; color: #fff !important; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .btn-limpiar { background: #6c757d !important; color: #fff !important; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .btn-importar { background: #ffc107 !important; color: #212529 !important; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+
+    /* BUSCADOR */
     .search-box { position: relative; }
-    .search-box input { padding-left: 35px; }
-    .search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    .search-box input {
+      padding-left: 35px !important;
+      background: var(--bg-input) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .search-box i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted) !important;
+      pointer-events: none;
+    }
 
-    .preview-logo { width: 80px; height: 50px; object-fit: contain; background: #000; border-radius: 4px; padding: 3px; margin-top: 5px; display: none; border: 1px solid var(--border-color); }
+    /* THEME TOGGLE */
+    .theme-toggle {
+      background: transparent !important;
+      border: 2px solid var(--border) !important;
+      color: var(--text) !important;
+      width: 40px;
+      height: 40px;
+      border-radius: 50% !important;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    .theme-toggle:hover {
+      background: #e50914 !important;
+      border-color: #e50914 !important;
+      transform: rotate(180deg);
+    }
+
+    /* PREVIEW LOGO */
+    .preview-logo {
+      width: 80px;
+      height: 50px;
+      object-fit: contain;
+      background: #000;
+      border-radius: 4px;
+      padding: 3px;
+      margin-top: 5px;
+      display: none;
+      border: 1px solid var(--border);
+    }
     .preview-logo.show { display: block; }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-input); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* SWEETALERT2 */
+    .swal2-popup {
+      background: var(--bg-card) !important;
+      color: var(--text) !important;
+    }
+    .swal2-title, .swal2-content { color: var(--text) !important; }
+    .swal2-input, .swal2-textarea {
+      background: var(--bg-input) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+    }
+
+    /* TABS */
+    .nav-tabs { border-bottom: 1px solid var(--border) !important; }
+    .nav-tabs .nav-link {
+      color: var(--text-muted) !important;
+      background: var(--bg-input) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .nav-tabs .nav-link.active {
+      background: #ffc107 !important;
+      color: #212529 !important;
+      font-weight: bold !important;
+    }
 
     * { transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
   </style>
@@ -204,7 +396,7 @@
                       </tr>
                     </thead>
                     <tbody id="tbodyCanales">
-                      <tr><td colspan="5" class="text-center text-muted">Cargando canales...</td></tr>
+                      <tr><td colspan="5" class="text-center">Cargando canales...</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -222,7 +414,7 @@
   </footer>
 </div>
 
-<!-- ✅ MODAL EDITAR CANAL (este era el que faltaba) -->
+<!-- MODAL EDITAR CANAL -->
 <div class="modal fade" id="modalEditarCanal" tabindex="-1" role="dialog">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
@@ -322,7 +514,7 @@
             <button type="button" class="btn btn-primary" onclick="descargarJSON()"><i class="fas fa-download"></i> Descargar y Previsualizar</button>
             <div class="mt-3">
               <label>Vista previa:</label>
-              <textarea id="urlPreview" class="form-control" rows="6" readonly style="background:#f4f4f4; font-size:11px;"></textarea>
+              <textarea id="urlPreview" class="form-control" rows="6" readonly style="font-size:11px;"></textarea>
             </div>
           </div>
         </div>
@@ -399,30 +591,32 @@
   function renderizarTabla() {
     const busqueda = (document.getElementById('buscarCanal').value || '').toLowerCase();
     const filtrados = todosCanales.filter(c => 
-      c.nombre.toLowerCase().includes(busqueda) || 
+      (c.nombre || '').toLowerCase().includes(busqueda) || 
       (c.categoria || '').toLowerCase().includes(busqueda)
     );
 
     const tbody = document.getElementById('tbodyCanales');
     if (filtrados.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No hay canales</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" class="text-center">No hay canales</td></tr>';
       return;
     }
 
     tbody.innerHTML = filtrados.map(c => {
       const logo = c.logo || 'https://via.placeholder.com/50x50/181818/808080?text=TV';
       const tipoBadge = c.tipo && c.tipo !== 'auto' ? `<span class="badge-tipo">${c.tipo.toUpperCase()}</span>` : '';
+      const nombreEsc = (c.nombre || '').replace(/"/g, '&quot;');
+      const nombreSeguro = (c.nombre || '').replace(/'/g, "\\'");
       return `
         <tr>
           <td><img src="${logo}" onerror="this.src='https://via.placeholder.com/50x50/181818/808080?text=TV'"></td>
-          <td><strong>${c.nombre}</strong></td>
+          <td><strong>${nombreEsc}</strong></td>
           <td><span class="badge-categoria">${c.categoria || 'General'}</span></td>
-          <td><small class="text-muted">${(c.url || '').substring(0, 25)}...${tipoBadge}</small></td>
+          <td><small>${(c.url || '').substring(0, 25)}...${tipoBadge}</small></td>
           <td>
             <button class="btn-accion btn-editar" onclick="editarCanal('${c.id}')" title="Editar">
               <i class="fas fa-edit"></i>
             </button>
-            <button class="btn-accion btn-eliminar" onclick="eliminarCanal('${c.id}', '${c.nombre.replace(/'/g, "\\'")}')" title="Eliminar">
+            <button class="btn-accion btn-eliminar" onclick="eliminarCanal('${c.id}', '${nombreSeguro}')" title="Eliminar">
               <i class="fas fa-trash"></i>
             </button>
           </td>
@@ -476,7 +670,7 @@
     document.getElementById('previewLogoNuevo').classList.remove('show');
   }
 
-  // ✅ ✅ ✅ EDITAR CANAL (FUNCIÓN REAL) ✅ ✅ ✅
+  // ✅ EDITAR CANAL
   function editarCanal(id) {
     const canal = todosCanales.find(c => c.id === id);
     if (!canal) return Swal.fire('Error', 'Canal no encontrado', 'error');
@@ -490,7 +684,6 @@
     document.getElementById('editCalidad').value = canal.calidad || 'HD';
     document.getElementById('editVisitas').value = canal.visitas || 0;
 
-    // Info del tipo detectado
     const url = (canal.url || '').toLowerCase();
     const info = document.getElementById('editUrlInfo');
     if (url.includes('.m3u8')) info.innerHTML = '🟢 Detectado: HLS (.m3u8)';
