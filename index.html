@@ -36,9 +36,10 @@
         .hero-carousel {
             position: relative;
             height: 85vh;
-            min-height: 500px;
+            min-height: 520px;
             overflow: hidden;
             background: #000;
+            z-index: 1;
         }
 
         .carousel-slide {
@@ -47,6 +48,8 @@
             opacity: 0;
             transition: opacity 1s ease-in-out;
             pointer-events: none;
+            /* ✅ GRADIENTE DE RESPALDO si la imagen no carga */
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
         }
         .carousel-slide.active {
             opacity: 1;
@@ -69,17 +72,17 @@
         .slide-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, #141414 0%, rgba(20,20,20,0.7) 30%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.6) 100%);
+            background: linear-gradient(to top, #141414 0%, rgba(20,20,20,0.75) 25%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.55) 100%);
         }
         .slide-overlay-right {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 40%, transparent 70%);
+            background: linear-gradient(to right, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.55) 45%, transparent 75%);
         }
 
         .slide-content {
             position: absolute;
-            bottom: 12%;
+            bottom: 18%;  /* ✅ Subido de 12% a 18% para no chocar */
             left: 4%;
             max-width: 650px;
             z-index: 5;
@@ -194,7 +197,6 @@
         .btn-info { background: rgba(109,109,110,0.7); color: #fff; padding: 12px 30px; border: none; border-radius: 4px; font-size: 17px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.2s; backdrop-filter: blur(5px); }
         .btn-info:hover { background: rgba(109,109,110,0.4); transform: scale(1.05); }
 
-        /* Flechas de navegación */
         .carousel-arrow {
             position: absolute;
             top: 50%;
@@ -220,7 +222,6 @@
         .carousel-arrow.prev { left: 20px; }
         .carousel-arrow.next { right: 20px; }
 
-        /* Indicadores de puntos */
         .carousel-dots {
             position: absolute;
             bottom: 25px;
@@ -247,7 +248,6 @@
             border-radius: 6px;
         }
 
-        /* Barra de progreso autoplay */
         .carousel-progress {
             position: absolute;
             bottom: 0;
@@ -259,7 +259,6 @@
             transition: width 0.1s linear;
         }
 
-        /* Contador de slides */
         .carousel-counter {
             position: absolute;
             bottom: 28px;
@@ -274,7 +273,7 @@
         }
         .carousel-counter .current { color: #e50914; font-size: 16px; }
 
-        /* Hero estático de respaldo (si no hay agenda) */
+        /* Hero estático de respaldo */
         .hero-static {
             position: relative;
             height: 85vh;
@@ -290,7 +289,8 @@
         .hero-static-desc { font-size: 18px; line-height: 1.5; margin-bottom: 30px; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
         .hero-static-buttons { display: flex; gap: 15px; }
 
-        .content-section { padding: 20px 4%; margin-top: -100px; position: relative; z-index: 10; }
+        /* ✅ FIX: sin margin-top negativo → ya no se encima */
+        .content-section { padding: 30px 4% 20px; margin-top: -60px; position: relative; z-index: 10; }
         .row { margin-bottom: 50px; }
         .row-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
         .row-title { font-size: 24px; font-weight: 700; color: #e5e5e5; cursor: pointer; }
@@ -311,7 +311,6 @@
         .movie-card { width: 180px; height: 270px; }
         .movie-card img { width: 100%; height: 100%; object-fit: cover; }
         
-        /* MODAL */
         #canalModal { 
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
             background: rgba(0,0,0,0.95); z-index: 9999; 
@@ -331,13 +330,14 @@
         
         @media (max-width: 768px) {
             .hero-carousel { height: 75vh; min-height: 450px; }
-            .slide-title { font-size: 30px; }
-            .slide-content { bottom: 18%; max-width: 90%; }
+            .slide-title { font-size: 28px; }
+            .slide-content { bottom: 22%; max-width: 92%; }
             .slide-channel img { width: 40px; height: 40px; }
             .slide-channel-name { font-size: 14px; }
             .btn-play, .btn-info { padding: 10px 20px; font-size: 14px; }
             .carousel-arrow { display: none; }
             .hero-static-title { font-size: 36px; }
+            .content-section { margin-top: -30px; }
             .card { width: 160px; height: 90px; }
             .movie-card { width: 120px; height: 180px; }
             .nav-links { display: none; }
@@ -371,7 +371,6 @@
             </div>
         </nav>
 
-        <!-- 🎠 CARRUSEL AGENDA (se llena con JS) -->
         <div class="hero-carousel" id="heroCarousel">
             <div class="hero-static" id="heroStatic">
                 <div class="hero-static-content">
@@ -417,7 +416,6 @@
         </div>
     </div>
 
-    <!-- MODAL -->
     <div id="canalModal" onclick="cerrarModalCanal(event)">
         <div class="modal-box" onclick="event.stopPropagation()">
             <div class="modal-top">
@@ -451,24 +449,18 @@
         let todasLasPeliculas = [];
         let eventosAgenda = [];
 
-        // ============================================
-        // 🎠 VARIABLES DEL CARRUSEL
-        // ============================================
         let carouselIndex = 0;
         let carouselInterval = null;
         let progressInterval = null;
-        const SLIDE_DURATION = 7000; // 7 segundos por slide
+        const SLIDE_DURATION = 7000;
 
-        // Imágenes temáticas de fondo por deporte
         const imagenesDeporte = [
             'https://images.unsplash.com/photo-1522778119026-d9676c732d08?w=1920&q=80',
             'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=1920&q=80',
             'https://images.unsplash.com/photo-1551958219-acbc608c6377?w=1920&q=80',
             'https://images.unsplash.com/photo-1517466787929-bc17805dfffb?w=1920&q=80',
             'https://images.unsplash.com/photo-1508098774934-029dbcebd0da?w=1920&q=80',
-            'https://images.unsplash.com/photo-1461896836442-bd41ba7b3830?w=1920&q=80',
-            'https://images.unsplash.com/photo-1564295306938-51d2b5e41122?w=1920&q=80',
-            'https://images.unsplash.com/photo-1579952998287-6e7f597b811e?w=1920&q=80'
+            'https://images.unsplash.com/photo-1461896836442-bd41ba7b3830?w=1920&q=80'
         ];
 
         window.addEventListener('scroll', () => {
@@ -522,7 +514,6 @@
                 s.forEach(d => todasLasPeliculas.push({ id: d.id, ...d.data() })); 
                 renderizar(); 
             });
-            // 🎠 Cargar agenda para el carrusel
             db.collection("agenda").onSnapshot(s => {
                 eventosAgenda = [];
                 s.forEach(d => eventosAgenda.push({ id: d.id, ...d.data() }));
@@ -531,7 +522,7 @@
         }
 
         // ============================================
-        // 🎠 FUNCIONES DEL CARRUSEL
+        // 🎠 CARRUSEL
         // ============================================
 
         function eventoYaTermino(evento) {
@@ -550,23 +541,35 @@
             return { texto: 'FINALIZADO', clase: '' };
         }
 
+        // ✅ Busca imagen en MÚLTIPLES campos posibles
+        function obtenerImagenEvento(ev, index) {
+            return ev.imagen || ev.imagenFondo || ev.fondo || ev.poster || ev.background ||
+                   ev.logo || imagenesDeporte[index % imagenesDeporte.length];
+        }
+
+        // ✅ Busca el canal con matching flexible
+        function buscarCanalDelEvento(ev) {
+            if (!ev.canal) return null;
+            const nombreBuscado = ev.canal.toLowerCase().trim();
+            return todosLosCanales.find(c => {
+                const n = (c.nombre || '').toLowerCase().trim();
+                return n === nombreBuscado || n.includes(nombreBuscado) || nombreBuscado.includes(n);
+            }) || null;
+        }
+
         function construirCarrusel() {
             const carousel = document.getElementById('heroCarousel');
             const staticHero = document.getElementById('heroStatic');
             
-            // Filtrar eventos activos (no terminados)
             const eventosActivos = eventosAgenda.filter(ev => !eventoYaTermino(ev));
             
             if (eventosActivos.length === 0) {
-                // No hay agenda → mostrar hero estático
                 if (staticHero) staticHero.style.display = 'flex';
                 return;
             }
             
-            // Ocultar hero estático
             if (staticHero) staticHero.style.display = 'none';
             
-            // Ordenar: EN VIVO primero, luego próximos
             eventosActivos.sort((a, b) => {
                 const estadoA = getEstadoEvento(a).clase === 'live' ? 0 : 1;
                 const estadoB = getEstadoEvento(b).clase === 'live' ? 0 : 1;
@@ -574,15 +577,13 @@
                 return (a.horaInicio || '').localeCompare(b.horaInicio || '');
             });
 
-            // Limpiar carrusel (excepto static hero)
             carousel.querySelectorAll('.carousel-slide, .carousel-arrow, .carousel-dots, .carousel-progress, .carousel-counter').forEach(el => el.remove());
 
-            // Crear slides
             eventosActivos.forEach((ev, i) => {
                 const estado = getEstadoEvento(ev);
-                const bgImg = ev.imagen || imagenesDeporte[i % imagenesDeporte.length];
-                const canal = todosLosCanales.find(c => c.nombre === ev.canal || c.id === ev.canalId);
-                const logoCanal = canal?.logo || 'https://via.placeholder.com/100x100/181818/fff?text=TV';
+                const bgImg = obtenerImagenEvento(ev, i);
+                const canal = buscarCanalDelEvento(ev);
+                const logoCanal = ev.canalLogo || canal?.logo || 'https://via.placeholder.com/100x100/181818/fff?text=TV';
                 const nombreCanal = ev.canal || canal?.nombre || 'Por confirmar';
                 const urlStream = ev.url || canal?.url || '';
 
@@ -607,7 +608,7 @@
                         </div>
                         <div class="slide-buttons">
                             <button class="btn-play" onclick="reproducirEvento('${urlStream}', '${ev.nombre.replace(/'/g, "\\'")}')">
-                                <i class="fas fa-play"></i> ${estado.clase === 'live' ? 'Ver en Vivo' : 'Informar'}
+                                <i class="fas fa-play"></i> ${estado.clase === 'live' ? 'Ver en Vivo' : 'Más Info'}
                             </button>
                             <button class="btn-info" onclick="window.location.href='ver-canales.html'">
                                 <i class="fas fa-info-circle"></i> Más Canales
@@ -618,7 +619,6 @@
                 carousel.appendChild(slide);
             });
 
-            // Flechas
             const prevBtn = document.createElement('button');
             prevBtn.className = 'carousel-arrow prev';
             prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
@@ -631,7 +631,6 @@
             nextBtn.onclick = () => moverCarrusel(1);
             carousel.appendChild(nextBtn);
 
-            // Dots
             const dots = document.createElement('div');
             dots.className = 'carousel-dots';
             eventosActivos.forEach((_, i) => {
@@ -642,13 +641,11 @@
             });
             carousel.appendChild(dots);
 
-            // Contador
             const counter = document.createElement('div');
             counter.className = 'carousel-counter';
             counter.innerHTML = `<span class="current">1</span> / ${eventosActivos.length}`;
             carousel.appendChild(counter);
 
-            // Barra progreso
             const progress = document.createElement('div');
             progress.className = 'carousel-progress';
             carousel.appendChild(progress);
@@ -675,7 +672,6 @@
             const slides = document.querySelectorAll('.carousel-slide');
             const dots = document.querySelectorAll('.carousel-dot');
             const counter = document.querySelector('.carousel-counter .current');
-            
             slides.forEach((s, i) => s.classList.toggle('active', i === carouselIndex));
             dots.forEach((d, i) => d.classList.toggle('active', i === carouselIndex));
             if (counter) counter.textContent = carouselIndex + 1;
@@ -685,13 +681,11 @@
             detenerAutoplay();
             const progress = document.querySelector('.carousel-progress');
             let startTime = Date.now();
-            
             progressInterval = setInterval(() => {
                 const elapsed = Date.now() - startTime;
                 const percent = Math.min((elapsed / SLIDE_DURATION) * 100, 100);
                 if (progress) progress.style.width = percent + '%';
             }, 50);
-
             carouselInterval = setInterval(() => {
                 const slides = document.querySelectorAll('.carousel-slide');
                 if (slides.length > 1) {
@@ -713,25 +707,20 @@
             iniciarAutoplay();
         }
 
-        // Pausar autoplay al hacer hover
         document.addEventListener('DOMContentLoaded', () => {
             const carousel = document.getElementById('heroCarousel');
             carousel.addEventListener('mouseenter', detenerAutoplay);
             carousel.addEventListener('mouseleave', reiniciarAutoplay);
 
-            // Swipe táctil en móvil
             let touchStartX = 0, touchEndX = 0;
             carousel.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
             carousel.addEventListener('touchend', e => {
                 touchEndX = e.changedTouches[0].screenX;
                 const diff = touchStartX - touchEndX;
-                if (Math.abs(diff) > 50) {
-                    moverCarrusel(diff > 0 ? 1 : -1);
-                }
+                if (Math.abs(diff) > 50) moverCarrusel(diff > 0 ? 1 : -1);
             }, {passive: true});
         });
 
-        // 🎬 Reproducir evento del carrusel
         function reproducirEvento(url, nombre) {
             if (!url) {
                 showToast('⏳ Este evento aún no está en vivo');
@@ -761,10 +750,6 @@
             setTimeout(() => toast.style.opacity = '0', 3000);
         }
 
-        // ============================================
-        // ROWS NORMALES
-        // ============================================
-
         function renderizar() {
             ['Deportes', 'Noticias', 'Entretenimiento'].forEach(cat => {
                 const c = document.getElementById(`row${cat}`);
@@ -778,7 +763,6 @@
                 cp.innerHTML = ''; 
                 todasLasPeliculas.slice(0, 10).forEach(x => cp.appendChild(crearCardPelicula(x))); 
             }
-            // Reconstruir carrusel si ya hay canales (para logos)
             if (eventosAgenda.length > 0) construirCarrusel();
         }
 
