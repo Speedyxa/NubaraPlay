@@ -1,26 +1,21 @@
 [
-  {
-    "nombre": "Claro Cinema",
-    "url": "https://nubaraplay-production.up.railway.app/?url=http://181.78.106.127:5000/play/a001/index.m3u8",
-    "categoria": "Cine",
-    "logo": "https://via.placeholder.com/200x120/181818/808080?text=Claro+Cinema",
-    "tipo": "hls",
-    "calidad": "HD"
-  },
-  {
-    "nombre": "ESPN",
-    "url": "https://nubaraplay-production.up.railway.app/?url=http://181.78.106.127:5000/play/a0qf/index.m3u8",
-    "categoria": "Deportes",
-    "logo": "https://via.placeholder.com/200x120/181818/808080?text=ESPN",
-    "tipo": "hls",
-    "calidad": "HD"
-  },
-  {
-    "nombre": "HBO Plus HD",
-    "url": "https://nubaraplay-production.up.railway.app/?url=http://181.78.106.127:5000/play/ca070/index.m3u8",
-    "categoria": "HBO",
-    "logo": "https://via.placeholder.com/200x120/181818/808080?text=HBO+Plus",
-    "tipo": "hls",
-    "calidad": "HD"
-  }
+  {"nombre": "AXN HD", "url": "https://streaming.onnethn.com/AXN_HD/playlist.m3u8", "categoria": "Series", "logo": "https://via.placeholder.com/200x120/181818/808080?text=AXN+HD", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "TCM", "url": "https://streaming.onnethn.com/TCM_HD/playlist.m3u8", "categoria": "Cine", "logo": "https://via.placeholder.com/200x120/181818/808080?text=TCM", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "Lifetime", "url": "https://streaming.onnethn.com/LIFETIME/index.m3u8", "categoria": "Series", "logo": "https://via.placeholder.com/200x120/181818/808080?text=Lifetime", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "Bandamax", "url": "https://streaming.onnethn.com/Bandamax/index.m3u8", "categoria": "Musica", "logo": "https://via.placeholder.com/200x120/181818/808080?text=Bandamax", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "Deportes TVC", "url": "https://streaming.onnethn.com/DEPORTES_TVC/playlist.m3u8", "categoria": "Deportes", "logo": "https://via.placeholder.com/200x120/181818/808080?text=Deportes+TVC", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "Telemundo", "url": "https://streaming.onnethn.com/TELEMUNDO/index.m3u8", "categoria": "TV Mexico", "logo": "https://via.placeholder.com/200x120/181818/808080?text=Telemundo", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "Nick Jr", "url": "https://streaming.onnethn.com/NICK_JR/playlist.m3u8", "categoria": "Infantil", "logo": "https://via.placeholder.com/200x120/181818/808080?text=Nick+Jr", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "Tooncast", "url": "https://streaming.onnethn.com/TOONCAST/playlist.m3u8", "categoria": "Infantil", "logo": "https://via.placeholder.com/200x120/181818/808080?text=Tooncast", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "HGTV", "url": "https://streaming.onnethn.com/HGTV/index.m3u8", "categoria": "Series", "logo": "https://via.placeholder.com/200x120/181818/808080?text=HGTV", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "Las Estrellas", "url": "https://streaming.onnethn.com/LAS_ESTRELLAS/playlist.m3u8", "categoria": "TV Mexico", "logo": "https://via.placeholder.com/200x120/181818/808080?text=Las+Estrellas", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "AMC Series", "url": "https://streaming.onnethn.com/AMC_SERIES/playlist.m3u8", "categoria": "Series", "logo": "https://via.placeholder.com/200x120/181818/808080?text=AMC+Series", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "MTV", "url": "https://streaming.onnethn.com/MTV/playlist.m3u8", "categoria": "Musica", "logo": "https://via.placeholder.com/200x120/181818/808080?text=MTV", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "HBO", "url": "https://streaming.onnethn.com/HBO/playlist.m3u8", "categoria": "HBO", "logo": "https://via.placeholder.com/200x120/181818/808080?text=HBO", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "HTV", "url": "https://streaming.onnethn.com/HTV/playlist.m3u8", "categoria": "Musica", "logo": "https://via.placeholder.com/200x120/181818/808080?text=HTV", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "Cinemax", "url": "https://streaming.onnethn.com/CINEMAX/playlist.m3u8", "categoria": "Cine", "logo": "https://via.placeholder.com/200x120/181818/808080?text=Cinemax", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "CNN en Español", "url": "https://streaming.onnethn.com/CNN_EN_ESPANOL/playlist.m3u8", "categoria": "Noticias", "logo": "https://via.placeholder.com/200x120/181818/808080?text=CNN+ES", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "RCN Novelas", "url": "https://streaming.onnethn.com/RCN_NOVELAS/playlist.m3u8", "categoria": "Series", "logo": "https://via.placeholder.com/200x120/181818/808080?text=RCN+Novelas", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "Caracol Internacional", "url": "https://streaming.onnethn.com/CARACOL/playlist.m3u8", "categoria": "Series", "logo": "https://via.placeholder.com/200x120/181818/808080?text=Caracol", "tipo": "hls", "calidad": "HD"},
+  {"nombre": "CazeTV", "url": "https://streaming.onnethn.com/CAZETV/playlist.m3u8", "categoria": "Deportes", "logo": "https://via.placeholder.com/200x120/181818/808080?text=CazeTV", "tipo": "hls", "calidad": "HD"}
 ]
