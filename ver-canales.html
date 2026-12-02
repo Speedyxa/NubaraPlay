@@ -36,6 +36,7 @@
             -webkit-font-smoothing: antialiased;
         }
         
+        /* NAVBAR */
         .navbar { 
             position: fixed; 
             top: 0; 
@@ -99,6 +100,7 @@
             border-color: rgba(255,255,255,0.4);
         }
 
+        /* HERO */
         .hero-section { 
             position: relative; 
             height: 45vh;
@@ -151,6 +153,7 @@
             font-weight: 400;
         }
 
+        /* BUSCADOR */
         .buscador-section { padding: 30px 5% 20px; background: var(--bg-main); }
         .buscador-container { max-width: 500px; margin: 0 auto; position: relative; }
         .buscador-input { 
@@ -173,6 +176,7 @@
         .buscador-input::placeholder { color: var(--text-muted); }
         .buscador-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 15px; }
 
+        /* FILTROS */
         .filtros-section { 
             padding: 0 5% 25px; 
             background: var(--bg-main);
@@ -198,6 +202,7 @@
         .filtro-chip:hover { background: var(--bg-card-hover); color: #fff; border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
         .filtro-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 15px rgba(229,9,20,0.3); }
 
+        /* CONTENIDO */
         .content-section { padding: 10px 5% 60px; }
         
         .favoritos-section, .historial-section { margin-bottom: 50px; }
@@ -225,6 +230,7 @@
         .favorito-star { position: absolute; top: 8px; right: 8px; color: #ffd700; font-size: 16px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8)); }
         .historial-time { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.85); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 600; backdrop-filter: blur(10px); }
 
+        /* CATEGORÍAS */
         .categoria-section { margin-bottom: 45px; }
         .categoria-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
         .categoria-icon { font-size: 20px; }
@@ -590,20 +596,6 @@
             setTimeout(() => toast.classList.remove('visible'), 2000);
         }
 
-        // 🔐 OBTENER URL SEGURA CON TOKEN (Vercel Functions)
-        function obtenerUrlSegura(url) {
-            return fetch(`/api/generate-token?url=${encodeURIComponent(url)}`, {
-                headers: {
-                    'Referer': window.location.href
-                }
-            })
-            .then(response => {
-                if (!response.ok) throw new Error('Error al obtener token');
-                return response.json();
-            })
-            .then(data => data.secureUrl);
-        }
-
         // REPRODUCTOR
         function initPlayer() {
             player = videojs('embyVideo', {
@@ -625,154 +617,73 @@
         }
 
         function abrirReproductor(canal) {
-    const embyPlayer = document.getElementById('embyPlayer');
-    const loading = document.getElementById('embyLoading');
-    const buffer = document.getElementById('bufferIndicator');
-    
-    document.getElementById('embyTitle').textContent = canal.nombre;
-    embyPlayer.classList.add('activo');
-    document.body.style.overflow = 'hidden';
-    loading.classList.add('visible');
-    buffer.classList.remove('visible');
-    
-    showChannelTransition(canal);
-    
-    if (!player) initPlayer();
-    
-    const url = canal.url.toLowerCase();
-    const esM3U8 = url.includes('.m3u8');
-    const esEmbed = canal.tipo === 'iframe' || url.includes('.php') || url.includes('embed');
-    const esHTTPS = canal.url.startsWith('https://');  // ✅ DETECCIÓN
-    
-    if (esEmbed) {
-        loading.classList.remove('visible');
-        player.pause();
-        document.getElementById('embyVideo').style.display = 'none';
-        let iframe = document.getElementById('embyIframe');
-        if (!iframe) {
-            iframe = document.createElement('iframe');
-            iframe.id = 'embyIframe';
-            iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100vh;border:none;z-index:1;';
-            iframe.allowFullscreen = true;
-            iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
-            embyPlayer.appendChild(iframe);
-        }
-        iframe.src = canal.url;
-        iframe.style.display = 'block';
-    } else if (esM3U8) {
-        document.getElementById('embyVideo').style.display = 'block';
-        const existingIframe = document.getElementById('embyIframe');
-        if (existingIframe) existingIframe.style.display = 'none';
-        
-        // ✅ SI ES HTTPS → reproduce DIRECTO (sin proxy)
-        if (esHTTPS) {
-            reproducirDirecto(canal.url);
-        } else {
-            // ✅ SI ES HTTP → usa proxy con token
-            obtenerUrlSegura(canal.url)
-                .then(secureUrl => reproducirDirecto(secureUrl))
-                .catch(err => {
-                    console.warn('Proxy no disponible, intentando directo:', err);
-                    // 🔧 FALLBACK: intenta directo aunque sea HTTP
-                    reproducirDirecto(canal.url.replace('http://', 'https://'));
-                });
-        }
-    } else {
-        document.getElementById('embyVideo').style.display = 'block';
-        const existingIframe = document.getElementById('embyIframe');
-        if (existingIframe) existingIframe.style.display = 'none';
-        
-        if (esHTTPS) {
-            reproducirDirecto(canal.url);
-        } else {
-            obtenerUrlSegura(canal.url)
-                .then(secureUrl => reproducirDirecto(secureUrl))
-                .catch(() => reproducirDirecto(canal.url));
-        }
-    }
-    
-    if (canal.id) {
-        db.collection("canales").doc(canal.id).update({ visitas: (canal.visitas || 0) + 1 }).catch(() => {});
-        const historial = JSON.parse(localStorage.getItem('nubaraPlayHistorial') || '[]');
-        const index = historial.findIndex(h => h.id === canal.id);
-        if (index > -1) historial.splice(index, 1);
-        historial.unshift({ id: canal.id, nombre: canal.nombre, fecha: new Date() });
-        localStorage.setItem('nubaraPlayHistorial', JSON.stringify(historial.slice(0, 20)));
-    }
-}
-
-// ✅ FUNCIÓN NUEVA: Reproducir URL directa con Video.js
-function reproducirDirecto(streamUrl) {
-    const loading = document.getElementById('embyLoading');
-    const buffer = document.getElementById('bufferIndicator');
-    
-    player.src({
-        src: streamUrl,
-        type: 'application/x-mpegURL'
-    });
-    
-    player.ready(() => {
-        loading.classList.remove('visible');
-        player.play().catch(e => {
-            console.log('Autoplay bloqueado, usuario debe hacer play:', e);
-            showToast('👆 Presiona play para iniciar');
-        });
-    });
-    
-    player.on('loadedmetadata', () => loading.classList.remove('visible'));
-    player.on('error', () => {
-        loading.classList.remove('visible');
-        showToast('❌ Error al cargar el canal');
-        console.error('Video.js error:', player.error());
-    });
-    player.on('waiting', () => buffer.classList.add('visible'));
-    player.on('playing', () => {
-        buffer.classList.remove('visible');
-        loading.classList.remove('visible');
-    });
-}
+            const embyPlayer = document.getElementById('embyPlayer');
+            const loading = document.getElementById('embyLoading');
+            const buffer = document.getElementById('bufferIndicator');
+            
+            document.getElementById('embyTitle').textContent = canal.nombre;
+            embyPlayer.classList.add('activo');
+            document.body.style.overflow = 'hidden';
+            loading.classList.add('visible');
+            buffer.classList.remove('visible');
+            
+            showChannelTransition(canal);
+            
+            if (!player) initPlayer();
+            
+            const url = canal.url.toLowerCase();
+            const esM3U8 = url.includes('.m3u8');
+            const esEmbed = canal.tipo === 'iframe' || url.includes('.php') || url.includes('embed');
+            
+            if (esEmbed) {
+                loading.classList.remove('visible');
+                player.pause();
+                document.getElementById('embyVideo').style.display = 'none';
+                let iframe = document.getElementById('embyIframe');
+                if (!iframe) {
+                    iframe = document.createElement('iframe');
+                    iframe.id = 'embyIframe';
+                    iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100vh;border:none;z-index:1;';
+                    iframe.allowFullscreen = true;
+                    iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+                    embyPlayer.appendChild(iframe);
+                }
+                iframe.src = canal.url;
+                iframe.style.display = 'block';
+            } else if (esM3U8) {
+                document.getElementById('embyVideo').style.display = 'block';
+                const existingIframe = document.getElementById('embyIframe');
+                if (existingIframe) existingIframe.style.display = 'none';
                 
-                // 🔐 Obtener URL con token
-                obtenerUrlSegura(canal.url).then(secureUrl => {
-                    player.src({
-                        src: secureUrl,
-                        type: 'application/x-mpegURL'
-                    });
-                    
-                    player.ready(() => {
-                        player.play().catch(e => console.log('Autoplay:', e));
-                        showQualityBadge(canal.calidad || 'HD');
-                    });
-                    
-                    player.on('loadedmetadata', () => loading.classList.remove('visible'));
-                    player.on('error', () => {
-                        loading.classList.remove('visible');
-                        showToast('❌ Error al cargar el canal');
-                    });
-                    player.on('waiting', () => buffer.classList.add('visible'));
-                    player.on('playing', () => {
-                        buffer.classList.remove('visible');
-                        loading.classList.remove('visible');
-                    });
-                }).catch(err => {
+                let streamUrl = canal.url;
+                if (streamUrl.startsWith('http://')) streamUrl = streamUrl.replace('http://', 'https://');
+                
+                player.src({ src: streamUrl, type: 'application/x-mpegURL' });
+                
+                player.ready(() => {
+                    player.play().catch(e => console.log('Autoplay:', e));
+                    showQualityBadge(canal.calidad || 'HD');
+                });
+                
+                player.on('loadedmetadata', () => loading.classList.remove('visible'));
+                player.on('error', () => {
                     loading.classList.remove('visible');
-                    showToast('❌ No se pudo obtener el stream');
-                    console.error('Error obteniendo URL segura:', err);
+                    showToast('❌ Error al cargar el canal');
+                });
+                player.on('waiting', () => buffer.classList.add('visible'));
+                player.on('playing', () => {
+                    buffer.classList.remove('visible');
+                    loading.classList.remove('visible');
                 });
             } else {
                 document.getElementById('embyVideo').style.display = 'block';
                 const existingIframe = document.getElementById('embyIframe');
                 if (existingIframe) existingIframe.style.display = 'none';
                 
-                obtenerUrlSegura(canal.url).then(secureUrl => {
-                    player.src({ src: secureUrl, type: 'video/mp4' });
-                    player.ready(() => {
-                        loading.classList.remove('visible');
-                        player.play();
-                    });
-                }).catch(err => {
+                player.src({ src: canal.url, type: 'video/mp4' });
+                player.ready(() => {
                     loading.classList.remove('visible');
-                    showToast('❌ Error al cargar');
+                    player.play();
                 });
             }
             
@@ -926,7 +837,7 @@ function reproducirDirecto(streamUrl) {
             return `Hace ${Math.floor(diff/86400)}d`;
         }
 
-        // ORDEN ALFABÉTICO A-Z + BADGE NUEVO
+        // ✅ ORDEN ALFABÉTICO A-Z + BADGE NUEVO
         function renderizarCategorias() {
             const container = document.getElementById('categoriasContainer');
             const busqueda = document.getElementById('buscadorInput').value.toLowerCase();
@@ -947,7 +858,7 @@ function reproducirDirecto(streamUrl) {
             Object.keys(categoriasMap).sort().forEach(categoria => {
                 const canales = categoriasMap[categoria];
                 
-                // ORDEN ALFABÉTICO A-Z
+                // ✅ ORDEN ALFABÉTICO A-Z
                 canales.sort((a, b) => {
                     const nombreA = (a.nombre || '').toLowerCase();
                     const nombreB = (b.nombre || '').toLowerCase();
