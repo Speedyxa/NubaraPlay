@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canales TV - NubaraPlay</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>">
+    
+    <!-- HLS.js para reproducir .m3u8 -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: #141414; color: #fff; min-height: 100vh; overflow-x: hidden; }
+        
+        .navbar { position: fixed; top: 0; width: 100%; padding: 20px 4%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: linear-gradient(to bottom, rgba(0,0,0,0.7) 10%, transparent); transition: background 0.4s; }
+        .navbar.scrolled { background: #141414; }
+        .navbar-left { display: flex; align-items: center; gap: 25px; }
+        .logo { color: #e50914; font-size: 28px; font-weight: bold; text-decoration: none; }
+        .nav-links { display: flex; gap: 20px; list-style: none; }
+        .nav-links a { color: #e5e5e5; text-decoration: none; font-size: 14px; transition: color 0.4s; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; font-weight: bold; }
+        .navbar-right { display: flex; align-items: center; gap: 20px; }
+        .user-info { background: #e50914; padding: 5px 12px; border-radius: 4px; font-size: 13px; font-weight: bold; }
+        .logout-btn { background: transparent; border: 1px solid #fff; color: #fff; padding: 7px 15px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+        .logout-btn:hover { background: rgba(255,255,255,0.1); }
+
+        .hero-section { position: relative; height: 50vh; min-height: 400px; background: url('https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat; display: flex; align-items: flex-end; padding: 0 4% 40px; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, #141414 5%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.2) 100%); }
+        .hero-content { position: relative; z-index: 10; max-width: 700px; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(229, 9, 20, 0.2); border: 1px solid #e50914; color: #e50914; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+        .hero-title { font-size: 48px; font-weight: 800; line-height: 1.1; margin-bottom: 15px; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+        .hero-desc { font-size: 16px; color: #a3a3a3; line-height: 1.6; margin-bottom: 25px; max-width: 500px; }
+
+        /* ✅ MEJORA #9: Filtros rápidos por categoría */
+        .filtros-section { padding: 20px 4%; background: #141414; position: sticky; top: 70px; z-index: 100; }
+        .filtros-container { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: thin; scrollbar-color: #e50914 transparent; }
+        .filtro-chip { background: #2a2a2a; color: #fff; border: 1px solid #444; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 600; white-space: nowrap; transition: all 0.3s; }
+        .filtro-chip:hover { background: #e50914; border-color: #e50914; }
+        .filtro-chip.active { background: #e50914; border-color: #e50914; }
+
+        /* ✅ MEJORA #1: Buscador */
+        .buscador-section { padding: 20px 4%; background: #1a1a1a; }
+        .buscador-container { max-width: 600px; margin: 0 auto; position: relative; }
+        .buscador-input { width: 100%; padding: 12px 20px 12px 45px; background: #2a2a2a; border: 1px solid #444; border-radius: 25px; color: #fff; font-size: 14px; outline: none; transition: all 0.3s; }
+        .buscador-input:focus { border-color: #e50914; background: #333; }
+        .buscador-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #808080; font-size: 16px; }
+
+        .agenda-section { padding: 40px 4%; background: linear-gradient(to bottom, #141414, #1a1a1a); border-top: 1px solid #333; border-bottom: 1px solid #333; }
+        .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; }
+        .section-title { font-size: 24px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        
+        /* ✅ MEJORA #4: Toggle de ordenamiento */
+        .orden-toggle { display: flex; gap: 10px; }
+        .orden-btn { background: #2a2a2a; color: #fff; border: 1px solid #444; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.3s; }
+        .orden-btn:hover { background: #e50914; border-color: #e50914; }
+        .orden-btn.active { background: #e50914; border-color: #e50914; }
+
+        .agenda-scroll { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: thin; scrollbar-color: #e50914 transparent; }
+        .agenda-card { flex: 0 0 300px; background: #181818; border: 1px solid #333; border-radius: 12px; padding: 20px; transition: all 0.3s; cursor: pointer; position: relative; }
+        .agenda-card:hover { border-color: #e50914; transform: translateY(-3px); background: rgba(229, 9, 20, 0.05); }
+        .agenda-card.en-vivo { border-color: #e50914; animation: pulse-border 2s infinite; }
+        .agenda-time { color: #e50914; font-size: 13px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+        .agenda-match { font-size: 18px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+        .agenda-channel { font-size: 13px; color: #808080; display: flex; align-items: center; gap: 6px; }
+        .agenda-badge { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; }
+        .badge-en-vivo { background: #e50914; color: #fff; animation: pulse 1.5s infinite; }
+        .badge-proximo { background: #17a2b8; color: #fff; }
+
+        .content-section { padding: 40px 4%; }
+        
+        /* ✅ MEJORA #2: Sección de Favoritos */
+        .favoritos-section { margin-bottom: 60px; }
+        .favoritos-scroll { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: thin; scrollbar-color: #e50914 transparent; }
+        .favorito-card { flex: 0 0 200px; background: #181818; border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; position: relative; border: 2px solid #ffd700; }
+        .favorito-card:hover { transform: scale(1.05); box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3); }
+        .favorito-img { width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; background: #000; padding: 15px; }
+        .favorito-img img { width: 100%; height: 100%; object-fit: contain; }
+        .favorito-name { padding: 12px; text-align: center; font-size: 13px; font-weight: 600; color: #fff; background: #181818; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .favorito-star { position: absolute; top: 8px; right: 8px; color: #ffd700; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+
+        /* ✅ MEJORA #8: Historial reciente */
+        .historial-section { margin-bottom: 60px; }
+        .historial-scroll { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: thin; scrollbar-color: #e50914 transparent; }
+        .historial-card { flex: 0 0 200px; background: #181818; border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; position: relative; border: 1px solid #333; }
+        .historial-card:hover { transform: scale(1.05); border-color: #e50914; }
+        .historial-img { width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; background: #000; padding: 15px; }
+        .historial-img img { width: 100%; height: 100%; object-fit: contain; }
+        .historial-name { padding: 12px; text-align: center; font-size: 13px; font-weight: 600; color: #fff; background: #181818; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .historial-time { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.8); color: #fff; padding: 3px 8px; border-radius: 10px; font-size: 10px; font-weight: 600; }
+
+        /* ✅ MEJORA #5: Categorías con scroll horizontal */
+        .categoria-section { margin-bottom: 60px; }
+        .categoria-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .categoria-icon { font-size: 22px; }
+        .categoria-title { font-size: 20px; font-weight: 700; color: #fff; }
+        .categoria-count { color: #808080; font-size: 14px; margin-left: auto; }
+        .grid-canales { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: thin; scrollbar-color: #e50914 transparent; }
+        .grid-canales::-webkit-scrollbar { height: 8px; }
+        .grid-canales::-webkit-scrollbar-track { background: #1a1a1a; border-radius: 4px; }
+        .grid-canales::-webkit-scrollbar-thumb { background: #e50914; border-radius: 4px; }
+
+        .card { background: #181818; border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; position: relative; border: 1px solid #222; flex: 0 0 220px; }
+        .card:hover { transform: scale(1.05); z-index: 100; border-color: #e50914; box-shadow: 0 15px 40px rgba(0,0,0,0.6); }
+        .card-img-container { width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; background: #000; padding: 15px; position: relative; }
+        
+        /* ✅ MEJORA #6: Skeleton loading */
+        .skeleton { background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        
+        .card img { width: 100%; height: 100%; object-fit: contain; }
+        .card-name { padding: 14px 12px; text-align: center; font-size: 14px; font-weight: 600; color: #fff; background: #181818; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card:hover .card-name { color: #e50914; }
+        
+        /* ✅ MEJORA #3: Indicador EN VIVO */
+        .live-indicator { position: absolute; top: 8px; left: 8px; background: #e50914; color: #fff; padding: 3px 8px; border-radius: 10px; font-size: 10px; font-weight: bold; display: flex; align-items: center; gap: 4px; animation: pulse 1.5s infinite; }
+        .live-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+        
+        /* ✅ MEJORA #10: Badge de calidad */
+        .quality-badge { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); color: #ffd700; padding: 3px 8px; border-radius: 10px; font-size: 10px; font-weight: bold; border: 1px solid #ffd700; }
+        
+        .fav-btn { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; opacity: 0; transition: all 0.3s; display: flex; align-items: center; justify-content: center; z-index: 10; }
+        .card:hover .fav-btn { opacity: 1; }
+        .fav-btn.active { color: #ffd700; opacity: 1; background: rgba(0,0,0,0.8); }
+
+        #modalCanal { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9999; display: none; justify-content: center; align-items: center; padding: 20px; }
+        #modalCanal.activo { display: flex; }
+        .modal-box { background: #181818; border-radius: 16px; width: 100%; max-width: 1100px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.8); border: 1px solid #333; }
+        .modal-top { display: flex; justify-content: space-between; align-items: center; padding: 20px 25px; background: #000; border-bottom: 1px solid #333; }
+        .modal-top h3 { font-size: 20px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 10px; }
+        .modal-close { background: #181818; border: 1px solid #333; color: #fff; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .modal-close:hover { background: #e50914; border-color: #e50914; }
+        
+        /* ✅ MEJORA #7: Theater mode */
+        .theater-btn { background: #181818; border: 1px solid #333; color: #fff; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; margin-right: 10px; }
+        .theater-btn:hover { background: #e50914; border-color: #e50914; }
+        
+        .modal-video { position: relative; width: 100%; padding-bottom: 56.25%; background: #000; }
+        #modalCanal.theater-mode .modal-box { max-width: 100%; border-radius: 0; height: 100vh; }
+        #modalCanal.theater-mode .modal-video { height: calc(100vh - 76px); padding-bottom: 0; }
+        #modalCanal.theater-mode .modal-video video, #modalCanal.theater-mode .modal-video iframe { height: 100%; }
+
+        .loading, .no-results { text-align: center; padding: 80px 20px; color: #808080; font-size: 18px; }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+        @keyframes pulse-border { 0% { border-color: #e50914; } 50% { border-color: #ff4444; } 100% { border-color: #e50914; } }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 32px; }
+            .nav-links { display: none; }
+            .fav-btn { opacity: 1; }
+            .agenda-card { flex: 0 0 260px; }
+            .card { flex: 0 0 160px; }
+            .favorito-card, .historial-card { flex: 0 0 160px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo">NUBARAPLAY</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="ver-canales.html" class="active">Canales TV</a></li>
+                <li><a href="genero.html">Películas</a></li>
+            </ul>
+        </div>
+        <div class="navbar-right">
+            <span class="user-info" id="userInfo">Usuario</span>
+            <button class="logout-btn" onclick="cerrarSesion()">Salir</button>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🔴 En Vivo Ahora</div>
+            <h1 class="hero-title">Deportes y Entretenimiento Sin Límites</h1>
+            <p class="hero-desc">Accede a la mejor programación en vivo. Fútbol, noticias, cine y mucho más.</p>
+        </div>
+    </div>
+
+    <!-- ✅ MEJORA #1: Buscador -->
+    <div class="buscador-section">
+        <div class="buscador-container">
+            <i class="fas fa-search buscador-icon"></i>
+            <input type="text" class="buscador-input" id="buscadorInput" placeholder="Buscar canales por nombre o categoría...">
+        </div>
+    </div>
+
+    <!-- ✅ MEJORA #9: Filtros por categoría -->
+    <div class="filtros-section">
+        <div class="filtros-container" id="filtrosContainer">
+            <button class="filtro-chip active" data-categoria="todas">📺 Todos</button>
+            <!-- Se generan dinámicamente -->
+        </div>
+    </div>
+
+    <div class="agenda-section" id="agenda">
+        <div class="section-header">
+            <h2 class="section-title">📅 Agenda Deportiva Destacada</h2>
+        </div>
+        <div class="agenda-scroll" id="agendaContainer">
+            <div class="loading" style="padding: 20px;">Cargando agenda...</div>
+        </div>
+    </div>
+
+    <div class="content-section" id="contenido">
+        <!-- ✅ MEJORA #2: Favoritos -->
+        <div class="favoritos-section" id="favoritosSection" style="display:none;">
+            <div class="section-header">
+                <h2 class="section-title">⭐ Mis Favoritos</h2>
+            </div>
+            <div class="favoritos-scroll" id="favoritosContainer"></div>
+        </div>
+
+        <!-- ✅ MEJORA #8: Historial reciente -->
+        <div class="historial-section" id="historialSection" style="display:none;">
+            <div class="section-header">
+                <h2 class="section-title">🕐 Vistos Recientemente</h2>
+            </div>
+            <div class="historial-scroll" id="historialContainer"></div>
+        </div>
+
+        <!-- Canales por categoría -->
+        <div id="categoriasContainer"></div>
+    </div>
+
+    <!-- Modal de Canal -->
+    <div id="modalCanal" onclick="cerrarModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="modal-top">
+                <h3><span style="color: #e50914;">●</span> <span id="modalTitulo">En Vivo</span></h3>
+                <div style="display:flex; gap:10px;">
+                    <!-- ✅ MEJORA #7: Botón Theater Mode -->
+                    <button class="theater-btn" onclick="toggleTheaterMode()" title="Pantalla completa">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    <button class="modal-close" onclick="cerrarModal()">✕</button>
+                </div>
+            </div>
+            <div class="modal-video" id="modalVideoContainer"></div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script>
+        const savedUser = localStorage.getItem('nubaraPlayUser');
+        if (!savedUser) { window.location.href = 'index.html'; } 
+        else { document.getElementById('userInfo').textContent = JSON.parse(savedUser).tipo === 'demo' ? 'DEMO' : 'PREMIUM'; }
+
+        function cerrarSesion() { localStorage.removeItem('nubaraPlayUser'); localStorage.removeItem('nubaraPlayUserExpiry'); window.location.href = 'index.html'; }
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
+            authDomain: "nubaraplay.firebaseapp.com",
+            projectId: "nubaraplay",
+            storageBucket: "nubaraplay.firebasestorage.app",
+            messagingSenderId: "873822057409",
+            appId: "1:873822057409:web:f854a974f457eedd0c7540"
+        };
+        
+        if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+        const db = firebase.firestore();
+
+        window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarModal(); });
+
+        const iconosCat = { 'Deportes': '⚽', 'Noticias': '📰', 'Entretenimiento': '🎭', 'Musica': '🎵', 'Infantil': '🧸', 'Cine': '🎬', 'Variedades': '🎪', 'Default': '📡' };
+        let currentHls = null;
+        let todosLosCanales = [];
+        let categoriaFiltro = 'todas';
+        let ordenActual = 'nombre'; // 'nombre' o 'visitas'
+
+        function eventoYaTermino(evento) {
+            if (!evento.horaFin || evento.dia?.toUpperCase() !== 'HOY') return false;
+            const ahora = new Date();
+            const horaActual = ahora.getHours().toString().padStart(2, '0') + ':' + ahora.getMinutes().toString().padStart(2, '0');
+            return horaActual > evento.horaFin;
+        }
+
+        function getEstadoEvento(evento) {
+            if (evento.dia?.toUpperCase() !== 'HOY') return { texto: 'Próximo', clase: 'badge-proximo' };
+            const ahora = new Date();
+            const horaActual = ahora.getHours().toString().padStart(2, '0') + ':' + ahora.getMinutes().toString().padStart(2, '0');
+            if (horaActual < evento.horaInicio) return { texto: 'Próximo', clase: 'badge-proximo' };
+            else if (horaActual >= evento.horaInicio && horaActual <= evento.horaFin) return { texto: '🔴 EN VIVO', clase: 'badge-en-vivo' };
+            else return { texto: 'Finalizado', clase: '' };
+        }
+
+        // ✅ Cargar Agenda
+        db.collection("agenda").onSnapshot((snapshot) => {
+            const container = document.getElementById('agendaContainer');
+            if (snapshot.empty) { container.innerHTML = '<div style="padding: 20px; color: #888;">No hay eventos programados.</div>'; return; }
+            let eventos = [];
+            snapshot.forEach((doc) => {
+                const ev = { id: doc.id, ...doc.data() };
+                if (!eventoYaTermino(ev)) eventos.push(ev);
+            });
+            const ordenDias = { 'HOY': 0, 'MAÑANA': 1, 'LUNES': 2, 'MARTES': 3, 'MIÉRCOLES': 4, 'JUEVES': 5, 'VIERNES': 6, 'SÁBADO': 7, 'DOMINGO': 8 };
+            eventos.sort((a, b) => {
+                const diaA = ordenDias[a.dia?.toUpperCase()] ?? 99;
+                const diaB = ordenDias[b.dia?.toUpperCase()] ?? 99;
+                if (diaA !== diaB) return diaA - diaB;
+                return (a.horaInicio || '').localeCompare(b.horaInicio || '');
+            });
+            if (eventos.length === 0) { container.innerHTML = '<div style="padding: 20px; color: #888;">No hay eventos activos.</div>'; return; }
+            container.innerHTML = '';
+            eventos.forEach((ev) => {
+                const estado = getEstadoEvento(ev);
+                const card = document.createElement('div');
+                card.className = 'agenda-card' + (estado.clase === 'badge-en-vivo' ? ' en-vivo' : '');
+                let badgeHTML = estado.clase ? `<div class="agenda-badge ${estado.clase}">${estado.texto}</div>` : '';
+                card.innerHTML = `${badgeHTML}<div class="agenda-time">🕒 ${ev.dia || ''} - ${ev.horaInicio || ''} a ${ev.horaFin || ''}</div><div class="agenda-match">${ev.nombre}</div><div class="agenda-channel">📺 ${ev.canal || ''}</div>`;
+                card.onclick = function() { abrirModal({ nombre: ev.nombre, url: ev.url, id: ev.id, categoria: 'Agenda' }); };
+                container.appendChild(card);
+            });
+        });
+
+        // ✅ Cargar Canales con todas las mejoras
+        db.collection("canales").onSnapshot((snapshot) => {
+            todosLosCanales = [];
+            snapshot.forEach((doc) => {
+                const canal = doc.data();
+                if (canal.categoria === 'Peliculas') return;
+                todosLosCanales.push({ id: doc.id, ...canal });
+            });
+
+            renderizarFiltros();
+            renderizarFavoritos();
+            renderizarHistorial();
+            renderizarCategorias();
+        });
+
+        // ✅ MEJORA #9: Renderizar filtros
+        function renderizarFiltros() {
+            const categorias = [...new Set(todosLosCanales.map(c => c.categoria || 'General'))].sort();
+            const container = document.getElementById('filtrosContainer');
+            container.innerHTML = '<button class="filtro-chip ' + (categoriaFiltro === 'todas' ? 'active' : '') + '" data-categoria="todas">📺 Todos</button>';
+            categorias.forEach(cat => {
+                const icono = iconosCat[cat] || '📡';
+                container.innerHTML += `<button class="filtro-chip ${categoriaFiltro === cat ? 'active' : ''}" data-categoria="${cat}">${icono} ${cat}</button>`;
+            });
+
+            container.querySelectorAll('.filtro-chip').forEach(btn => {
+                btn.onclick = function() {
+                    categoriaFiltro = this.dataset.categoria;
+                    renderizarFiltros();
+                    renderizarCategorias();
+                };
+            });
+        }
+
+        // ✅ MEJORA #1: Buscador
+        document.getElementById('buscadorInput').addEventListener('input', function() {
+            renderizarCategorias();
+        });
+
+        // ✅ MEJORA #4: Toggle de ordenamiento
+        function toggleOrden(orden) {
+            ordenActual = orden;
+            renderizarCategorias();
+        }
+
+        // ✅ MEJORA #2: Renderizar Favoritos
+        function renderizarFavoritos() {
+            const favoritos = JSON.parse(localStorage.getItem('nubaraPlayFavoritos') || '[]');
+            const section = document.getElementById('favoritosSection');
+            const container = document.getElementById('favoritosContainer');
+
+            if (favoritos.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            const canalesFavoritos = todosLosCanales.filter(c => favoritos.includes(c.id));
+            if (canalesFavoritos.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            section.style.display = 'block';
+            container.innerHTML = '';
+            canalesFavoritos.forEach(canal => {
+                const card = document.createElement('div');
+                card.className = 'favorito-card';
+                card.innerHTML = `
+                    <div class="favorito-star">★</div>
+                    <div class="favorito-img"><img src="${canal.logo}" alt="${canal.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x120/181818/808080?text=TV'"></div>
+                    <div class="favorito-name">${canal.nombre}</div>
+                `;
+                card.onclick = () => abrirModal(canal);
+                container.appendChild(card);
+            });
+        }
+
+        // ✅ MEJORA #8: Renderizar Historial
+        function renderizarHistorial() {
+            const historial = JSON.parse(localStorage.getItem('nubaraPlayHistorial') || '[]');
+            const section = document.getElementById('historialSection');
+            const container = document.getElementById('historialContainer');
+
+            if (historial.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            section.style.display = 'block';
+            container.innerHTML = '';
+            
+            // Mostrar últimos 10 vistos
+            historial.slice(0, 10).forEach(item => {
+                const canal = todosLosCanales.find(c => c.id === item.id);
+                if (!canal) return;
+
+                const card = document.createElement('div');
+                card.className = 'historial-card';
+                const tiempo = getTiempoTranscurrido(item.fecha);
+                card.innerHTML = `
+                    <div class="historial-time">${tiempo}</div>
+                    <div class="historial-img"><img src="${canal.logo}" alt="${canal.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x120/181818/808080?text=TV'"></div>
+                    <div class="historial-name">${canal.nombre}</div>
+                `;
+                card.onclick = () => abrirModal(canal);
+                container.appendChild(card);
+            });
+        }
+
+        function getTiempoTranscurrido(fecha) {
+            if (!fecha) return 'Reciente';
+            const ahora = new Date();
+            const fechaVisto = new Date(fecha);
+            const diff = Math.floor((ahora - fechaVisto) / 1000);
+            
+            if (diff < 60) return 'Ahora';
+            if (diff < 3600) return `Hace ${Math.floor(diff/60)}m`;
+            if (diff < 86400) return `Hace ${Math.floor(diff/3600)}h`;
+            return `Hace ${Math.floor(diff/86400)}d`;
+        }
+
+        // ✅ MEJORA #5: Renderizar Categorías con scroll horizontal
+        function renderizarCategorias() {
+            const container = document.getElementById('categoriasContainer');
+            const busqueda = document.getElementById('buscadorInput').value.toLowerCase();
+            
+            let canalesFiltrados = todosLosCanales;
+
+            // Aplicar filtro de categoría
+            if (categoriaFiltro !== 'todas') {
+                canalesFiltrados = canalesFiltrados.filter(c => c.categoria === categoriaFiltro);
+            }
+
+            // Aplicar búsqueda
+            if (busqueda) {
+                canalesFiltrados = canalesFiltrados.filter(c => 
+                    c.nombre.toLowerCase().includes(busqueda) || 
+                    (c.categoria || '').toLowerCase().includes(busqueda)
+                );
+            }
+
+            // ✅ MEJORA #4: Ordenar
+            if (ordenActual === 'visitas') {
+                canalesFiltrados.sort((a, b) => (b.visitas || 0) - (a.visitas || 0));
+            } else {
+                canalesFiltrados.sort((a, b) => a.nombre.localeCompare(b.nombre));
+            }
+
+            if (canalesFiltrados.length === 0) {
+                container.innerHTML = '<div class="no-results">No se encontraron canales</div>';
+                return;
+            }
+
+            // Agrupar por categoría
+            const categoriasMap = {};
+            canalesFiltrados.forEach(canal => {
+                const cat = canal.categoria || 'General';
+                if (!categoriasMap[cat]) categoriasMap[cat] = [];
+                categoriasMap[cat].push(canal);
+            });
+
+            container.innerHTML = '';
+            Object.keys(categoriasMap).sort().forEach(categoria => {
+                const canales = categoriasMap[categoria];
+                const icono = iconosCat[categoria] || '📡';
+                
+                const section = document.createElement('div');
+                section.className = 'categoria-section';
+                section.innerHTML = `
+                    <div class="categoria-header">
+                        <span class="categoria-icon">${icono}</span>
+                        <h2 class="categoria-title">${categoria}</h2>
+                        <span class="categoria-count">${canales.length} canales</span>
+                    </div>
+                    <div class="grid-canales" id="grid-${categoria.replace(/\s+/g, '')}"></div>
+                `;
+                container.appendChild(section);
+
+                const grid = section.querySelector('.grid-canales');
+                canales.forEach(canal => {
+                    const favoritos = JSON.parse(localStorage.getItem('nubaraPlayFavoritos') || '[]');
+                    const esFav = favoritos.includes(canal.id);
+                    
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    
+                    // ✅ MEJORA #3: Indicador EN VIVO (para deportes y noticias)
+                    const esEnVivo = (categoria === 'Deportes' || categoria === 'Noticias');
+                    const liveHTML = esEnVivo ? '<div class="live-indicator"><div class="live-dot"></div>EN VIVO</div>' : '';
+                    
+                    // ✅ MEJORA #10: Badge de calidad
+                    const calidad = canal.calidad || 'HD';
+                    const qualityHTML = `<div class="quality-badge">${calidad}</div>`;
+                    
+                    card.innerHTML = `
+                        <div class="card-img-container">
+                            ${liveHTML}
+                            ${qualityHTML}
+                            <img src="${canal.logo}" alt="${canal.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x120/181818/808080?text=TV'">
+                        </div>
+                        <div class="card-name">${canal.nombre}</div>
+                        <button class="fav-btn ${esFav ? 'active' : ''}" onclick="toggleFavorito('${canal.id}', event)">${esFav ? '★' : '☆'}</button>
+                    `;
+                    card.onclick = function(e) { if (!e.target.classList.contains('fav-btn')) abrirModal(canal); };
+                    grid.appendChild(card);
+                });
+            });
+        }
+
+        // ✅ MEJORA #7: Theater Mode
+        function toggleTheaterMode() {
+            const modal = document.getElementById('modalCanal');
+            modal.classList.toggle('theater-mode');
+            const btn = modal.querySelector('.theater-btn i');
+            if (modal.classList.contains('theater-mode')) {
+                btn.className = 'fas fa-compress';
+            } else {
+                btn.className = 'fas fa-expand';
+            }
+        }
+
+        // ✅ Reproducción inteligente (.m3u8 vs .php)
+        function abrirModal(canal) {
+            document.getElementById('modalTitulo').textContent = canal.nombre;
+            const container = document.getElementById('modalVideoContainer');
+            container.innerHTML = '';
+
+            const url = canal.url.toLowerCase();
+            const forzarIframe = canal.tipo === 'iframe' || url.includes('.php') || url.includes('embed') || url.includes('youtube') || url.includes('dailymotion');
+            const forzarHls = canal.tipo === 'hls' || url.includes('.m3u8') || url.includes('m3u8');
+
+            if (!forzarIframe || forzarHls) {
+                const video = document.createElement('video');
+                video.controls = true;
+                video.autoplay = true;
+                video.style.width = '100%';
+                video.style.height = '100%';
+                video.style.position = 'absolute';
+                video.style.inset = '0';
+                video.style.background = '#000';
+                container.appendChild(video);
+
+                if (Hls.isSupported()) {
+                    currentHls = new Hls();
+                    currentHls.loadSource(canal.url);
+                    currentHls.attachMedia(video);
+                    currentHls.on(Hls.Events.MANIFEST_PARSED, () => {
+                        video.play().catch(e => console.log("Autoplay bloqueado:", e));
+                    });
+                } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                    video.src = canal.url;
+                    video.addEventListener('loadedmetadata', () => video.play());
+                }
+            } else {
+                const iframe = document.createElement('iframe');
+                iframe.src = canal.url;
+                iframe.allowFullscreen = true;
+                iframe.allow = 'autoplay; encrypted-media';
+                iframe.style.position = 'absolute';
+                iframe.style.inset = '0';
+                iframe.style.width = '100%';
+                iframe.style.height = '100%';
+                iframe.style.border = 'none';
+                iframe.style.background = '#000';
+                container.appendChild(iframe);
+            }
+
+            document.getElementById('modalCanal').classList.add('activo');
+            document.body.style.overflow = 'hidden';
+            
+            // Registrar visita
+            if(canal.id) {
+                db.collection("canales").doc(canal.id).update({ visitas: (canal.visitas || 0) + 1 }).catch(() => {});
+                
+                // ✅ MEJORA #8: Guardar en historial
+                const historial = JSON.parse(localStorage.getItem('nubaraPlayHistorial') || '[]');
+                const index = historial.findIndex(h => h.id === canal.id);
+                if (index > -1) historial.splice(index, 1);
+                historial.unshift({ id: canal.id, nombre: canal.nombre, fecha: new Date() });
+                localStorage.setItem('nubaraPlayHistorial', JSON.stringify(historial.slice(0, 20)));
+                renderizarHistorial();
+            }
+            
+            const usuario = JSON.parse(localStorage.getItem('nubaraPlayUser') || '{}');
+            db.collection("visualizaciones").add({
+                usuarioId: usuario.id || 'anonimo',
+                usuarioNombre: usuario.nombre || 'Anónimo',
+                tipo: 'canal',
+                contenidoId: canal.id,
+                nombre: canal.nombre,
+                categoria: canal.categoria || 'General',
+                fecha: new Date()
+            }).catch((err) => console.log("Error registrando visualización:", err));
+        }
+
+        function cerrarModal(e) {
+            if (e && e.target !== e.currentTarget && e.type === 'click') return;
+            
+            document.getElementById('modalCanal').classList.remove('activo');
+            document.getElementById('modalCanal').classList.remove('theater-mode');
+            const container = document.getElementById('modalVideoContainer');
+            container.innerHTML = '';
+            
+            if (currentHls) {
+                currentHls.destroy();
+                currentHls = null;
+            }
+            
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleFavorito(id, event) {
+            event.stopPropagation();
+            let favoritos = JSON.parse(localStorage.getItem('nubaraPlayFavoritos') || '[]');
+            const index = favoritos.indexOf(id);
+            if (index > -1) favoritos.splice(index, 1); else favoritos.push(id);
+            localStorage.setItem('nubaraPlayFavoritos', JSON.stringify(favoritos));
+            renderizarFavoritos();
+            renderizarCategorias();
+        }
+
+        setInterval(() => { location.reload(); }, 60000);
+    </script>
+</body>
+</html>
