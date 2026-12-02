@@ -1,7 +1,7 @@
 [
   {
     "nombre": "ESPN",
-    "url": "https://nubara-proxy.speedyxa.workers.dev/?url=http://181.78.106.127:5000/play/a0qf/index.m3u8",
+    "url": "https://corsproxy.io/?http://181.78.106.127:5000/play/a0qf/index.m3u8",
     "categoria": "Deportes",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/1200px-ESPN_wordmark.svg.png",
     "tipo": "auto",
@@ -9,7 +9,7 @@
   },
   {
     "nombre": "Claro Cinema",
-    "url": "https://nubara-proxy.speedyxa.workers.dev/?url=http://181.78.106.127:5000/play/a001/index.m3u8",
+    "url": "https://corsproxy.io/?http://181.78.106.127:5000/play/a001/index.m3u8",
     "categoria": "Cine",
     "logo": "https://via.placeholder.com/200x120/181818/808080?text=Claro+Cinema",
     "tipo": "auto",
@@ -17,7 +17,7 @@
   },
   {
     "nombre": "HBO Plus HD",
-    "url": "https://nubara-proxy.speedyxa.workers.dev/?url=http://181.78.106.127:5000/play/ca070/index.m3u8",
+    "url": "https://corsproxy.io/?http://181.78.106.127:5000/play/ca070/index.m3u8",
     "categoria": "HBO",
     "logo": "https://via.placeholder.com/200x120/181818/808080?text=HBO+Plus",
     "tipo": "auto",
