@@ -33,7 +33,10 @@ app.get('/', (req, res) => {
       res.set('Content-Type', 'application/vnd.apple.mpegurl');
       return response.text().then(text => {
         const baseUrl = new URL(targetUrl);
-        const proxyBase = `${req.protocol}://${req.get('host')}`;
+        
+        // ✅ FIX: Forzar HTTPS siempre (Railway usa proxy inverso interno)
+        const host = req.get('host');
+        const proxyBase = `https://${host}`;
         
         const lines = text.split('\n').map(line => {
           const t = line.trim();
