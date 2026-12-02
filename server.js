@@ -34,18 +34,21 @@ app.get('/', (req, res) => {
       return response.text().then(text => {
         const baseUrl = new URL(targetUrl);
         
-        // ✅ FIX: Forzar HTTPS siempre (Railway usa proxy inverso interno)
-        const host = req.get('host');
-        const proxyBase = `https://${host}`;
+        // ✅ FIX DEFINITIVO: URL HTTPS HARDCODEADA
+        const proxyBase = 'https://nubaraplay-production.up.railway.app';
         
         const lines = text.split('\n').map(line => {
           const t = line.trim();
           if (!t || t.startsWith('#')) return line;
           
           let abs;
-          if (t.startsWith('http')) abs = t;
-          else if (t.startsWith('/')) abs = baseUrl.origin + t;
-          else abs = baseUrl.origin + baseUrl.pathname.replace(/[^/]*$/, '') + t;
+          if (t.startsWith('http')) {
+            abs = t;
+          } else if (t.startsWith('/')) {
+            abs = baseUrl.origin + t;
+          } else {
+            abs = baseUrl.origin + baseUrl.pathname.replace(/[^/]*$/, '') + t;
+          }
           
           return `${proxyBase}/?url=${encodeURIComponent(abs)}`;
         }).join('\n');
