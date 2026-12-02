@@ -37,9 +37,6 @@
             -webkit-font-smoothing: antialiased;
         }
         
-        /* ============================================ */
-        /* NAVBAR MODERNO */
-        /* ============================================ */
         .navbar { 
             position: fixed; 
             top: 0; 
@@ -103,9 +100,6 @@
             border-color: rgba(255,255,255,0.4);
         }
 
-        /* ============================================ */
-        /* HERO MODERNO */
-        /* ============================================ */
         .hero-section { 
             position: relative; 
             height: 45vh;
@@ -164,9 +158,6 @@
             font-weight: 400;
         }
 
-        /* ============================================ */
-        /* BUSCADOR MODERNO */
-        /* ============================================ */
         .buscador-section { 
             padding: 30px 5% 20px; 
             background: var(--bg-main);
@@ -203,9 +194,6 @@
             font-size: 15px; 
         }
 
-        /* ============================================ */
-        /* FILTROS MODERNOS */
-        /* ============================================ */
         .filtros-section { 
             padding: 0 5% 25px; 
             background: var(--bg-main);
@@ -247,9 +235,6 @@
             box-shadow: 0 4px 15px rgba(229,9,20,0.3);
         }
 
-        /* ============================================ */
-        /* CONTENIDO */
-        /* ============================================ */
         .content-section { padding: 10px 5% 60px; }
         
         .favoritos-section, .historial-section { margin-bottom: 50px; }
@@ -274,7 +259,7 @@
         }
         .favoritos-scroll::-webkit-scrollbar, .historial-scroll::-webkit-scrollbar { display: none; }
         
-        .favorito-card, .historial-card { 
+        .favorito-card, .historical-card { 
             flex: 0 0 180px; 
             background: var(--bg-card); 
             border-radius: 12px; 
@@ -285,11 +270,11 @@
             border: 1px solid var(--border);
         }
         .favorito-card { border: 2px solid #ffd700; }
-        .favorito-card:hover, .historial-card:hover { 
+        .favorito-card:hover, .historical-card:hover { 
             transform: translateY(-5px) scale(1.02);
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        .favorito-img, .historial-img { 
+        .favorito-img, .historical-img { 
             width: 100%; 
             aspect-ratio: 16/9; 
             display: flex; 
@@ -298,12 +283,12 @@
             background: #000; 
             padding: 20px;
         }
-        .favorito-img img, .historial-img img { 
+        .favorito-img img, .historical-img img { 
             width: 100%; 
             height: 100%; 
             object-fit: contain;
         }
-        .favorito-name, .historial-name { 
+        .favorito-name, .historical-name { 
             padding: 12px; 
             text-align: center; 
             font-size: 12px; 
@@ -321,7 +306,7 @@
             font-size: 16px;
             filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
         }
-        .historial-time { 
+        .historical-time { 
             position: absolute; 
             top: 8px; 
             left: 8px; 
@@ -334,9 +319,6 @@
             backdrop-filter: blur(10px);
         }
 
-        /* ============================================ */
-        /* CATEGORÍAS Y CARDS */
-        /* ============================================ */
         .categoria-section { margin-bottom: 45px; }
         .categoria-header { 
             display: flex; 
@@ -433,6 +415,27 @@
             border: 1px solid rgba(255,215,0,0.3);
             backdrop-filter: blur(10px);
         }
+
+        /* ✅ NUEVO: Badge NUEVO */
+        .nuevo-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, #52b54b, #2d8a3e);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(82,181,75,0.4);
+            animation: pulseNuevo 2s infinite;
+        }
+        @keyframes pulseNuevo {
+            0%, 100% { box-shadow: 0 2px 8px rgba(82,181,75,0.4); }
+            50% { box-shadow: 0 2px 15px rgba(82,181,75,0.7); }
+        }
         
         .fav-btn { 
             position: absolute; 
@@ -458,9 +461,25 @@
         .fav-btn:hover { background: rgba(255,215,0,0.3); transform: scale(1.1); }
         .fav-btn.active { color: #ffd700; opacity: 1; background: rgba(255,215,0,0.2); }
 
-        /* ============================================ */
-        /* REPRODUCTOR (INTACTO) */
-        /* ============================================ */
+        /* ✅ NUEVO: Indicador de posición */
+        .card-position {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.85);
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+
         #embyPlayer {
             position: fixed;
             inset: 0;
@@ -784,7 +803,7 @@
             .nav-links { display: none; }
             .fav-btn { opacity: 1; }
             .grid-canales { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-            .favorito-card, .historial-card { flex: 0 0 150px; }
+            .favorito-card, .historical-card { flex: 0 0 150px; }
             #embyPlayer.mini-mode { width: 280px; height: 170px; bottom: 10px; right: 10px; }
             .channel-transition .channel-logo { width: 80px; height: 80px; }
             .channel-transition .channel-name { font-size: 20px; }
@@ -835,9 +854,9 @@
             <div class="section-header"><h2 class="section-title">⭐ Mis Favoritos</h2></div>
             <div class="favoritos-scroll" id="favoritosContainer"></div>
         </div>
-        <div class="historial-section" id="historialSection" style="display:none;">
+        <div class="historical-section" id="historicalSection" style="display:none;">
             <div class="section-header"><h2 class="section-title">🕐 Vistos Recientemente</h2></div>
-            <div class="historial-scroll" id="historialContainer"></div>
+            <div class="historical-scroll" id="historicalContainer"></div>
         </div>
         <div id="categoriasContainer"><div class="loading">Cargando catálogo...</div></div>
     </div>
@@ -1253,6 +1272,17 @@
         });
 
         // ============================================
+        // ✅ NUEVA FUNCIÓN: Verificar si es canal nuevo (últimos 7 días)
+        // ============================================
+        function esCanalNuevo(canal) {
+            if (!canal.fechaAgregado) return false;
+            const fecha = canal.fechaAgregado.toDate ? canal.fechaAgregado.toDate() : new Date(canal.fechaAgregado);
+            const ahora = new Date();
+            const diasDiferencia = (ahora - fecha) / (1000 * 60 * 60 * 24);
+            return diasDiferencia <= 7;
+        }
+
+        // ============================================
         // FUNCIONES DE LA PÁGINA
         // ============================================
 
@@ -1308,8 +1338,8 @@
 
         function renderizarHistorial() {
             const historial = JSON.parse(localStorage.getItem('nubaraPlayHistorial') || '[]');
-            const section = document.getElementById('historialSection');
-            const container = document.getElementById('historialContainer');
+            const section = document.getElementById('historicalSection');
+            const container = document.getElementById('historicalContainer');
             if (historial.length === 0) { section.style.display = 'none'; return; }
             section.style.display = 'block';
             container.innerHTML = '';
@@ -1317,9 +1347,9 @@
                 const canal = todosLosCanales.find(c => c.id === item.id);
                 if (!canal) return;
                 const card = document.createElement('div');
-                card.className = 'historial-card';
+                card.className = 'historical-card';
                 const tiempo = getTiempoTranscurrido(item.fecha);
-                card.innerHTML = `<div class="historial-time">${tiempo}</div><div class="historial-img"><img src="${canal.logo}" alt="${canal.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x120/181818/808080?text=TV'"></div><div class="historial-name">${canal.nombre}</div>`;
+                card.innerHTML = `<div class="historical-time">${tiempo}</div><div class="historical-img"><img src="${canal.logo}" alt="${canal.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x120/181818/808080?text=TV'"></div><div class="historical-name">${canal.nombre}</div>`;
                 card.onclick = () => abrirReproductor(canal);
                 container.appendChild(card);
             });
@@ -1334,6 +1364,9 @@
             return `Hace ${Math.floor(diff/86400)}d`;
         }
 
+        // ============================================
+        // ✅ FUNCIÓN MODIFICADA: Orden alfabético + Badge NUEVO
+        // ============================================
         function renderizarCategorias() {
             const container = document.getElementById('categoriasContainer');
             const busqueda = document.getElementById('buscadorInput').value.toLowerCase();
@@ -1348,24 +1381,49 @@
                 if (!categoriasMap[cat]) categoriasMap[cat] = [];
                 categoriasMap[cat].push(canal);
             });
+            
             container.innerHTML = '';
+            
+            // ✅ Ordenar categorías alfabéticamente
             Object.keys(categoriasMap).sort().forEach(categoria => {
                 const canales = categoriasMap[categoria];
+                
+                // ✅ Ordenar canales alfabéticamente por nombre (A-Z)
+                canales.sort((a, b) => {
+                    const nombreA = (a.nombre || '').toLowerCase();
+                    const nombreB = (b.nombre || '').toLowerCase();
+                    return nombreA.localeCompare(nombreB, 'es', { sensitivity: 'base' });
+                });
+                
                 const icono = iconosCat[categoria] || '📡';
                 const section = document.createElement('div');
                 section.className = 'categoria-section';
                 section.innerHTML = `<div class="categoria-header"><span class="categoria-icon">${icono}</span><h2 class="categoria-title">${categoria}</h2><span class="categoria-count">${canales.length} canales</span></div><div class="grid-canales"></div>`;
                 container.appendChild(section);
                 const grid = section.querySelector('.grid-canales');
-                canales.forEach(canal => {
+                
+                // ✅ Renderizar cada canal con badge NUEVO si aplica
+                canales.forEach((canal, index) => {
                     const favoritos = JSON.parse(localStorage.getItem('nubaraPlayFavoritos') || '[]');
                     const esFav = favoritos.includes(canal.id);
                     const esEnVivo = (categoria === 'Deportes' || categoria === 'Noticias');
-                    const liveHTML = esEnVivo ? '<div class="live-indicator">EN VIVO</div>' : '';
+                    const esNuevo = esCanalNuevo(canal);
                     const calidad = canal.calidad || 'HD';
+                    
+                    const liveHTML = esEnVivo ? '<div class="live-indicator">EN VIVO</div>' : '';
+                    const nuevoHTML = esNuevo ? '<div class="nuevo-badge">NUEVO</div>' : '';
+                    
                     const card = document.createElement('div');
                     card.className = 'card';
-                    card.innerHTML = `<div class="card-img-container">${liveHTML}<div class="quality-badge">${calidad}</div><img src="${canal.logo}" alt="${canal.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x120/181818/808080?text=TV'"></div><button class="fav-btn ${esFav ? 'active' : ''}" onclick="toggleFavorito('${canal.id}', event)">${esFav ? '★' : '☆'}</button>`;
+                    card.innerHTML = `
+                        <div class="card-img-container">
+                            ${liveHTML}
+                            ${nuevoHTML}
+                            <div class="quality-badge">${calidad}</div>
+                            <img src="${canal.logo}" alt="${canal.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x120/181818/808080?text=TV'">
+                        </div>
+                        <button class="fav-btn ${esFav ? 'active' : ''}" onclick="toggleFavorito('${canal.id}', event)">${esFav ? '★' : '☆'}</button>
+                    `;
                     card.onclick = function(e) { if (!e.target.classList.contains('fav-btn')) abrirReproductor(canal); };
                     grid.appendChild(card);
                 });
