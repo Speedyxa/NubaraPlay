@@ -1,0 +1,426 @@
+[
+  {
+    "nombre": "Stingray Christian Hits",
+    "url": "https://lotus.stingray.com/manifest/ose-144ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Christian+Hits",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Cityscapes",
+    "url": "https://aka-live1050.delivery.roku.com/7572d640-7373-4137-8b14-a3afff395349/t2-origin/out/v1/live.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Cityscapes",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Classic Rock",
+    "url": "https://lotus.stingray.com/manifest/ose-101ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Classic+Rock",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Classica",
+    "url": "https://lotus.stingray.com/manifest/classica-cla008-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Classica",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Cozy Cafe",
+    "url": "https://aka-live1050.delivery.roku.com/372c813e-1fb9-41d4-a4d0-5fbd803659c5/t2-origin/out/v1/live.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Cozy+Cafe",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Country Greats",
+    "url": "https://lotus.stingray.com/manifest/ose-109ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Country+Greats",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray DJAZZ",
+    "url": "https://lotus.stingray.com/manifest/djazz-djaads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=DJAZZ",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Easy Listening",
+    "url": "https://lotus.stingray.com/manifest/ose-137ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Easy+Listening",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Epoca Dorada Del Cine Mexicano",
+    "url": "https://lotus.stingray.com/manifest/ose-219ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Cine+Mexicano",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Euro Hits",
+    "url": "https://lotus.stingray.com/manifest/ose-214ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Euro+Hits",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Exitos Regional Mexicanos",
+    "url": "https://lotus.stingray.com/manifest/ose-226ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Exitos+Mexicanos",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Fado Classics",
+    "url": "https://lotus.stingray.com/manifest/ose-346ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Fado+Classics",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Flashback 70s",
+    "url": "https://lotus.stingray.com/manifest/ose-115ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Flashback+70s",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Franco Country",
+    "url": "https://lotus.stingray.com/manifest/ose-010ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Franco+Country",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Franco Pop",
+    "url": "https://lotus.stingray.com/manifest/ose-013ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Franco+Pop",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Franco Retro",
+    "url": "https://lotus.stingray.com/manifest/ose-043ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Franco+Retro",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Greatest Hits",
+    "url": "https://lotus.stingray.com/manifest/ose-455ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Greatest+Hits",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Green Noise",
+    "url": "https://lotus.stingray.com/manifest/ose-815ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Green+Noise",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Hip Hop R&B",
+    "url": "https://lotus.stingray.com/manifest/ose-133ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Hip+Hop+R%26B",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Hit List",
+    "url": "https://lotus.stingray.com/manifest/ose-107ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Hit+List",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Holiday Hits",
+    "url": "https://lotus.stingray.com/manifest/ose-155ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Holiday+Hits",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Holidayscapes",
+    "url": "https://lotus.stingray.com/manifest/holidayscapes-hol001ads_hol001-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Holidayscapes",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Hot Country",
+    "url": "https://lotus.stingray.com/manifest/ose-108ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Hot+Country",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Italo Disco",
+    "url": "https://lotus.stingray.com/manifest/ose-311ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Italo+Disco",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Jukebox Oldies",
+    "url": "https://lotus.stingray.com/manifest/ose-021ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Jukebox+Oldies",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Karaoke",
+    "url": "https://lotus.stingray.com/manifest/karaoke-kar000-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Karaoke",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray le Palmares",
+    "url": "https://lotus.stingray.com/manifest/ose-060ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=le+Palmares",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray MPB",
+    "url": "https://lotus.stingray.com/manifest/ose-204ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=MPB",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Music For Focus",
+    "url": "https://lotus.stingray.com/manifest/ose-814ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Music+For+Focus",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Movie Music",
+    "url": "https://lotus.stingray.com/manifest/cmusic-cme004-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Movie+Music",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Naturescape",
+    "url": "https://lotus.stingray.com/manifest/naturescape-a003-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Naturescape",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Nostalgie",
+    "url": "https://lotus.stingray.com/manifest/ose-014ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Nostalgie",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Nothin' But 90s",
+    "url": "https://lotus.stingray.com/manifest/ose-142ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Nothin+90s",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Peaceful Piano",
+    "url": "https://lotus.stingray.com/manifest/ose-807ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Peaceful+Piano",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Pop Adult",
+    "url": "https://lotus.stingray.com/manifest/ose-104ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Pop+Adult",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Pop Mexicano 80s",
+    "url": "https://lotus.stingray.com/manifest/ose-218ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Pop+Mex+80s",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Qello Concerts",
+    "url": "https://lotus.stingray.com/manifest/qello-qello001-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Qello+Concerts",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Reggaeton",
+    "url": "https://lotus.stingray.com/manifest/ose-176ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Reggaeton",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Remember the 80s",
+    "url": "https://lotus.stingray.com/manifest/ose-128ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Remember+80s",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Rock Alternative",
+    "url": "https://lotus.stingray.com/manifest/ose-102ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Rock+Alternative",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Romance Latino",
+    "url": "https://lotus.stingray.com/manifest/ose-202ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Romance+Latino",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Smooth Jazz",
+    "url": "https://lotus.stingray.com/manifest/ose-140ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Smooth+Jazz",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Soccer Anthems",
+    "url": "https://lotus.stingray.com/manifest/ose-347ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Soccer+Anthems",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Soft Hits",
+    "url": "https://lotus.stingray.com/manifest/ose-237ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Soft+Hits",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Soul Storm",
+    "url": "https://lotus.stingray.com/manifest/ose-134ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Soul+Storm",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Souvenirs",
+    "url": "https://lotus.stingray.com/manifest/ose-012ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Souvenirs",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Thai Pop",
+    "url": "https://lotus.stingray.com/manifest/ose-314ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Thai+Pop",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray The Spa",
+    "url": "https://lotus.stingray.com/manifest/ose-122ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=The+Spa",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray TikTok Radio",
+    "url": "https://lotus.stingray.com/manifest/ose-185ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=TikTok+Radio",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Today's KPOP",
+    "url": "https://lotus.stingray.com/manifest/ose-317ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Today's+KPOP",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Today's Latin Pop",
+    "url": "https://lotus.stingray.com/manifest/ose-190ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Latin+Pop",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray Y2K",
+    "url": "https://lotus.stingray.com/manifest/ose-232ads-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=Y2K",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Stingray ZenLIFE",
+    "url": "https://lotus.stingray.com/manifest/zenlife-zen001-montreal/samsungtvplus/master.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/1a1a1a/52b54b?text=ZenLIFE",
+    "tipo": "hls",
+    "calidad": "HD"
+  }
+]
