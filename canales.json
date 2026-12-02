@@ -1,26 +1,298 @@
 [
   {
-    "nombre": "ESPN",
-    "url": "https://corsproxy.io/?http://181.78.106.127:5000/play/a0qf/index.m3u8",
-    "categoria": "Deportes",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/1200px-ESPN_wordmark.svg.png",
-    "tipo": "auto",
+    "nombre": "Claro Cinema",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a001/index.m3u8",
+    "categoria": "Cine",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=Claro+Cinema",
+    "tipo": "hls",
     "calidad": "HD"
   },
   {
-    "nombre": "Claro Cinema",
-    "url": "https://corsproxy.io/?http://181.78.106.127:5000/play/a001/index.m3u8",
+    "nombre": "Cine Latino",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0rh/index.m3u8",
     "categoria": "Cine",
-    "logo": "https://via.placeholder.com/200x120/181818/808080?text=Claro+Cinema",
-    "tipo": "auto",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=Cine+Latino",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "CineCanal",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca095/index.m3u8",
+    "categoria": "Cine",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=CineCanal",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "CINECANAL HD",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0ql/index.m3u8",
+    "categoria": "Cine",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=CINECANAL+HD",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "CineMax",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca079/index.m3u8",
+    "categoria": "Cine",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=CineMax",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Golden",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca076/index.m3u8",
+    "categoria": "Cine",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=Golden",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "GOLDEN PLUS",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca078/index.m3u8",
+    "categoria": "Cine",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=GOLDEN+PLUS",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "DE PELICULA MX",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca073/index.m3u8",
+    "categoria": "Cine",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=DE+PELICULA+MX",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "PLATINO",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca081/index.m3u8",
+    "categoria": "Cine",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=PLATINO",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "TCM",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a003/index.m3u8",
+    "categoria": "Cine",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=TCM",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "HBO Family HD",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0o8/index.m3u8",
+    "categoria": "HBO",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=HBO+Family",
+    "tipo": "hls",
     "calidad": "HD"
   },
   {
     "nombre": "HBO Plus HD",
-    "url": "https://corsproxy.io/?http://181.78.106.127:5000/play/ca070/index.m3u8",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca070/index.m3u8",
     "categoria": "HBO",
     "logo": "https://via.placeholder.com/200x120/181818/808080?text=HBO+Plus",
-    "tipo": "auto",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "HBO XTREME",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca069/index.m3u8",
+    "categoria": "HBO",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=HBO+XTREME",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "HBO2 HD",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0on/index.m3u8",
+    "categoria": "HBO",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=HBO2",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "ESPN",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0qf/index.m3u8",
+    "categoria": "Deportes",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/1200px-ESPN_wordmark.svg.png",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "ESPN HD",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca033/index.m3u8",
+    "categoria": "Deportes",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/1200px-ESPN_wordmark.svg.png",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "ESPN 2",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0qg/index.m3u8",
+    "categoria": "Deportes",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/1200px-ESPN_wordmark.svg.png",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "TUDN MX",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca025/index.m3u8",
+    "categoria": "Deportes",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=TUDN+MX",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "FOX",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a00b/index.m3u8",
+    "categoria": "Deportes",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=FOX",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "BBC News",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0pe/index.m3u8",
+    "categoria": "Noticias",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=BBC+News",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "CNNE",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca019/index.m3u8",
+    "categoria": "Noticias",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=CNNE",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "France24",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0pf/index.m3u8",
+    "categoria": "Noticias",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=France24",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "AMC",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0pd/index.m3u8",
+    "categoria": "Series",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=AMC",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "AXN",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0pb/index.m3u8",
+    "categoria": "Series",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=AXN",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "FX",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca075/index.m3u8",
+    "categoria": "Series",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=FX",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "TNT",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0pc/index.m3u8",
+    "categoria": "Series",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=TNT",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "WARNER HD",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca071/index.m3u8",
+    "categoria": "Series",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=WARNER+HD",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Discovery Channel",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0qb/index.m3u8",
+    "categoria": "Documentales",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=Discovery",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "History Channel",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0qd/index.m3u8",
+    "categoria": "Documentales",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=History",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "National Geographic",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0p6/index.m3u8",
+    "categoria": "Documentales",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=Nat+Geo",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Animal Planet",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0qc/index.m3u8",
+    "categoria": "Documentales",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=Animal+Planet",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Cartoon Network",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0ow/index.m3u8",
+    "categoria": "Infantil",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=Cartoon+Network",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Disney",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca053/index.m3u8",
+    "categoria": "Infantil",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=Disney",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Disney JR",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a0oy/index.m3u8",
+    "categoria": "Infantil",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=Disney+JR",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "Discovery Kids",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca048/index.m3u8",
+    "categoria": "Infantil",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=Discovery+Kids",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "HTV",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/a004/index.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=HTV",
+    "tipo": "hls",
+    "calidad": "HD"
+  },
+  {
+    "nombre": "BANDAMAX",
+    "url": "https://nubaraplay.vercel.app/api/proxy?url=http://181.78.106.127:5000/play/ca064/index.m3u8",
+    "categoria": "Musica",
+    "logo": "https://via.placeholder.com/200x120/181818/808080?text=BANDAMAX",
+    "tipo": "hls",
     "calidad": "HD"
   }
 ]
