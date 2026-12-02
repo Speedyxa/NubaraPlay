@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
   <style>
-    /* ============ VARIABLES DE TEMA ============ */
+    /* ============ SOLO COLORES, NUNCA LAYOUT ============ */
     :root {
       --bg-body: #1f2329;
       --bg-card: #2b3036;
@@ -17,7 +17,6 @@
       --text: #ffffff;
       --text-muted: #adb5bd;
       --border: #4b545c;
-      --accent: #4a6fa5;
     }
     [data-theme="light"] {
       --bg-body: #f4f6f9;
@@ -27,203 +26,79 @@
       --text: #212529;
       --text-muted: #6c757d;
       --border: #dee2e6;
-      --accent: #4a6fa5;
     }
 
-    /* ============ FORZAR TEMA OSCURO EN TODO ============ */
-    body, body.hold-transition, .wrapper, .content-wrapper, .content, .content-header, .container-fluid {
-      background: var(--bg-body) !important;
-      color: var(--text) !important;
-    }
+    /* BODY Y WRAPPER - solo colores */
+    body { background-color: var(--bg-body) !important; color: var(--text) !important; }
+    .content-wrapper { background-color: var(--bg-body) !important; }
+    .content-header h1 { color: var(--text) !important; }
 
     /* NAVBAR */
-    .main-header.navbar, .main-header.navbar-white {
-      background: var(--bg-card) !important;
-      border-bottom: 1px solid var(--border) !important;
-    }
-    .main-header .nav-link, .main-header .navbar-brand, .brand-text {
-      color: var(--text) !important;
-    }
+    .main-header { background-color: var(--bg-card) !important; border-bottom: 1px solid var(--border) !important; }
+    .main-header .nav-link, .main-header .navbar-brand, .brand-text { color: var(--text) !important; }
 
     /* SIDEBAR */
-    .main-sidebar, .sidebar {
-      background: var(--bg-card) !important;
-    }
-    .nav-sidebar .nav-link p, .brand-link .brand-text {
-      color: var(--text) !important;
-    }
+    .main-sidebar { background-color: var(--bg-card) !important; }
+    .nav-sidebar .nav-link p { color: var(--text) !important; }
+    .brand-link .brand-text { color: var(--text) !important; }
 
     /* FOOTER */
-    .main-footer {
-      background: var(--bg-card) !important;
-      color: var(--text-muted) !important;
-      border-top: 1px solid var(--border) !important;
-    }
+    .main-footer { background-color: var(--bg-card) !important; color: var(--text-muted) !important; border-top: 1px solid var(--border) !important; }
 
-    /* CARDS */
-    .card, .form-card, .table-card, .card-primary, .card-body, .card-header {
-      background: var(--bg-card) !important;
-      color: var(--text) !important;
-      border: 1px solid var(--border) !important;
-    }
+    /* CARDS - SOLO COLOR DE FONDO */
+    .card { background-color: var(--bg-card) !important; border-color: var(--border) !important; }
+    .card-header { background-color: var(--bg-card) !important; border-bottom: 1px solid var(--border) !important; color: var(--text) !important; }
+    .card-body { background-color: var(--bg-card) !important; color: var(--text) !important; }
+    .form-card { background-color: var(--bg-card) !important; color: var(--text) !important; }
 
-    /* TABLAS - FORZAR TODO */
-    .table, .table-responsive, .table-hover {
-      background: var(--bg-card) !important;
-      color: var(--text) !important;
-    }
-    .table thead th, .table thead.thead-light th, .table thead.thead-dark th {
-      background: var(--bg-hover) !important;
-      color: var(--text) !important;
-      border-bottom: 2px solid var(--border) !important;
-      border-color: var(--border) !important;
-    }
-    .table tbody tr, .table tbody tr td {
-      background: var(--bg-card) !important;
+    /* TABLAS - SOLO COLORES */
+    .table { color: var(--text) !important; }
+    .table thead th { background-color: var(--bg-hover) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    .table tbody td { background-color: var(--bg-card) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    .table-hover tbody tr:hover td { background-color: var(--bg-hover) !important; color: var(--text) !important; }
+
+    /* INPUTS - SOLO COLORES */
+    .form-control, input[type="text"], input[type="url"], input[type="number"], select, textarea {
+      background-color: var(--bg-input) !important;
       color: var(--text) !important;
       border-color: var(--border) !important;
     }
-    .table tbody td {
-      background: var(--bg-card) !important;
-      color: var(--text) !important;
-      border-color: var(--border) !important;
-    }
-    .table tbody tr:hover, .table-hover tbody tr:hover {
-      background: var(--bg-hover) !important;
-    }
-    .table tbody tr:hover td {
-      background: var(--bg-hover) !important;
-      color: var(--text) !important;
-    }
-    .table-striped tbody tr:nth-of-type(odd) {
-      background: var(--bg-card) !important;
-    }
-    .table-striped tbody tr:nth-of-type(even) {
-      background: var(--bg-hover) !important;
-    }
+    .form-control::placeholder { color: var(--text-muted) !important; }
+    select option { background-color: var(--bg-card) !important; color: var(--text) !important; }
+    label { color: var(--text) !important; }
 
-    /* INPUTS Y FORMULARIOS */
-    .form-control, input[type="text"], input[type="url"], input[type="number"], input[type="email"], input[type="password"], select, textarea, .form-control-file {
-      background: var(--bg-input) !important;
-      color: var(--text) !important;
-      border: 1px solid var(--border) !important;
-    }
-    .form-control:focus, select:focus, textarea:focus {
-      background: var(--bg-input) !important;
-      color: var(--text) !important;
-      border-color: #17a2b8 !important;
-      box-shadow: 0 0 0 0.2rem rgba(23,162,184,0.25) !important;
-    }
-    ::placeholder {
-      color: var(--text-muted) !important;
-      opacity: 1 !important;
-    }
-    select option {
-      background: var(--bg-card) !important;
-      color: var(--text) !important;
-    }
-    label {
-      color: var(--text) !important;
-    }
-
-    /* MODALS */
-    .modal-content {
-      background: var(--bg-card) !important;
-      color: var(--text) !important;
-      border: 1px solid var(--border) !important;
-    }
-    .modal-header {
-      background: var(--bg-card) !important;
-      border-bottom: 1px solid var(--border) !important;
-      color: var(--text) !important;
-    }
-    .modal-header .modal-title {
-      color: var(--text) !important;
-    }
-    .modal-body {
-      background: var(--bg-card) !important;
-      color: var(--text) !important;
-    }
-    .modal-body p, .modal-body label, .modal-body small {
-      color: var(--text) !important;
-    }
-    .modal-footer {
-      background: var(--bg-card) !important;
-      border-top: 1px solid var(--border) !important;
-    }
-    .close {
-      color: var(--text) !important;
-      text-shadow: none !important;
-    }
+    /* MODALS - SOLO COLORES */
+    .modal-content { background-color: var(--bg-card) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    .modal-header { background-color: var(--bg-card) !important; border-bottom-color: var(--border) !important; }
+    .modal-header .modal-title { color: var(--text) !important; }
+    .modal-body { background-color: var(--bg-card) !important; color: var(--text) !important; }
+    .modal-footer { background-color: var(--bg-card) !important; border-top-color: var(--border) !important; }
+    .close { color: var(--text) !important; }
 
     /* ALERTS */
-    .alert {
-      border: 1px solid var(--border) !important;
-    }
-    .alert-info { background: #0c5460 !important; color: #d1ecf1 !important; }
-    .alert-success { background: #155724 !important; color: #d4edda !important; }
-    .alert-danger { background: #721c24 !important; color: #f8d7da !important; }
-    .alert-warning { background: #856404 !important; color: #fff3cd !important; }
+    .alert-info { background-color: #0c5460 !important; color: #d1ecf1 !important; border-color: #17a2b8 !important; }
+    .alert-success { background-color: #155724 !important; color: #d4edda !important; border-color: #28a745 !important; }
+    .alert-danger { background-color: #721c24 !important; color: #f8d7da !important; border-color: #dc3545 !important; }
 
     /* BADGES */
-    .badge-categoria {
-      background: #17a2b8 !important;
-      color: #fff !important;
-      padding: 5px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-    }
-    .badge-tipo {
-      background: #6c757d !important;
-      color: #fff !important;
-      padding: 3px 8px;
-      border-radius: 10px;
-      font-size: 10px;
-      margin-left: 5px;
-    }
+    .badge-categoria { background-color: #17a2b8 !important; color: #fff !important; padding: 5px 10px; border-radius: 12px; font-size: 12px; }
+    .badge-tipo { background-color: #6c757d !important; color: #fff !important; padding: 3px 8px; border-radius: 10px; font-size: 10px; margin-left: 5px; }
 
     /* BOTONES */
-    .btn-accion {
-      padding: 6px 10px;
-      margin: 0 2px;
-      border-radius: 4px;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-editar { background: var(--accent) !important; color: #fff !important; }
-    .btn-editar:hover { background: #3a5a85 !important; }
-    .btn-eliminar { background: #dc3545 !important; color: #fff !important; }
-    .btn-eliminar:hover { background: #c82333 !important; }
-
-    .btn-guardar { background: #28a745 !important; color: #fff !important; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-    .btn-limpiar { background: #6c757d !important; color: #fff !important; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-    .btn-importar { background: #ffc107 !important; color: #212529 !important; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-
-    /* BUSCADOR */
-    .search-box { position: relative; }
-    .search-box input {
-      padding-left: 35px !important;
-      background: var(--bg-input) !important;
-      color: var(--text) !important;
-      border: 1px solid var(--border) !important;
-    }
-    .search-box i {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted) !important;
-      pointer-events: none;
-    }
+    .btn-editar { background-color: #4a6fa5 !important; color: #fff !important; }
+    .btn-eliminar { background-color: #dc3545 !important; color: #fff !important; }
+    .btn-guardar { background-color: #28a745 !important; color: #fff !important; }
+    .btn-limpiar { background-color: #6c757d !important; color: #fff !important; }
+    .btn-importar { background-color: #ffc107 !important; color: #212529 !important; }
 
     /* THEME TOGGLE */
     .theme-toggle {
-      background: transparent !important;
-      border: 2px solid var(--border) !important;
-      color: var(--text) !important;
+      background: transparent;
+      border: 2px solid var(--border);
+      color: var(--text);
       width: 40px;
       height: 40px;
-      border-radius: 50% !important;
+      border-radius: 50%;
       cursor: pointer;
       font-size: 18px;
       display: flex;
@@ -231,56 +106,26 @@
       justify-content: center;
       transition: all 0.3s;
     }
-    .theme-toggle:hover {
-      background: #e50914 !important;
-      border-color: #e50914 !important;
-      transform: rotate(180deg);
-    }
+    .theme-toggle:hover { background: #e50914; border-color: #e50914; transform: rotate(180deg); }
 
     /* PREVIEW LOGO */
-    .preview-logo {
-      width: 80px;
-      height: 50px;
-      object-fit: contain;
-      background: #000;
-      border-radius: 4px;
-      padding: 3px;
-      margin-top: 5px;
-      display: none;
-      border: 1px solid var(--border);
-    }
+    .preview-logo { width: 80px; height: 50px; object-fit: contain; background: #000; border-radius: 4px; padding: 3px; margin-top: 5px; display: none; border: 1px solid var(--border); }
     .preview-logo.show { display: block; }
 
     /* SCROLLBAR */
     ::-webkit-scrollbar { width: 10px; height: 10px; }
     ::-webkit-scrollbar-track { background: var(--bg-input); }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    ::-webkit-scrollbar-thumb:hover { background: #4a6fa5; }
 
     /* SWEETALERT2 */
-    .swal2-popup {
-      background: var(--bg-card) !important;
-      color: var(--text) !important;
-    }
+    .swal2-popup { background-color: var(--bg-card) !important; color: var(--text) !important; }
     .swal2-title, .swal2-content { color: var(--text) !important; }
-    .swal2-input, .swal2-textarea {
-      background: var(--bg-input) !important;
-      color: var(--text) !important;
-      border: 1px solid var(--border) !important;
-    }
+    .swal2-input, .swal2-textarea { background-color: var(--bg-input) !important; color: var(--text) !important; border-color: var(--border) !important; }
 
     /* TABS */
-    .nav-tabs { border-bottom: 1px solid var(--border) !important; }
-    .nav-tabs .nav-link {
-      color: var(--text-muted) !important;
-      background: var(--bg-input) !important;
-      border: 1px solid var(--border) !important;
-    }
-    .nav-tabs .nav-link.active {
-      background: #ffc107 !important;
-      color: #212529 !important;
-      font-weight: bold !important;
-    }
+    .nav-tabs .nav-link { color: var(--text-muted) !important; background-color: var(--bg-input) !important; border-color: var(--border) !important; }
+    .nav-tabs .nav-link.active { background-color: #ffc107 !important; color: #212529 !important; font-weight: bold !important; }
 
     * { transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
   </style>
@@ -328,59 +173,74 @@
           
           <!-- FORMULARIO IZQUIERDO -->
           <div class="col-md-4">
-            <div class="form-card">
-              <h4 style="margin-bottom:20px; color:#ffc107;"><i class="fas fa-plus-circle"></i> Agregar Canal</h4>
-              
-              <label><i class="fas fa-tv"></i> Nombre del Canal</label>
-              <input type="text" id="inputNombre" placeholder="Ej: TUDN, ESPN, CNN">
-              
-              <label><i class="fas fa-image"></i> URL del Logo</label>
-              <input type="url" id="inputLogo" placeholder="https://..." oninput="previewLogo(this.value, 'previewLogoNuevo')">
-              <img id="previewLogoNuevo" class="preview-logo" alt="preview">
-              
-              <label><i class="fas fa-link"></i> URL del Stream</label>
-              <input type="text" id="inputUrl" placeholder="https://... (m3u8, php, embed)">
-              
-              <label><i class="fas fa-folder"></i> Categoría</label>
-              <input type="text" id="inputCategoria" placeholder="Ej: Deportes, Noticias, Cine..." list="listaCategorias">
-              <datalist id="listaCategorias">
-                <option value="Deportes"><option value="Noticias"><option value="Cine">
-                <option value="Series"><option value="Documentales"><option value="Musica">
-                <option value="Infantil"><option value="Entretenimiento"><option value="Variedades">
-                <option value="HBO"><option value="TV Mexico"><option value="TV Centroamerica">
-                <option value="TV RD"><option value="TV Religiosa"><option value="Adulto"><option value="Otros">
-              </datalist>
-              <small style="color:var(--text-muted); font-size:11px;">Puedes escribir cualquier nombre de categoría nuevo.</small>
-              
-              <label style="margin-top:15px;"><i class="fas fa-cogs"></i> Tipo de Reproductor</label>
-              <select id="inputTipo">
-                <option value="auto">Auto (detectar por URL)</option>
-                <option value="hls">HLS (.m3u8)</option>
-                <option value="iframe">iFrame (.php, embed)</option>
-              </select>
+            <div class="card form-card">
+              <div class="card-header">
+                <h4 style="margin:0; color:#ffc107;"><i class="fas fa-plus-circle"></i> Agregar Canal</h4>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label><i class="fas fa-tv"></i> Nombre del Canal</label>
+                  <input type="text" class="form-control" id="inputNombre" placeholder="Ej: TUDN, ESPN, CNN">
+                </div>
+                
+                <div class="form-group">
+                  <label><i class="fas fa-image"></i> URL del Logo</label>
+                  <input type="url" class="form-control" id="inputLogo" placeholder="https://..." oninput="previewLogo(this.value, 'previewLogoNuevo')">
+                  <img id="previewLogoNuevo" class="preview-logo" alt="preview">
+                </div>
+                
+                <div class="form-group">
+                  <label><i class="fas fa-link"></i> URL del Stream</label>
+                  <input type="text" class="form-control" id="inputUrl" placeholder="https://... (m3u8, php, embed)">
+                </div>
+                
+                <div class="form-group">
+                  <label><i class="fas fa-folder"></i> Categoría</label>
+                  <input type="text" class="form-control" id="inputCategoria" placeholder="Ej: Deportes, Noticias, Cine..." list="listaCategorias">
+                  <datalist id="listaCategorias">
+                    <option value="Deportes"><option value="Noticias"><option value="Cine">
+                    <option value="Series"><option value="Documentales"><option value="Musica">
+                    <option value="Infantil"><option value="Entretenimiento"><option value="Variedades">
+                    <option value="HBO"><option value="TV Mexico"><option value="TV Centroamerica">
+                    <option value="TV RD"><option value="TV Religiosa"><option value="Adulto"><option value="Otros">
+                  </datalist>
+                  <small style="color:var(--text-muted); font-size:11px;">Puedes escribir cualquier nombre de categoría nuevo.</small>
+                </div>
+                
+                <div class="form-group">
+                  <label><i class="fas fa-cogs"></i> Tipo de Reproductor</label>
+                  <select class="form-control" id="inputTipo">
+                    <option value="auto">Auto (detectar por URL)</option>
+                    <option value="hls">HLS (.m3u8)</option>
+                    <option value="iframe">iFrame (.php, embed)</option>
+                  </select>
+                </div>
 
-              <label><i class="fas fa-signal"></i> Calidad</label>
-              <select id="inputCalidad">
-                <option value="HD">HD</option>
-                <option value="SD">SD</option>
-                <option value="4K">4K</option>
-                <option value="FHD">Full HD</option>
-              </select>
-              
-              <button class="btn-guardar" onclick="guardarCanal()"><i class="fas fa-save"></i> Guardar</button>
-              <button class="btn-limpiar" onclick="limpiarFormulario()"><i class="fas fa-eraser"></i> Limpiar</button>
-              <button class="btn-importar" data-toggle="modal" data-target="#modalImportarJSON"><i class="fas fa-file-import"></i> Importar Lista JSON</button>
+                <div class="form-group">
+                  <label><i class="fas fa-signal"></i> Calidad</label>
+                  <select class="form-control" id="inputCalidad">
+                    <option value="HD">HD</option>
+                    <option value="SD">SD</option>
+                    <option value="4K">4K</option>
+                    <option value="FHD">Full HD</option>
+                  </select>
+                </div>
+                
+                <button class="btn btn-success btn-block btn-guardar" onclick="guardarCanal()"><i class="fas fa-save"></i> Guardar</button>
+                <button class="btn btn-secondary btn-block btn-limpiar" onclick="limpiarFormulario()"><i class="fas fa-eraser"></i> Limpiar</button>
+                <button class="btn btn-warning btn-block btn-importar" data-toggle="modal" data-target="#modalImportarJSON"><i class="fas fa-file-import"></i> Importar Lista JSON</button>
+              </div>
             </div>
           </div>
 
           <!-- TABLA DERECHA -->
           <div class="col-md-8">
-            <div class="table-card">
-              <div class="table-card-header">
-                <span><i class="fas fa-list"></i> Canales Existentes (<span id="totalCanales">0</span>)</span>
-                <div class="search-box">
-                  <i class="fas fa-search"></i>
-                  <input type="text" id="buscarCanal" placeholder="Buscar..." class="form-control form-control-sm" style="width:200px;">
+            <div class="card table-card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 style="margin:0; color:#fff;"><i class="fas fa-list"></i> Canales Existentes (<span id="totalCanales">0</span>)</h4>
+                <div class="search-box" style="position:relative;">
+                  <i class="fas fa-search" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); pointer-events:none;"></i>
+                  <input type="text" id="buscarCanal" class="form-control" placeholder="Buscar..." style="padding-left:35px; width:200px;">
                 </div>
               </div>
               <div class="card-body p-0">
@@ -418,7 +278,7 @@
 <div class="modal fade" id="modalEditarCanal" tabindex="-1" role="dialog">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
-      <div class="modal-header bg-info">
+      <div class="modal-header">
         <h5 class="modal-title"><i class="fas fa-edit"></i> Editar Canal</h5>
         <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
       </div>
@@ -485,7 +345,7 @@
 <div class="modal fade" id="modalImportarJSON" tabindex="-1" role="dialog">
   <div class="modal-dialog modal-lg" role="document">
     <div class="modal-content">
-      <div class="modal-header bg-warning">
+      <div class="modal-header">
         <h5 class="modal-title"><i class="fas fa-file-import"></i> Importar Canales desde JSON</h5>
         <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
       </div>
@@ -498,7 +358,7 @@
             <a class="nav-link" data-toggle="tab" href="#tab-remote"><i class="fas fa-globe"></i> URL Remota</a>
           </li>
         </ul>
-        <div class="tab-content">
+        <div class="tab-content pt-3">
           <div class="tab-pane fade show active" id="tab-local">
             <p class="text-muted">Selecciona un archivo <code>.json</code> desde tu computadora.</p>
             <div class="form-group"><input type="file" id="fileInput" class="form-control-file" accept=".json,application/json"></div>
@@ -514,7 +374,7 @@
             <button type="button" class="btn btn-primary" onclick="descargarJSON()"><i class="fas fa-download"></i> Descargar y Previsualizar</button>
             <div class="mt-3">
               <label>Vista previa:</label>
-              <textarea id="urlPreview" class="form-control" rows="6" readonly style="font-size:11px;"></textarea>
+              <textarea id="urlPreview" class="form-control" rows="6" readonly></textarea>
             </div>
           </div>
         </div>
@@ -608,15 +468,15 @@
       const nombreSeguro = (c.nombre || '').replace(/'/g, "\\'");
       return `
         <tr>
-          <td><img src="${logo}" onerror="this.src='https://via.placeholder.com/50x50/181818/808080?text=TV'"></td>
+          <td><img src="${logo}" style="width:50px; height:50px; object-fit:contain; background:#000; border-radius:4px; padding:3px;" onerror="this.src='https://via.placeholder.com/50x50/181818/808080?text=TV'"></td>
           <td><strong>${nombreEsc}</strong></td>
           <td><span class="badge-categoria">${c.categoria || 'General'}</span></td>
           <td><small>${(c.url || '').substring(0, 25)}...${tipoBadge}</small></td>
           <td>
-            <button class="btn-accion btn-editar" onclick="editarCanal('${c.id}')" title="Editar">
+            <button class="btn btn-sm btn-editar" onclick="editarCanal('${c.id}')" title="Editar">
               <i class="fas fa-edit"></i>
             </button>
-            <button class="btn-accion btn-eliminar" onclick="eliminarCanal('${c.id}', '${nombreSeguro}')" title="Eliminar">
+            <button class="btn btn-sm btn-eliminar" onclick="eliminarCanal('${c.id}', '${nombreSeguro}')" title="Eliminar">
               <i class="fas fa-trash"></i>
             </button>
           </td>
