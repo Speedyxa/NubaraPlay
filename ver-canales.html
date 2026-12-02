@@ -121,7 +121,7 @@
         .card:hover .fav-btn { opacity: 1; }
         .fav-btn.active { color: #ffd700; opacity: 1; background: rgba(0,0,0,0.8); }
 
-        /* ✅ MODAL CORREGIDO */
+        /* ✅ MODAL GRANDE - Controles visibles */
         #modalCanal { 
             position: fixed; 
             inset: 0; 
@@ -138,9 +138,9 @@
         .modal-box { 
             background: var(--bg-card); 
             border-radius: 16px; 
-            width: 100%; 
-            max-width: 900px;
-            max-height: 90vh;
+            width: 95%;
+            max-width: 1200px;
+            max-height: 95vh;
             overflow: hidden; 
             box-shadow: 0 25px 60px rgba(0,0,0,0.8); 
             border: 1px solid var(--border);
@@ -168,23 +168,7 @@
             margin: 0;
         }
         
-        .modal-close { 
-            background: var(--bg-card); 
-            border: 1px solid var(--border); 
-            color: #fff; 
-            width: 36px; 
-            height: 36px; 
-            border-radius: 50%; 
-            cursor: pointer; 
-            font-size: 18px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            transition: all 0.3s; 
-        }
-        .modal-close:hover { background: var(--accent); border-color: var(--accent); }
-        
-        .theater-btn { 
+        .modal-close, .theater-btn { 
             background: var(--bg-card); 
             border: 1px solid var(--border); 
             color: #fff; 
@@ -197,15 +181,16 @@
             align-items: center; 
             justify-content: center; 
             transition: all 0.3s; 
+            flex-shrink: 0;
         }
-        .theater-btn:hover { background: var(--accent); border-color: var(--accent); }
+        .modal-close:hover, .theater-btn:hover { background: var(--accent); border-color: var(--accent); }
         
         .modal-video { 
             position: relative; 
             width: 100%;
-            padding-bottom: 56.25%;
+            flex: 1;
+            min-height: 0;
             background: #000;
-            flex-shrink: 0;
             overflow: hidden;
         }
         
@@ -219,17 +204,17 @@
             object-fit: contain;
         }
 
+        /* ✅ MODO TEATRO */
         #modalCanal.theater-mode { padding: 0; }
         #modalCanal.theater-mode .modal-box {
             max-width: 100%;
             max-height: 100vh;
-            border-radius: 0;
+            width: 100%;
             height: 100vh;
+            border-radius: 0;
         }
         #modalCanal.theater-mode .modal-video {
-            padding-bottom: 0;
             height: calc(100vh - 66px);
-            flex: 1;
         }
 
         .loading, .no-results { text-align: center; padding: 80px 20px; color: var(--text-muted); font-size: 18px; }
@@ -244,8 +229,13 @@
             .agenda-card { flex: 0 0 260px; }
             .card { flex: 0 0 160px; }
             .favorito-card, .historial-card { flex: 0 0 160px; }
-            .modal-box { max-width: 100%; max-height: 85vh; margin: 10px; }
+            #modalCanal { padding: 10px; }
+            .modal-box { max-width: 100%; max-height: 90vh; width: 100%; }
             .modal-top h3 { font-size: 14px; }
+        }
+        @media (max-width: 480px) {
+            #modalCanal { padding: 5px; }
+            .modal-box { max-height: 85vh; }
         }
     </style>
 </head>
