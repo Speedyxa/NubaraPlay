@@ -20,7 +20,6 @@
             --text: #ffffff;
             --text-muted: #8a8a8a;
             --accent: #e50914;
-            --accent-hover: #f40612;
             --emby-green: #52b54b;
             --border: #2a2a2a;
             --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -37,6 +36,7 @@
             -webkit-font-smoothing: antialiased;
         }
         
+        /* NAVBAR */
         .navbar { 
             position: fixed; 
             top: 0; 
@@ -100,6 +100,7 @@
             border-color: rgba(255,255,255,0.4);
         }
 
+        /* HERO */
         .hero-section { 
             position: relative; 
             height: 45vh;
@@ -112,7 +113,6 @@
             margin-top: 70px;
             overflow: hidden;
         }
-        
         .hero-pattern {
             position: absolute;
             inset: 0;
@@ -121,12 +121,7 @@
                 radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 50%);
             opacity: 0.6;
         }
-        
-        .hero-content { 
-            position: relative; 
-            z-index: 2; 
-            max-width: 600px; 
-        }
+        .hero-content { position: relative; z-index: 2; max-width: 600px; }
         .hero-badge { 
             display: inline-flex; 
             align-items: center; 
@@ -158,15 +153,9 @@
             font-weight: 400;
         }
 
-        .buscador-section { 
-            padding: 30px 5% 20px; 
-            background: var(--bg-main);
-        }
-        .buscador-container { 
-            max-width: 500px; 
-            margin: 0 auto; 
-            position: relative; 
-        }
+        /* BUSCADOR */
+        .buscador-section { padding: 30px 5% 20px; background: var(--bg-main); }
+        .buscador-container { max-width: 500px; margin: 0 auto; position: relative; }
         .buscador-input { 
             width: 100%; 
             padding: 14px 20px 14px 48px; 
@@ -185,15 +174,9 @@
             box-shadow: 0 0 0 3px rgba(229,9,20,0.1);
         }
         .buscador-input::placeholder { color: var(--text-muted); }
-        .buscador-icon { 
-            position: absolute; 
-            left: 18px; 
-            top: 50%; 
-            transform: translateY(-50%); 
-            color: var(--text-muted); 
-            font-size: 15px; 
-        }
+        .buscador-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 15px; }
 
+        /* FILTROS */
         .filtros-section { 
             padding: 0 5% 25px; 
             background: var(--bg-main);
@@ -201,13 +184,7 @@
             top: 65px;
             z-index: 100;
         }
-        .filtros-container { 
-            display: flex; 
-            gap: 10px; 
-            overflow-x: auto; 
-            padding-bottom: 5px;
-            scrollbar-width: none;
-        }
+        .filtros-container { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
         .filtros-container::-webkit-scrollbar { display: none; }
         .filtro-chip { 
             background: var(--bg-card); 
@@ -222,44 +199,20 @@
             transition: all 0.2s;
             font-family: 'Inter', sans-serif;
         }
-        .filtro-chip:hover { 
-            background: var(--bg-card-hover);
-            color: #fff;
-            border-color: rgba(255,255,255,0.2);
-            transform: translateY(-1px);
-        }
-        .filtro-chip.active { 
-            background: var(--accent); 
-            border-color: var(--accent); 
-            color: #fff;
-            box-shadow: 0 4px 15px rgba(229,9,20,0.3);
-        }
+        .filtro-chip:hover { background: var(--bg-card-hover); color: #fff; border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+        .filtro-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 15px rgba(229,9,20,0.3); }
 
+        /* CONTENIDO */
         .content-section { padding: 10px 5% 60px; }
         
         .favoritos-section, .historial-section { margin-bottom: 50px; }
-        .section-header { 
-            display: flex; 
-            align-items: center; 
-            margin-bottom: 20px; 
-            gap: 12px;
-        }
-        .section-title { 
-            font-size: 22px; 
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
+        .section-header { display: flex; align-items: center; margin-bottom: 20px; gap: 12px; }
+        .section-title { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
 
-        .favoritos-scroll, .historial-scroll { 
-            display: flex; 
-            gap: 15px; 
-            overflow-x: auto; 
-            padding-bottom: 15px;
-            scrollbar-width: none;
-        }
+        .favoritos-scroll, .historial-scroll { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: none; }
         .favoritos-scroll::-webkit-scrollbar, .historial-scroll::-webkit-scrollbar { display: none; }
         
-        .favorito-card, .historical-card { 
+        .favorito-card, .historial-card { 
             flex: 0 0 180px; 
             background: var(--bg-card); 
             border-radius: 12px; 
@@ -270,80 +223,21 @@
             border: 1px solid var(--border);
         }
         .favorito-card { border: 2px solid #ffd700; }
-        .favorito-card:hover, .historical-card:hover { 
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        .favorito-img, .historical-img { 
-            width: 100%; 
-            aspect-ratio: 16/9; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            background: #000; 
-            padding: 20px;
-        }
-        .favorito-img img, .historical-img img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: contain;
-        }
-        .favorito-name, .historical-name { 
-            padding: 12px; 
-            text-align: center; 
-            font-size: 12px; 
-            font-weight: 600; 
-            background: var(--bg-card); 
-            white-space: nowrap; 
-            overflow: hidden; 
-            text-overflow: ellipsis;
-        }
-        .favorito-star { 
-            position: absolute; 
-            top: 8px; 
-            right: 8px; 
-            color: #ffd700; 
-            font-size: 16px;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
-        }
-        .historical-time { 
-            position: absolute; 
-            top: 8px; 
-            left: 8px; 
-            background: rgba(0,0,0,0.85); 
-            color: #fff; 
-            padding: 3px 8px; 
-            border-radius: 6px; 
-            font-size: 10px;
-            font-weight: 600;
-            backdrop-filter: blur(10px);
-        }
+        .favorito-card:hover, .historial-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .favorito-img, .historial-img { width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; background: #000; padding: 20px; }
+        .favorito-img img, .historial-img img { width: 100%; height: 100%; object-fit: contain; }
+        .favorito-name, .historial-name { padding: 12px; text-align: center; font-size: 12px; font-weight: 600; background: var(--bg-card); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .favorito-star { position: absolute; top: 8px; right: 8px; color: #ffd700; font-size: 16px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8)); }
+        .historial-time { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.85); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 600; backdrop-filter: blur(10px); }
 
+        /* CATEGORÍAS */
         .categoria-section { margin-bottom: 45px; }
-        .categoria-header { 
-            display: flex; 
-            align-items: center; 
-            gap: 12px; 
-            margin-bottom: 18px;
-        }
+        .categoria-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
         .categoria-icon { font-size: 20px; }
-        .categoria-title { 
-            font-size: 20px; 
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-        .categoria-count { 
-            color: var(--text-muted); 
-            font-size: 13px; 
-            font-weight: 500;
-            margin-left: auto;
-        }
+        .categoria-title { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+        .categoria-count { color: var(--text-muted); font-size: 13px; font-weight: 500; margin-left: auto; }
         
-        .grid-canales { 
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 15px;
-        }
+        .grid-canales { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
 
         .card { 
             background: var(--bg-card); 
@@ -355,179 +249,37 @@
             border: 1px solid var(--border);
             aspect-ratio: 16/10;
         }
-        .card:hover { 
-            transform: translateY(-5px) scale(1.03); 
-            z-index: 10; 
-            border-color: var(--accent); 
-            box-shadow: 0 15px 40px rgba(229,9,20,0.2);
-        }
-        .card-img-container { 
-            width: 100%; 
-            height: 100%;
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
-            padding: 25px;
-            position: relative;
-        }
-        .card img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: contain;
-            transition: transform 0.3s;
-        }
+        .card:hover { transform: translateY(-5px) scale(1.03); z-index: 10; border-color: var(--accent); box-shadow: 0 15px 40px rgba(229,9,20,0.2); }
+        .card-img-container { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%); padding: 25px; position: relative; }
+        .card img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s; }
         .card:hover img { transform: scale(1.05); }
         
-        .live-indicator { 
-            position: absolute; 
-            top: 10px; 
-            left: 10px; 
-            background: var(--accent); 
-            color: #fff; 
-            padding: 4px 10px; 
-            border-radius: 6px; 
-            font-size: 10px; 
-            font-weight: 700;
-            animation: pulse 1.5s infinite;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .live-indicator::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background: #fff;
-            border-radius: 50%;
-        }
+        .live-indicator { position: absolute; top: 10px; left: 10px; background: var(--accent); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; animation: pulse 1.5s infinite; display: flex; align-items: center; gap: 4px; }
+        .live-indicator::before { content: ''; width: 6px; height: 6px; background: #fff; border-radius: 50%; }
         
-        .quality-badge { 
-            position: absolute; 
-            bottom: 10px; 
-            right: 10px; 
-            background: rgba(0,0,0,0.85); 
-            color: #ffd700; 
-            padding: 3px 8px; 
-            border-radius: 6px; 
-            font-size: 10px; 
-            font-weight: 700;
-            border: 1px solid rgba(255,215,0,0.3);
-            backdrop-filter: blur(10px);
-        }
+        .quality-badge { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.85); color: #ffd700; padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; border: 1px solid rgba(255,215,0,0.3); backdrop-filter: blur(10px); }
 
-        /* ✅ NUEVO: Badge NUEVO */
-        .nuevo-badge {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: linear-gradient(135deg, #52b54b, #2d8a3e);
-            color: #fff;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 8px rgba(82,181,75,0.4);
-            animation: pulseNuevo 2s infinite;
-        }
-        @keyframes pulseNuevo {
-            0%, 100% { box-shadow: 0 2px 8px rgba(82,181,75,0.4); }
-            50% { box-shadow: 0 2px 15px rgba(82,181,75,0.7); }
-        }
+        .nuevo-badge { position: absolute; top: 10px; left: 10px; background: linear-gradient(135deg, #52b54b, #2d8a3e); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 2px 8px rgba(82,181,75,0.4); animation: pulseNuevo 2s infinite; }
+        @keyframes pulseNuevo { 0%, 100% { box-shadow: 0 2px 8px rgba(82,181,75,0.4); } 50% { box-shadow: 0 2px 15px rgba(82,181,75,0.7); } }
         
-        .fav-btn { 
-            position: absolute; 
-            top: 10px; 
-            right: 10px; 
-            background: rgba(0,0,0,0.7); 
-            border: none; 
-            color: #fff; 
-            width: 30px; 
-            height: 30px; 
-            border-radius: 8px; 
-            cursor: pointer; 
-            font-size: 14px; 
-            opacity: 0; 
-            transition: all 0.2s; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            z-index: 10;
-            backdrop-filter: blur(10px);
-        }
+        .fav-btn { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); border: none; color: #fff; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 14px; opacity: 0; transition: all 0.2s; display: flex; align-items: center; justify-content: center; z-index: 10; backdrop-filter: blur(10px); }
         .card:hover .fav-btn { opacity: 1; }
         .fav-btn:hover { background: rgba(255,215,0,0.3); transform: scale(1.1); }
         .fav-btn.active { color: #ffd700; opacity: 1; background: rgba(255,215,0,0.2); }
 
-        /* ✅ NUEVO: Indicador de posición */
-        .card-position {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: rgba(0,0,0,0.85);
-            color: #fff;
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 700;
-            border: 1px solid rgba(255,255,255,0.2);
-            backdrop-filter: blur(10px);
-        }
-
-        #embyPlayer {
-            position: fixed;
-            inset: 0;
-            background: #000;
-            z-index: 10000;
-            display: none;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+        /* REPRODUCTOR */
+        #embyPlayer { position: fixed; inset: 0; background: #000; z-index: 10000; display: none; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
         #embyPlayer.activo { display: block; }
 
-        .ambient-bg {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.5s;
-        }
+        .ambient-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
         .ambient-bg.visible { opacity: 1; }
-        .ambient-bg canvas {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: blur(80px) brightness(0.3) saturate(1.8);
-            transform: scale(1.3);
-        }
+        .ambient-bg canvas { width: 100%; height: 100%; object-fit: cover; filter: blur(80px) brightness(0.3) saturate(1.8); transform: scale(1.3); }
 
         #embyPlayer.theater-mode .emby-top-bar { opacity: 0; transition: opacity 0.3s; }
         #embyPlayer.theater-mode:hover .emby-top-bar { opacity: 1; }
 
-        #embyPlayer.mini-mode {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 380px;
-            height: 230px;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.9);
-            border: 2px solid rgba(255,255,255,0.15);
-            z-index: 9998;
-            cursor: move;
-            transition: all 0.3s;
-        }
-        #embyPlayer.mini-mode:hover {
-            border-color: var(--emby-green);
-            box-shadow: 0 25px 70px rgba(82, 181, 75, 0.3);
-        }
+        #embyPlayer.mini-mode { position: fixed; bottom: 20px; right: 20px; width: 380px; height: 230px; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.9); border: 2px solid rgba(255,255,255,0.15); z-index: 9998; cursor: move; transition: all 0.3s; }
+        #embyPlayer.mini-mode:hover { border-color: var(--emby-green); box-shadow: 0 25px 70px rgba(82, 181, 75, 0.3); }
         #embyPlayer.mini-mode .emby-top-bar { padding: 8px 12px; }
         #embyPlayer.mini-mode .emby-title { font-size: 12px; }
         #embyPlayer.mini-mode .emby-live-badge { font-size: 9px; padding: 2px 6px; }
@@ -537,257 +289,49 @@
         #embyPlayer.mini-mode .channel-transition,
         #embyPlayer.mini-mode .shortcuts-overlay { display: none !important; }
 
-        .emby-top-bar {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 10002;
-            display: flex;
-            align-items: center;
-            padding: 20px 30px;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
-            gap: 15px;
-        }
-
-        .emby-back-btn {
-            background: rgba(255,255,255,0.15);
-            border: none;
-            color: #fff;
-            font-size: 18px;
-            cursor: pointer;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-        }
+        .emby-top-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 10002; display: flex; align-items: center; padding: 20px 30px; background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); gap: 15px; }
+        .emby-back-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 18px; cursor: pointer; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
         .emby-back-btn:hover { background: var(--emby-green); transform: scale(1.1); }
-
-        .emby-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: #fff;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
-        }
-
-        .emby-live-badge {
-            background: var(--accent);
-            color: #fff;
-            padding: 4px 12px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: 700;
-            animation: pulse 2s infinite;
-        }
-
+        .emby-title { font-size: 20px; font-weight: 700; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+        .emby-live-badge { background: var(--accent); color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; animation: pulse 2s infinite; }
         .emby-top-right { margin-left: auto; display: flex; gap: 10px; }
-
-        .top-btn {
-            background: rgba(255,255,255,0.15);
-            border: none;
-            color: #fff;
-            font-size: 16px;
-            cursor: pointer;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-        }
+        .top-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 16px; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
         .top-btn:hover { background: var(--emby-green); transform: scale(1.1); }
         .top-btn.active { background: var(--emby-green); }
 
-        .video-js {
-            width: 100% !important;
-            height: 100vh !important;
-            position: relative;
-            z-index: 1;
-        }
-        .vjs-theme-emby .vjs-big-play-button {
-            background: rgba(255,255,255,0.2);
-            border: 3px solid rgba(255,255,255,0.5);
-            border-radius: 50%;
-            width: 100px;
-            height: 100px;
-            line-height: 94px;
-            font-size: 48px;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            backdrop-filter: blur(10px);
-        }
-        .vjs-theme-emby .vjs-big-play-button:hover {
-            background: var(--emby-green);
-            border-color: var(--emby-green);
-        }
-        .vjs-theme-emby .vjs-play-progress,
-        .vjs-theme-emby .vjs-volume-level { background-color: var(--emby-green); }
+        .video-js { width: 100% !important; height: 100vh !important; position: relative; z-index: 1; }
+        .vjs-theme-emby .vjs-big-play-button { background: rgba(255,255,255,0.2); border: 3px solid rgba(255,255,255,0.5); border-radius: 50%; width: 100px; height: 100px; line-height: 94px; font-size: 48px; top: 50%; left: 50%; transform: translate(-50%, -50%); backdrop-filter: blur(10px); }
+        .vjs-theme-emby .vjs-big-play-button:hover { background: var(--emby-green); border-color: var(--emby-green); }
+        .vjs-theme-emby .vjs-play-progress, .vjs-theme-emby .vjs-volume-level { background-color: var(--emby-green); }
         .vjs-theme-emby .vjs-slider { background-color: rgba(255,255,255,0.2); }
 
-        .channel-transition {
-            position: absolute;
-            inset: 0;
-            background: rgba(0,0,0,0.95);
-            z-index: 10006;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
-        }
+        .channel-transition { position: absolute; inset: 0; background: rgba(0,0,0,0.95); z-index: 10006; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
         .channel-transition.visible { opacity: 1; pointer-events: auto; }
-        .channel-transition .channel-logo {
-            width: 120px;
-            height: 120px;
-            object-fit: contain;
-            margin-bottom: 20px;
-            animation: scaleIn 0.4s;
-            border-radius: 12px;
-        }
-        .channel-transition .channel-name {
-            color: #fff;
-            font-size: 28px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            animation: fadeIn 0.4s;
-        }
-        .channel-transition .channel-category {
-            color: var(--emby-green);
-            font-size: 14px;
-            margin-top: 10px;
-            font-weight: 600;
-            animation: fadeIn 0.5s;
-        }
+        .channel-transition .channel-logo { width: 120px; height: 120px; object-fit: contain; margin-bottom: 20px; animation: scaleIn 0.4s; border-radius: 12px; }
+        .channel-transition .channel-name { color: #fff; font-size: 28px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; animation: fadeIn 0.4s; }
+        .channel-transition .channel-category { color: var(--emby-green); font-size: 14px; margin-top: 10px; font-weight: 600; animation: fadeIn 0.5s; }
 
-        .shortcuts-overlay {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(10,10,10,0.95);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 16px;
-            padding: 30px 40px;
-            z-index: 10005;
-            display: none;
-            backdrop-filter: blur(20px);
-            min-width: 340px;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
-        }
+        .shortcuts-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(10,10,10,0.95); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 30px 40px; z-index: 10005; display: none; backdrop-filter: blur(20px); min-width: 340px; box-shadow: 0 25px 60px rgba(0,0,0,0.8); }
         .shortcuts-overlay.visible { display: block; animation: fadeIn 0.3s; }
-        .shortcuts-overlay h3 {
-            color: #fff;
-            margin-bottom: 20px;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 15px;
-        }
+        .shortcuts-overlay h3 { color: #fff; margin-bottom: 20px; font-size: 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; }
         .shortcuts-overlay h3 i { color: var(--emby-green); }
-        .shortcut-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
+        .shortcut-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
         .shortcut-row:last-child { border-bottom: none; }
-        .shortcut-key {
-            background: rgba(255,255,255,0.1);
-            color: #fff;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-            font-weight: 700;
-            border: 1px solid rgba(255,255,255,0.2);
-        }
+        .shortcut-key { background: rgba(255,255,255,0.1); color: #fff; padding: 5px 12px; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 12px; font-weight: 700; border: 1px solid rgba(255,255,255,0.2); }
         .shortcut-desc { color: rgba(255,255,255,0.8); font-size: 14px; }
 
-        .quality-float {
-            position: absolute;
-            top: 80px;
-            right: 30px;
-            background: rgba(0,0,0,0.8);
-            color: #fff;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 700;
-            z-index: 10003;
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--emby-green);
-            display: none;
-            animation: fadeIn 0.3s;
-        }
+        .quality-float { position: absolute; top: 80px; right: 30px; background: rgba(0,0,0,0.8); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; z-index: 10003; backdrop-filter: blur(10px); border: 1px solid var(--emby-green); display: none; animation: fadeIn 0.3s; }
         .quality-float.visible { display: block; }
 
-        .buffer-indicator {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            z-index: 10004;
-        }
+        .buffer-indicator { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: none; flex-direction: column; align-items: center; gap: 12px; z-index: 10004; }
         .buffer-indicator.visible { display: flex; }
-        .buffer-spinner {
-            width: 50px;
-            height: 50px;
-            border: 3px solid rgba(255,255,255,0.1);
-            border-top-color: var(--emby-green);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
+        .buffer-spinner { width: 50px; height: 50px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--emby-green); border-radius: 50%; animation: spin 0.8s linear infinite; }
         .buffer-text { color: #fff; font-size: 13px; font-weight: 600; }
 
-        .emby-loading {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 70px;
-            height: 70px;
-            border: 5px solid rgba(255,255,255,0.1);
-            border-top-color: var(--emby-green);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            display: none;
-            z-index: 10003;
-        }
+        .emby-loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; border: 5px solid rgba(255,255,255,0.1); border-top-color: var(--emby-green); border-radius: 50%; animation: spin 1s linear infinite; display: none; z-index: 10003; }
         .emby-loading.visible { display: block; }
 
-        .toast {
-            position: absolute;
-            bottom: 100px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0,0,0,0.85);
-            color: #fff;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            z-index: 10007;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.1);
-            opacity: 0;
-            transition: opacity 0.3s;
-            pointer-events: none;
-        }
+        .toast { position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; z-index: 10007; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
         .toast.visible { opacity: 1; }
 
         @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
@@ -803,7 +347,7 @@
             .nav-links { display: none; }
             .fav-btn { opacity: 1; }
             .grid-canales { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-            .favorito-card, .historical-card { flex: 0 0 150px; }
+            .favorito-card, .historial-card { flex: 0 0 150px; }
             #embyPlayer.mini-mode { width: 280px; height: 170px; bottom: 10px; right: 10px; }
             .channel-transition .channel-logo { width: 80px; height: 80px; }
             .channel-transition .channel-name { font-size: 20px; }
@@ -854,39 +398,27 @@
             <div class="section-header"><h2 class="section-title">⭐ Mis Favoritos</h2></div>
             <div class="favoritos-scroll" id="favoritosContainer"></div>
         </div>
-        <div class="historical-section" id="historicalSection" style="display:none;">
+        <div class="historial-section" id="historialSection" style="display:none;">
             <div class="section-header"><h2 class="section-title">🕐 Vistos Recientemente</h2></div>
-            <div class="historical-scroll" id="historicalContainer"></div>
+            <div class="historial-scroll" id="historialContainer"></div>
         </div>
         <div id="categoriasContainer"><div class="loading">Cargando catálogo...</div></div>
     </div>
 
-    <!-- 🎬 REPRODUCTOR PREMIUM (INTACTO) -->
+    <!-- REPRODUCTOR -->
     <div id="embyPlayer">
         <div class="ambient-bg" id="ambientBg"><canvas id="ambientCanvas"></canvas></div>
 
         <div class="emby-top-bar">
-            <button class="emby-back-btn" onclick="cerrarReproductor()" title="Volver (Esc)">
-                <i class="fas fa-arrow-left"></i>
-            </button>
+            <button class="emby-back-btn" onclick="cerrarReproductor()" title="Volver (Esc)"><i class="fas fa-arrow-left"></i></button>
             <div class="emby-title" id="embyTitle">CANAL</div>
             <div class="emby-live-badge">EN VIVO</div>
             <div class="emby-top-right">
-                <button class="top-btn" onclick="toggleTheaterMode()" title="Theater mode (T)">
-                    <i class="fas fa-tv" id="theaterIcon"></i>
-                </button>
-                <button class="top-btn" onclick="toggleMiniPlayer()" title="Mini player (I)">
-                    <i class="fas fa-compress-alt" id="miniIcon"></i>
-                </button>
-                <button class="top-btn" onclick="toggleShortcuts()" title="Atajos (?)">
-                    <i class="fas fa-keyboard"></i>
-                </button>
-                <button class="top-btn" onclick="togglePiP()" title="Picture in Picture">
-                    <i class="fas fa-clone"></i>
-                </button>
-                <button class="top-btn" onclick="cerrarReproductor()" title="Cerrar (Esc)">
-                    <i class="fas fa-times"></i>
-                </button>
+                <button class="top-btn" onclick="toggleTheaterMode()" title="Theater mode (T)"><i class="fas fa-tv" id="theaterIcon"></i></button>
+                <button class="top-btn" onclick="toggleMiniPlayer()" title="Mini player (I)"><i class="fas fa-compress-alt" id="miniIcon"></i></button>
+                <button class="top-btn" onclick="toggleShortcuts()" title="Atajos (?)"><i class="fas fa-keyboard"></i></button>
+                <button class="top-btn" onclick="togglePiP()" title="Picture in Picture"><i class="fas fa-clone"></i></button>
+                <button class="top-btn" onclick="cerrarReproductor()" title="Cerrar (Esc)"><i class="fas fa-times"></i></button>
             </div>
         </div>
 
@@ -956,10 +488,7 @@
         let categoriaFiltro = 'todas';
         let ambientAnimFrame = null;
 
-        // ============================================
-        // 🌟 FUNCIONES PREMIUM (INTACTAS)
-        // ============================================
-
+        // FUNCIONES PREMIUM
         function startAmbientMode() {
             const video = document.getElementById('embyVideo');
             const bg = document.getElementById('ambientBg');
@@ -968,11 +497,8 @@
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
             bg.classList.add('visible');
-            
             function draw() {
-                if (video.readyState >= 2 && !video.paused) {
-                    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-                }
+                if (video.readyState >= 2 && !video.paused) ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
                 ambientAnimFrame = requestAnimationFrame(draw);
             }
             draw();
@@ -984,10 +510,10 @@
         }
 
         function toggleTheaterMode() {
-            const player = document.getElementById('embyPlayer');
+            const p = document.getElementById('embyPlayer');
             const icon = document.getElementById('theaterIcon');
-            player.classList.toggle('theater-mode');
-            if (player.classList.contains('theater-mode')) {
+            p.classList.toggle('theater-mode');
+            if (p.classList.contains('theater-mode')) {
                 icon.className = 'fas fa-compress';
                 startAmbientMode();
                 showToast('🎭 Theater mode activado');
@@ -999,10 +525,10 @@
         }
 
         function toggleMiniPlayer() {
-            const player = document.getElementById('embyPlayer');
+            const p = document.getElementById('embyPlayer');
             const icon = document.getElementById('miniIcon');
-            player.classList.toggle('mini-mode');
-            if (player.classList.contains('mini-mode')) {
+            p.classList.toggle('mini-mode');
+            if (p.classList.contains('mini-mode')) {
                 icon.className = 'fas fa-expand-alt';
                 stopAmbientMode();
                 showToast('📺 Mini player - Arrástralo');
@@ -1015,23 +541,23 @@
         (function() {
             let isDragging = false, startX, startY, initialX, initialY;
             document.addEventListener('mousedown', (e) => {
-                const player = document.getElementById('embyPlayer');
-                if (player.classList.contains('mini-mode') && e.target.closest('#embyPlayer') && !e.target.closest('.top-btn, .emby-back-btn, .video-js')) {
+                const p = document.getElementById('embyPlayer');
+                if (p.classList.contains('mini-mode') && e.target.closest('#embyPlayer') && !e.target.closest('.top-btn, .emby-back-btn, .video-js')) {
                     isDragging = true;
                     startX = e.clientX; startY = e.clientY;
-                    const rect = player.getBoundingClientRect();
+                    const rect = p.getBoundingClientRect();
                     initialX = rect.left; initialY = rect.top;
-                    player.style.transition = 'none';
+                    p.style.transition = 'none';
                     e.preventDefault();
                 }
             });
             document.addEventListener('mousemove', (e) => {
                 if (!isDragging) return;
-                const player = document.getElementById('embyPlayer');
-                player.style.left = (initialX + e.clientX - startX) + 'px';
-                player.style.top = (initialY + e.clientY - startY) + 'px';
-                player.style.right = 'auto';
-                player.style.bottom = 'auto';
+                const p = document.getElementById('embyPlayer');
+                p.style.left = (initialX + e.clientX - startX) + 'px';
+                p.style.top = (initialY + e.clientY - startY) + 'px';
+                p.style.right = 'auto';
+                p.style.bottom = 'auto';
             });
             document.addEventListener('mouseup', () => {
                 if (isDragging) {
@@ -1044,9 +570,7 @@
         function toggleShortcuts() {
             const overlay = document.getElementById('shortcutsOverlay');
             overlay.classList.toggle('visible');
-            if (overlay.classList.contains('visible')) {
-                setTimeout(() => overlay.classList.remove('visible'), 5000);
-            }
+            if (overlay.classList.contains('visible')) setTimeout(() => overlay.classList.remove('visible'), 5000);
         }
 
         function showChannelTransition(canal) {
@@ -1072,10 +596,7 @@
             setTimeout(() => toast.classList.remove('visible'), 2000);
         }
 
-        // ============================================
-        // 🎬 REPRODUCTOR (INTACTO)
-        // ============================================
-
+        // REPRODUCTOR
         function initPlayer() {
             player = videojs('embyVideo', {
                 controls: true,
@@ -1135,30 +656,20 @@
                 if (existingIframe) existingIframe.style.display = 'none';
                 
                 let streamUrl = canal.url;
-                if (streamUrl.startsWith('http://')) {
-                    streamUrl = streamUrl.replace('http://', 'https://');
-                }
+                if (streamUrl.startsWith('http://')) streamUrl = streamUrl.replace('http://', 'https://');
                 
-                player.src({
-                    src: streamUrl,
-                    type: 'application/x-mpegURL'
-                });
+                player.src({ src: streamUrl, type: 'application/x-mpegURL' });
                 
                 player.ready(() => {
                     player.play().catch(e => console.log('Autoplay:', e));
                     showQualityBadge(canal.calidad || 'HD');
                 });
                 
-                player.on('loadedmetadata', () => {
-                    loading.classList.remove('visible');
-                });
-                
+                player.on('loadedmetadata', () => loading.classList.remove('visible'));
                 player.on('error', () => {
-                    console.error('Video.js error:', player.error());
                     loading.classList.remove('visible');
                     showToast('❌ Error al cargar el canal');
                 });
-                
                 player.on('waiting', () => buffer.classList.add('visible'));
                 player.on('playing', () => {
                     buffer.classList.remove('visible');
@@ -1214,53 +725,20 @@
 
         document.addEventListener('keydown', (e) => {
             if (!document.getElementById('embyPlayer').classList.contains('activo')) return;
-            
             switch(e.key) {
-                case ' ':
-                case 'k':
-                case 'K':
+                case ' ': case 'k': case 'K':
                     e.preventDefault();
                     if (player) player.paused() ? player.play() : player.pause();
                     break;
-                case 'ArrowLeft':
-                    e.preventDefault();
-                    saltarTiempo(-10);
-                    showToast('⏪ -10s');
-                    break;
-                case 'ArrowRight':
-                    e.preventDefault();
-                    saltarTiempo(10);
-                    showToast('⏩ +10s');
-                    break;
-                case 'ArrowUp':
-                    e.preventDefault();
-                    if (player) player.volume(Math.min(1, player.volume() + 0.1));
-                    showToast('🔊 ' + Math.round((player?.volume() || 0) * 100) + '%');
-                    break;
-                case 'ArrowDown':
-                    e.preventDefault();
-                    if (player) player.volume(Math.max(0, player.volume() - 0.1));
-                    showToast('🔉 ' + Math.round((player?.volume() || 0) * 100) + '%');
-                    break;
-                case 'f':
-                case 'F':
-                    if (player) player.isFullscreen() ? player.exitFullscreen() : player.requestFullscreen();
-                    break;
-                case 'm':
-                case 'M':
-                    if (player) { player.muted(!player.muted()); showToast(player.muted() ? '🔇 Mute' : '🔊 Unmute'); }
-                    break;
-                case 't':
-                case 'T':
-                    toggleTheaterMode();
-                    break;
-                case 'i':
-                case 'I':
-                    toggleMiniPlayer();
-                    break;
-                case '?':
-                    toggleShortcuts();
-                    break;
+                case 'ArrowLeft': e.preventDefault(); saltarTiempo(-10); showToast('⏪ -10s'); break;
+                case 'ArrowRight': e.preventDefault(); saltarTiempo(10); showToast('⏩ +10s'); break;
+                case 'ArrowUp': e.preventDefault(); if (player) player.volume(Math.min(1, player.volume() + 0.1)); showToast('🔊 ' + Math.round((player?.volume() || 0) * 100) + '%'); break;
+                case 'ArrowDown': e.preventDefault(); if (player) player.volume(Math.max(0, player.volume() - 0.1)); showToast('🔉 ' + Math.round((player?.volume() || 0) * 100) + '%'); break;
+                case 'f': case 'F': if (player) player.isFullscreen() ? player.exitFullscreen() : player.requestFullscreen(); break;
+                case 'm': case 'M': if (player) { player.muted(!player.muted()); showToast(player.muted() ? '🔇 Mute' : '🔊 Unmute'); } break;
+                case 't': case 'T': toggleTheaterMode(); break;
+                case 'i': case 'I': toggleMiniPlayer(); break;
+                case '?': toggleShortcuts(); break;
                 case 'Escape':
                     const shortcuts = document.getElementById('shortcutsOverlay');
                     if (shortcuts.classList.contains('visible')) shortcuts.classList.remove('visible');
@@ -1271,9 +749,7 @@
             }
         });
 
-        // ============================================
-        // ✅ NUEVA FUNCIÓN: Verificar si es canal nuevo (últimos 7 días)
-        // ============================================
+        // VERIFICAR CANAL NUEVO (últimos 7 días)
         function esCanalNuevo(canal) {
             if (!canal.fechaAgregado) return false;
             const fecha = canal.fechaAgregado.toDate ? canal.fechaAgregado.toDate() : new Date(canal.fechaAgregado);
@@ -1282,10 +758,7 @@
             return diasDiferencia <= 7;
         }
 
-        // ============================================
         // FUNCIONES DE LA PÁGINA
-        // ============================================
-
         db.collection("canales").onSnapshot((snapshot) => {
             todosLosCanales = [];
             snapshot.forEach((doc) => {
@@ -1338,8 +811,8 @@
 
         function renderizarHistorial() {
             const historial = JSON.parse(localStorage.getItem('nubaraPlayHistorial') || '[]');
-            const section = document.getElementById('historicalSection');
-            const container = document.getElementById('historicalContainer');
+            const section = document.getElementById('historialSection');
+            const container = document.getElementById('historialContainer');
             if (historial.length === 0) { section.style.display = 'none'; return; }
             section.style.display = 'block';
             container.innerHTML = '';
@@ -1347,9 +820,9 @@
                 const canal = todosLosCanales.find(c => c.id === item.id);
                 if (!canal) return;
                 const card = document.createElement('div');
-                card.className = 'historical-card';
+                card.className = 'historial-card';
                 const tiempo = getTiempoTranscurrido(item.fecha);
-                card.innerHTML = `<div class="historical-time">${tiempo}</div><div class="historical-img"><img src="${canal.logo}" alt="${canal.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x120/181818/808080?text=TV'"></div><div class="historical-name">${canal.nombre}</div>`;
+                card.innerHTML = `<div class="historial-time">${tiempo}</div><div class="historial-img"><img src="${canal.logo}" alt="${canal.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x120/181818/808080?text=TV'"></div><div class="historial-name">${canal.nombre}</div>`;
                 card.onclick = () => abrirReproductor(canal);
                 container.appendChild(card);
             });
@@ -1364,9 +837,7 @@
             return `Hace ${Math.floor(diff/86400)}d`;
         }
 
-        // ============================================
-        // ✅ FUNCIÓN MODIFICADA: Orden alfabético + Badge NUEVO
-        // ============================================
+        // ✅ ORDEN ALFABÉTICO A-Z + BADGE NUEVO
         function renderizarCategorias() {
             const container = document.getElementById('categoriasContainer');
             const busqueda = document.getElementById('buscadorInput').value.toLowerCase();
@@ -1384,11 +855,10 @@
             
             container.innerHTML = '';
             
-            // ✅ Ordenar categorías alfabéticamente
             Object.keys(categoriasMap).sort().forEach(categoria => {
                 const canales = categoriasMap[categoria];
                 
-                // ✅ Ordenar canales alfabéticamente por nombre (A-Z)
+                // ✅ ORDEN ALFABÉTICO A-Z
                 canales.sort((a, b) => {
                     const nombreA = (a.nombre || '').toLowerCase();
                     const nombreB = (b.nombre || '').toLowerCase();
@@ -1402,7 +872,6 @@
                 container.appendChild(section);
                 const grid = section.querySelector('.grid-canales');
                 
-                // ✅ Renderizar cada canal con badge NUEVO si aplica
                 canales.forEach((canal, index) => {
                     const favoritos = JSON.parse(localStorage.getItem('nubaraPlayFavoritos') || '[]');
                     const esFav = favoritos.includes(canal.id);
