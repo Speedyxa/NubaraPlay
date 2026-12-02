@@ -1,29 +1,49 @@
-export default async function handler(req, res) {
-  const targetUrl = req.query.url;
-  
+export const config = {
+  runtime: 'edge'
+};
+
+export default async function handler(request) {
+  const url = new URL(request.url);
+  const targetUrl = url.searchParams.get('url');
+
   if (!targetUrl) {
-    return res.status(400).json({ error: 'Falta ?url=' });
+    return new Response(JSON.stringify({ error: 'Falta ?url=' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' }
+    });
   }
 
   try {
     const response = await fetch(targetUrl, {
+      method: 'GET',
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-        'Referer': new URL(targetUrl).origin
-      }
+        'Referer': new URL(targetUrl).origin,
+        'Accept': '*/*'
+      },
+      redirect: 'follow'
     });
 
-    const contentType = response.headers.get('content-type') || 'application/vnd.apple.mpegurl';
-    
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Content-Type', contentType);
+    if (!response.ok) {
+      return new Response('Error del servidor original', { status: response.status });
+    }
 
-    if (contentType.includes('mpegurl') || targetUrl.includes('.m3u8')) {
+    const contentType = response.headers.get('content-type') || '';
+    const isM3U8 = contentType.includes('mpegurl') || targetUrl.includes('.m3u8');
+
+    const headers = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, OPTIONS',
+      'Access-Control-Allow-Headers': 'Range, Content-Type',
+      'Cache-Control': 'no-cache, no-store, must-revalidate'
+    };
+
+    if (isM3U8) {
       const text = await response.text();
       const baseUrl = new URL(targetUrl);
-      const proxyBase = req.headers.host;
+      const proxyBase = url.origin;
 
-      const rewritten = text.split('\n').map(line => {
+      const lines = text.split('\n').map(line => {
         const t = line.trim();
         if (!t || t.startsWith('#')) return line;
         
@@ -32,16 +52,17 @@ export default async function handler(req, res) {
         else if (t.startsWith('/')) abs = baseUrl.origin + t;
         else abs = baseUrl.origin + baseUrl.pathname.replace(/[^/]*$/, '') + t;
         
-        return `https://${proxyBase}/api/proxy?url=${encodeURIComponent(abs)}`;
+        return `${proxyBase}/api/proxy?url=${encodeURIComponent(abs)}`;
       }).join('\n');
 
-      return res.status(200).send(rewritten);
+      headers['Content-Type'] = 'application/vnd.apple.mpegurl';
+      return new Response(lines, { status: 200, headers });
     }
 
-    const buffer = await response.arrayBuffer();
-    return res.status(200).send(Buffer.from(buffer));
+    headers['Content-Type'] = contentType || 'video/mp2t';
+    return new Response(response.body, { status: 200, headers });
 
   } catch (error) {
-    return res.status(502).json({ error: error.message });
+    return new Response('Error: ' + error.message, { status: 502 });
   }
 }
