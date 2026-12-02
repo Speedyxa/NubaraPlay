@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NubaraPlay - TV y Películas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: #141414; color: #fff; overflow-x: hidden; }
@@ -28,17 +29,267 @@
         .user-info { background: #e50914; padding: 5px 12px; border-radius: 4px; font-size: 13px; font-weight: bold; }
         .logout-btn { background: transparent; border: 1px solid #fff; color: #fff; padding: 7px 15px; border-radius: 4px; cursor: pointer; font-size: 14px; }
         .logout-btn:hover { background: rgba(255,255,255,0.1); }
-        
-        .hero { position: relative; height: 80vh; background: linear-gradient(to top, #141414 0%, transparent 60%), linear-gradient(to right, rgba(0,0,0,0.8) 0%, transparent 50%), url('https://image.tmdb.org/t/p/original/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; padding: 0 4%; }
-        .hero-content { max-width: 600px; margin-top: 100px; }
-        .hero-title { font-size: 60px; font-weight: 700; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .hero-description { font-size: 18px; line-height: 1.5; margin-bottom: 30px; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
-        .hero-buttons { display: flex; gap: 15px; }
-        .btn-play { background: #fff; color: #000; padding: 12px 30px; border: none; border-radius: 4px; font-size: 18px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; }
-        .btn-play:hover { background: rgba(255,255,255,0.75); }
-        .btn-info { background: rgba(109,109,110,0.7); color: #fff; padding: 12px 30px; border: none; border-radius: 4px; font-size: 18px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; }
-        .btn-info:hover { background: rgba(109,109,110,0.4); }
-        
+
+        /* ============================================ */
+        /* 🎠 CARRUSEL HERO GRANDE - AGENDA */
+        /* ============================================ */
+        .hero-carousel {
+            position: relative;
+            height: 85vh;
+            min-height: 500px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            pointer-events: none;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 2;
+        }
+
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.05);
+            transition: transform 8s ease-out;
+        }
+        .carousel-slide.active .slide-bg {
+            transform: scale(1.12);
+        }
+
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #141414 0%, rgba(20,20,20,0.7) 30%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.6) 100%);
+        }
+        .slide-overlay-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 40%, transparent 70%);
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 12%;
+            left: 4%;
+            max-width: 650px;
+            z-index: 5;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-badge-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .slide-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(229, 9, 20, 0.25);
+            border: 1px solid #e50914;
+            color: #e50914;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .slide-badge.live {
+            background: #e50914;
+            color: #fff;
+            animation: pulseBadge 1.5s infinite;
+        }
+
+        .slide-badge.proximo {
+            background: rgba(23, 162, 184, 0.2);
+            border-color: #17a2b8;
+            color: #17a2b8;
+        }
+
+        @keyframes pulseBadge {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(229,9,20,0.6); }
+            50% { box-shadow: 0 0 0 10px rgba(229,9,20,0); }
+        }
+
+        .slide-time {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.15);
+            padding: 5px 12px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .slide-title {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            text-shadow: 2px 4px 20px rgba(0,0,0,0.8);
+            letter-spacing: -1px;
+        }
+
+        .slide-channel {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .slide-channel img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: contain;
+            background: #fff;
+            padding: 4px;
+        }
+
+        .slide-channel-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide-channel-label {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .slide-channel-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .slide-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-play { background: #fff; color: #000; padding: 12px 30px; border: none; border-radius: 4px; font-size: 17px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.2s; }
+        .btn-play:hover { background: rgba(255,255,255,0.8); transform: scale(1.05); }
+        .btn-info { background: rgba(109,109,110,0.7); color: #fff; padding: 12px 30px; border: none; border-radius: 4px; font-size: 17px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.2s; backdrop-filter: blur(5px); }
+        .btn-info:hover { background: rgba(109,109,110,0.4); transform: scale(1.05); }
+
+        /* Flechas de navegación */
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: rgba(0,0,0,0.4);
+            border: none;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        .hero-carousel:hover .carousel-arrow { opacity: 1; }
+        .carousel-arrow:hover { background: rgba(229,9,20,0.8); transform: translateY(-50%) scale(1.1); }
+        .carousel-arrow.prev { left: 20px; }
+        .carousel-arrow.next { right: 20px; }
+
+        /* Indicadores de puntos */
+        .carousel-dots {
+            position: absolute;
+            bottom: 25px;
+            right: 4%;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.35);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            padding: 0;
+        }
+        .carousel-dot:hover { background: rgba(255,255,255,0.7); }
+        .carousel-dot.active {
+            background: #e50914;
+            width: 35px;
+            border-radius: 6px;
+        }
+
+        /* Barra de progreso autoplay */
+        .carousel-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(to right, #e50914, #ff416c);
+            z-index: 10;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* Contador de slides */
+        .carousel-counter {
+            position: absolute;
+            bottom: 28px;
+            left: 4%;
+            z-index: 10;
+            background: rgba(0,0,0,0.5);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+        .carousel-counter .current { color: #e50914; font-size: 16px; }
+
+        /* Hero estático de respaldo (si no hay agenda) */
+        .hero-static {
+            position: relative;
+            height: 85vh;
+            background: linear-gradient(to top, #141414 0%, transparent 60%), linear-gradient(to right, rgba(0,0,0,0.8) 0%, transparent 50%), url('https://image.tmdb.org/t/p/original/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 4%;
+        }
+        .hero-static-content { max-width: 600px; margin-top: 100px; }
+        .hero-static-title { font-size: 60px; font-weight: 700; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero-static-desc { font-size: 18px; line-height: 1.5; margin-bottom: 30px; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+        .hero-static-buttons { display: flex; gap: 15px; }
+
         .content-section { padding: 20px 4%; margin-top: -100px; position: relative; z-index: 10; }
         .row { margin-bottom: 50px; }
         .row-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
@@ -60,7 +311,7 @@
         .movie-card { width: 180px; height: 270px; }
         .movie-card img { width: 100%; height: 100%; object-fit: cover; }
         
-        /* MODAL MEJORADO */
+        /* MODAL */
         #canalModal { 
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
             background: rgba(0,0,0,0.95); z-index: 9999; 
@@ -79,10 +330,18 @@
         .modal-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
         
         @media (max-width: 768px) {
-            .hero-title { font-size: 36px; }
+            .hero-carousel { height: 75vh; min-height: 450px; }
+            .slide-title { font-size: 30px; }
+            .slide-content { bottom: 18%; max-width: 90%; }
+            .slide-channel img { width: 40px; height: 40px; }
+            .slide-channel-name { font-size: 14px; }
+            .btn-play, .btn-info { padding: 10px 20px; font-size: 14px; }
+            .carousel-arrow { display: none; }
+            .hero-static-title { font-size: 36px; }
             .card { width: 160px; height: 90px; }
             .movie-card { width: 120px; height: 180px; }
             .nav-links { display: none; }
+            .carousel-counter { display: none; }
         }
     </style>
 </head>
@@ -112,13 +371,16 @@
             </div>
         </nav>
 
-        <div class="hero">
-            <div class="hero-content">
-                <h1 class="hero-title">Bienvenido a NubaraPlay</h1>
-                <p class="hero-description">Disfruta de los mejores canales de TV en vivo y películas.</p>
-                <div class="hero-buttons">
-                    <button class="btn-play" onclick="reproducirDestacado()">▶ Reproducir</button>
-                    <button class="btn-info" onclick="window.location.href='genero.html'">ℹ Ver Catálogo</button>
+        <!-- 🎠 CARRUSEL AGENDA (se llena con JS) -->
+        <div class="hero-carousel" id="heroCarousel">
+            <div class="hero-static" id="heroStatic">
+                <div class="hero-static-content">
+                    <h1 class="hero-static-title">Bienvenido a NubaraPlay</h1>
+                    <p class="hero-static-desc">Disfruta de los mejores canales de TV en vivo y películas.</p>
+                    <div class="hero-static-buttons">
+                        <button class="btn-play" onclick="reproducirDestacado()">▶ Reproducir</button>
+                        <button class="btn-info" onclick="window.location.href='genero.html'">ℹ Ver Catálogo</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -133,7 +395,7 @@
             </div>
             <div class="row">
                 <div class="row-header">
-                    <h2 class="row-title"> Noticias</h2>
+                    <h2 class="row-title">📰 Noticias</h2>
                     <a class="ver-mas" href="ver-canales.html">Ver todo ›</a>
                 </div>
                 <div class="row-slider" id="rowNoticias"></div>
@@ -155,7 +417,7 @@
         </div>
     </div>
 
-    <!-- MODAL MEJORADO CON BOTÓN VOLVER -->
+    <!-- MODAL -->
     <div id="canalModal" onclick="cerrarModalCanal(event)">
         <div class="modal-box" onclick="event.stopPropagation()">
             <div class="modal-top">
@@ -187,16 +449,34 @@
 
         let todosLosCanales = [];
         let todasLasPeliculas = [];
+        let eventosAgenda = [];
+
+        // ============================================
+        // 🎠 VARIABLES DEL CARRUSEL
+        // ============================================
+        let carouselIndex = 0;
+        let carouselInterval = null;
+        let progressInterval = null;
+        const SLIDE_DURATION = 7000; // 7 segundos por slide
+
+        // Imágenes temáticas de fondo por deporte
+        const imagenesDeporte = [
+            'https://images.unsplash.com/photo-1522778119026-d9676c732d08?w=1920&q=80',
+            'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=1920&q=80',
+            'https://images.unsplash.com/photo-1551958219-acbc608c6377?w=1920&q=80',
+            'https://images.unsplash.com/photo-1517466787929-bc17805dfffb?w=1920&q=80',
+            'https://images.unsplash.com/photo-1508098774934-029dbcebd0da?w=1920&q=80',
+            'https://images.unsplash.com/photo-1461896836442-bd41ba7b3830?w=1920&q=80',
+            'https://images.unsplash.com/photo-1564295306938-51d2b5e41122?w=1920&q=80',
+            'https://images.unsplash.com/photo-1579952998287-6e7f597b811e?w=1920&q=80'
+        ];
 
         window.addEventListener('scroll', () => {
             document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
         });
 
-        // ✅ Cerrar modal con tecla ESC
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                cerrarModalCanal();
-            }
+            if (e.key === 'Escape') cerrarModalCanal();
         });
 
         async function verificarCodigo() {
@@ -242,7 +522,248 @@
                 s.forEach(d => todasLasPeliculas.push({ id: d.id, ...d.data() })); 
                 renderizar(); 
             });
+            // 🎠 Cargar agenda para el carrusel
+            db.collection("agenda").onSnapshot(s => {
+                eventosAgenda = [];
+                s.forEach(d => eventosAgenda.push({ id: d.id, ...d.data() }));
+                construirCarrusel();
+            });
         }
+
+        // ============================================
+        // 🎠 FUNCIONES DEL CARRUSEL
+        // ============================================
+
+        function eventoYaTermino(evento) {
+            if (!evento.horaFin || evento.dia?.toUpperCase() !== 'HOY') return false;
+            const ahora = new Date();
+            const horaActual = ahora.getHours().toString().padStart(2, '0') + ':' + ahora.getMinutes().toString().padStart(2, '0');
+            return horaActual > evento.horaFin;
+        }
+
+        function getEstadoEvento(evento) {
+            if (evento.dia?.toUpperCase() !== 'HOY') return { texto: 'PRÓXIMO', clase: 'proximo' };
+            const ahora = new Date();
+            const horaActual = ahora.getHours().toString().padStart(2, '0') + ':' + ahora.getMinutes().toString().padStart(2, '0');
+            if (horaActual < evento.horaInicio) return { texto: 'PRÓXIMO', clase: 'proximo' };
+            if (horaActual >= evento.horaInicio && horaActual <= evento.horaFin) return { texto: '🔴 EN VIVO', clase: 'live' };
+            return { texto: 'FINALIZADO', clase: '' };
+        }
+
+        function construirCarrusel() {
+            const carousel = document.getElementById('heroCarousel');
+            const staticHero = document.getElementById('heroStatic');
+            
+            // Filtrar eventos activos (no terminados)
+            const eventosActivos = eventosAgenda.filter(ev => !eventoYaTermino(ev));
+            
+            if (eventosActivos.length === 0) {
+                // No hay agenda → mostrar hero estático
+                if (staticHero) staticHero.style.display = 'flex';
+                return;
+            }
+            
+            // Ocultar hero estático
+            if (staticHero) staticHero.style.display = 'none';
+            
+            // Ordenar: EN VIVO primero, luego próximos
+            eventosActivos.sort((a, b) => {
+                const estadoA = getEstadoEvento(a).clase === 'live' ? 0 : 1;
+                const estadoB = getEstadoEvento(b).clase === 'live' ? 0 : 1;
+                if (estadoA !== estadoB) return estadoA - estadoB;
+                return (a.horaInicio || '').localeCompare(b.horaInicio || '');
+            });
+
+            // Limpiar carrusel (excepto static hero)
+            carousel.querySelectorAll('.carousel-slide, .carousel-arrow, .carousel-dots, .carousel-progress, .carousel-counter').forEach(el => el.remove());
+
+            // Crear slides
+            eventosActivos.forEach((ev, i) => {
+                const estado = getEstadoEvento(ev);
+                const bgImg = ev.imagen || imagenesDeporte[i % imagenesDeporte.length];
+                const canal = todosLosCanales.find(c => c.nombre === ev.canal || c.id === ev.canalId);
+                const logoCanal = canal?.logo || 'https://via.placeholder.com/100x100/181818/fff?text=TV';
+                const nombreCanal = ev.canal || canal?.nombre || 'Por confirmar';
+                const urlStream = ev.url || canal?.url || '';
+
+                const slide = document.createElement('div');
+                slide.className = 'carousel-slide' + (i === 0 ? ' active' : '');
+                slide.innerHTML = `
+                    <div class="slide-bg" style="background-image: url('${bgImg}')"></div>
+                    <div class="slide-overlay"></div>
+                    <div class="slide-overlay-right"></div>
+                    <div class="slide-content">
+                        <div class="slide-badge-row">
+                            ${estado.clase ? `<div class="slide-badge ${estado.clase}">${estado.texto}</div>` : ''}
+                            <div class="slide-time">🕒 ${ev.dia || 'HOY'} ${ev.horaInicio || ''} - ${ev.horaFin || ''}</div>
+                        </div>
+                        <h2 class="slide-title">${ev.nombre}</h2>
+                        <div class="slide-channel">
+                            <img src="${logoCanal}" onerror="this.src='https://via.placeholder.com/50x50/181818/fff?text=TV'">
+                            <div class="slide-channel-info">
+                                <span class="slide-channel-label">Transmite en</span>
+                                <span class="slide-channel-name">${nombreCanal}</span>
+                            </div>
+                        </div>
+                        <div class="slide-buttons">
+                            <button class="btn-play" onclick="reproducirEvento('${urlStream}', '${ev.nombre.replace(/'/g, "\\'")}')">
+                                <i class="fas fa-play"></i> ${estado.clase === 'live' ? 'Ver en Vivo' : 'Informar'}
+                            </button>
+                            <button class="btn-info" onclick="window.location.href='ver-canales.html'">
+                                <i class="fas fa-info-circle"></i> Más Canales
+                            </button>
+                        </div>
+                    </div>
+                `;
+                carousel.appendChild(slide);
+            });
+
+            // Flechas
+            const prevBtn = document.createElement('button');
+            prevBtn.className = 'carousel-arrow prev';
+            prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prevBtn.onclick = () => moverCarrusel(-1);
+            carousel.appendChild(prevBtn);
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'carousel-arrow next';
+            nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            nextBtn.onclick = () => moverCarrusel(1);
+            carousel.appendChild(nextBtn);
+
+            // Dots
+            const dots = document.createElement('div');
+            dots.className = 'carousel-dots';
+            eventosActivos.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dot.onclick = () => irASlide(i);
+                dots.appendChild(dot);
+            });
+            carousel.appendChild(dots);
+
+            // Contador
+            const counter = document.createElement('div');
+            counter.className = 'carousel-counter';
+            counter.innerHTML = `<span class="current">1</span> / ${eventosActivos.length}`;
+            carousel.appendChild(counter);
+
+            // Barra progreso
+            const progress = document.createElement('div');
+            progress.className = 'carousel-progress';
+            carousel.appendChild(progress);
+
+            carouselIndex = 0;
+            iniciarAutoplay();
+        }
+
+        function moverCarrusel(direccion) {
+            const slides = document.querySelectorAll('.carousel-slide');
+            if (slides.length === 0) return;
+            carouselIndex = (carouselIndex + direccion + slides.length) % slides.length;
+            actualizarCarrusel();
+            reiniciarAutoplay();
+        }
+
+        function irASlide(index) {
+            carouselIndex = index;
+            actualizarCarrusel();
+            reiniciarAutoplay();
+        }
+
+        function actualizarCarrusel() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.carousel-dot');
+            const counter = document.querySelector('.carousel-counter .current');
+            
+            slides.forEach((s, i) => s.classList.toggle('active', i === carouselIndex));
+            dots.forEach((d, i) => d.classList.toggle('active', i === carouselIndex));
+            if (counter) counter.textContent = carouselIndex + 1;
+        }
+
+        function iniciarAutoplay() {
+            detenerAutoplay();
+            const progress = document.querySelector('.carousel-progress');
+            let startTime = Date.now();
+            
+            progressInterval = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                const percent = Math.min((elapsed / SLIDE_DURATION) * 100, 100);
+                if (progress) progress.style.width = percent + '%';
+            }, 50);
+
+            carouselInterval = setInterval(() => {
+                const slides = document.querySelectorAll('.carousel-slide');
+                if (slides.length > 1) {
+                    carouselIndex = (carouselIndex + 1) % slides.length;
+                    actualizarCarrusel();
+                    startTime = Date.now();
+                }
+            }, SLIDE_DURATION);
+        }
+
+        function detenerAutoplay() {
+            if (carouselInterval) clearInterval(carouselInterval);
+            if (progressInterval) clearInterval(progressInterval);
+        }
+
+        function reiniciarAutoplay() {
+            const progress = document.querySelector('.carousel-progress');
+            if (progress) progress.style.width = '0%';
+            iniciarAutoplay();
+        }
+
+        // Pausar autoplay al hacer hover
+        document.addEventListener('DOMContentLoaded', () => {
+            const carousel = document.getElementById('heroCarousel');
+            carousel.addEventListener('mouseenter', detenerAutoplay);
+            carousel.addEventListener('mouseleave', reiniciarAutoplay);
+
+            // Swipe táctil en móvil
+            let touchStartX = 0, touchEndX = 0;
+            carousel.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
+            carousel.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 50) {
+                    moverCarrusel(diff > 0 ? 1 : -1);
+                }
+            }, {passive: true});
+        });
+
+        // 🎬 Reproducir evento del carrusel
+        function reproducirEvento(url, nombre) {
+            if (!url) {
+                showToast('⏳ Este evento aún no está en vivo');
+                return;
+            }
+            const canal = todosLosCanales.find(c => c.url === url || c.nombre === nombre);
+            if (canal) {
+                abrirModalCanal(canal);
+            } else {
+                document.getElementById('modalCanalTitulo').textContent = nombre;
+                document.getElementById('modalCanalIframe').src = url;
+                document.getElementById('canalModal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function showToast(msg) {
+            let toast = document.getElementById('globalToast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'globalToast';
+                toast.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.9);color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;z-index:10000;border:1px solid rgba(255,255,255,0.2);opacity:0;transition:opacity 0.3s;pointer-events:none;';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            setTimeout(() => toast.style.opacity = '0', 3000);
+        }
+
+        // ============================================
+        // ROWS NORMALES
+        // ============================================
 
         function renderizar() {
             ['Deportes', 'Noticias', 'Entretenimiento'].forEach(cat => {
@@ -257,12 +778,14 @@
                 cp.innerHTML = ''; 
                 todasLasPeliculas.slice(0, 10).forEach(x => cp.appendChild(crearCardPelicula(x))); 
             }
+            // Reconstruir carrusel si ya hay canales (para logos)
+            if (eventosAgenda.length > 0) construirCarrusel();
         }
 
         function crearCardCanal(canal) {
             const card = document.createElement('div');
             card.className = 'card';
-            card.innerHTML = `<img src="${canal.logo}" onerror="this.src='https://via.placeholder.com/240x135/141414/fff?text=TV'"><div class="card-overlay"><div class="card-title">${canal.nombre}</div><div class="card-info"><span> ${canal.visitas || 0}</span></div></div>`;
+            card.innerHTML = `<img src="${canal.logo}" onerror="this.src='https://via.placeholder.com/240x135/141414/fff?text=TV'"><div class="card-overlay"><div class="card-title">${canal.nombre}</div><div class="card-info"><span>👁 ${canal.visitas || 0}</span></div></div>`;
             card.onclick = () => abrirModalCanal(canal);
             return card;
         }
@@ -271,9 +794,7 @@
             const card = document.createElement('div');
             card.className = 'card movie-card';
             card.innerHTML = `<img src="${peli.logo}" onerror="this.src='https://via.placeholder.com/180x270/141414/fff?text=Movie'"><div class="card-overlay"><div class="card-title">${peli.nombre}</div><div class="card-info"><span>${peli.anio||'N/A'}</span><span>⭐${peli.rating||'0'}</span></div></div>`;
-            card.onclick = () => {
-                window.location.href = `detalle.html?id=${peli.id}`;
-            };
+            card.onclick = () => { window.location.href = `detalle.html?id=${peli.id}`; };
             return card;
         }
 
@@ -292,7 +813,6 @@
             document.body.style.overflow = 'auto';
         }
 
-        // ✅ NUEVA FUNCIÓN: Ir a ver-canales.html
         function irACanales() {
             cerrarModalCanal();
             window.location.href = 'ver-canales.html';
