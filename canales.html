@@ -42,18 +42,11 @@
       --table-hover: #252525;
     }
 
-    body {
-      background: var(--main-bg);
-      color: var(--text-primary);
-      transition: background 0.3s, color 0.3s;
-    }
-
+    body { background: var(--main-bg); color: var(--text-primary); transition: background 0.3s, color 0.3s; }
     .main-sidebar { background: var(--sidebar-bg) !important; }
-
     .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link { color: var(--sidebar-text); }
     .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover { background: var(--sidebar-hover); }
     .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active { background: var(--sidebar-active); }
-
     .card { background: var(--card-bg); border-color: var(--border-color); color: var(--text-primary); }
     .card-header { background: var(--card-header-bg); border-color: var(--border-color); color: var(--text-primary); }
     .form-control, .custom-select { background: var(--input-bg); border-color: var(--input-border); color: var(--text-primary); }
@@ -69,48 +62,16 @@
     .content-wrapper { background: var(--main-bg); }
     .main-footer { background: var(--card-bg); color: var(--text-muted); border-top: 1px solid var(--border-color); }
 
-    .theme-toggle {
-      background: transparent;
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      transition: all 0.3s;
-      margin-left: 10px;
-    }
+    .theme-toggle { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.3s; margin-left: 10px; }
     .theme-toggle:hover { background: var(--sidebar-hover); transform: rotate(180deg); }
 
-    .preview-box {
-      width: 100%;
-      height: 120px;
-      border-radius: 8px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #1a1a2e, #16213e);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px dashed var(--text-muted);
-      margin-top: 8px;
-    }
+    .preview-box { width: 100%; height: 120px; border-radius: 8px; overflow: hidden; background: linear-gradient(135deg, #1a1a2e, #16213e); display: flex; align-items: center; justify-content: center; border: 2px dashed var(--text-muted); margin-top: 8px; }
     .preview-box.has-content { border-style: solid; border-color: #28a745; }
     .preview-box img { width: 100%; height: 100%; object-fit: contain; }
     .preview-placeholder { color: var(--text-muted); text-align: center; font-size: 12px; }
     .preview-placeholder i { font-size: 28px; display: block; margin-bottom: 5px; }
 
-    .tipo-badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
+    .tipo-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
     .tipo-hls { background: #52b54b; color: #fff; }
     .tipo-dash { background: #17a2b8; color: #fff; }
     .tipo-mp4 { background: #ffc107; color: #000; }
@@ -121,32 +82,36 @@
     .logo-mini { width: 60px; height: 35px; object-fit: contain; border-radius: 4px; background: #fff; padding: 3px; }
     .logo-placeholder { width: 60px; height: 35px; background: var(--card-header-bg); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 11px; }
 
-    .info-box {
-      background: rgba(82, 181, 75, 0.1);
-      border-left: 4px solid #52b54b;
-      padding: 12px 15px;
-      border-radius: 6px;
-      margin-bottom: 15px;
-      font-size: 13px;
-      color: #52b54b;
-    }
+    .info-box { background: rgba(82, 181, 75, 0.1); border-left: 4px solid #52b54b; padding: 12px 15px; border-radius: 6px; margin-bottom: 15px; font-size: 13px; color: #52b54b; }
     .info-box i { margin-right: 8px; }
     .form-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; display: block; }
 
-    /* ✅ NUEVO: Botones de búsqueda de logo */
-    .btn-buscar-logo {
-      font-size: 12px;
-      padding: 5px 12px;
-      margin-top: 6px;
-      margin-right: 5px;
-    }
+    .btn-buscar-logo { font-size: 12px; padding: 5px 12px; margin-top: 6px; margin-right: 5px; }
     .btn-buscar-logo i { margin-right: 4px; }
-    .grupo-botones-logo {
-      display: flex;
+    .grupo-botones-logo { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+
+    /* ✅ SELECCIÓN MÚLTIPLE */
+    .bulk-actions {
+      display: none;
+      background: rgba(229, 9, 20, 0.1);
+      border: 1px solid #e50914;
+      border-radius: 8px;
+      padding: 10px 15px;
+      margin-bottom: 15px;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 6px;
     }
+    .bulk-actions.visible { display: flex; }
+    .bulk-actions .count { font-weight: 700; color: #e50914; }
+    .checkbox-cell { width: 30px; text-align: center; }
+    .checkbox-cell input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #e50914;
+    }
+    .row-selected { background: rgba(229, 9, 20, 0.08) !important; }
   </style>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed" data-theme="dark">
@@ -157,28 +122,14 @@
       <span class="brand-text font-weight-bold">NubaraPlay</span>
     </a>
     <ul class="navbar-nav ml-auto">
-      <li class="nav-item">
-        <a class="nav-link" href="index.html" target="_blank">
-          <i class="fas fa-external-link-alt"></i> Ver Web
-        </a>
-      </li>
-      <li class="nav-item">
-        <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
-          <i class="fas fa-sun" id="themeIcon"></i>
-        </button>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="#" onclick="cerrarSesionAdmin()">
-          <i class="fas fa-sign-out-alt"></i> Salir
-        </a>
-      </li>
+      <li class="nav-item"><a class="nav-link" href="index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Web</a></li>
+      <li class="nav-item"><button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema"><i class="fas fa-sun" id="themeIcon"></i></button></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="cerrarSesionAdmin()"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
     </ul>
   </nav>
 
   <aside class="main-sidebar sidebar-dark-primary elevation-4">
-    <a href="admin.html" class="brand-link">
-      <span class="brand-text font-weight-light">Panel Admin</span>
-    </a>
+    <a href="admin.html" class="brand-link"><span class="brand-text font-weight-light">Panel Admin</span></a>
     <div class="sidebar">
       <nav class="mt-2">
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
@@ -275,41 +226,23 @@
                   <label><i class="fas fa-image"></i> URL del Logo</label>
                   <input type="text" id="canalLogo" class="form-control" placeholder="https://...logo.png" oninput="actualizarPreviewLogo()">
                   <small class="form-hint">Recomendado: 200x120px, fondo transparente</small>
-
-                  <!-- ✅ NUEVO: Botones de búsqueda de logo -->
                   <div class="grupo-botones-logo">
-                    <button type="button" class="btn btn-outline-primary btn-buscar-logo" onclick="buscarLogoGoogle()">
-                      <i class="fab fa-google"></i> Buscar Logo en Google
-                    </button>
-                    <button type="button" class="btn btn-outline-info btn-buscar-logo" onclick="buscarLogoGooglePNG()">
-                      <i class="fas fa-image"></i> Logo PNG Transparente
-                    </button>
-                    <button type="button" class="btn btn-outline-success btn-buscar-logo" onclick="buscarLogoWikipedia()">
-                      <i class="fab fa-wikipedia-w"></i> Wikipedia
-                    </button>
+                    <button type="button" class="btn btn-outline-primary btn-buscar-logo" onclick="buscarLogoGoogle()"><i class="fab fa-google"></i> Buscar Logo</button>
+                    <button type="button" class="btn btn-outline-info btn-buscar-logo" onclick="buscarLogoGooglePNG()"><i class="fas fa-image"></i> PNG Transparente</button>
+                    <button type="button" class="btn btn-outline-success btn-buscar-logo" onclick="buscarLogoWikipedia()"><i class="fab fa-wikipedia-w"></i> Wikipedia</button>
                   </div>
-
                   <div class="preview-box" id="logoPreview">
-                    <div class="preview-placeholder">
-                      <i class="fas fa-image"></i>
-                      Vista previa del logo
-                    </div>
+                    <div class="preview-placeholder"><i class="fas fa-image"></i>Vista previa del logo</div>
                   </div>
                 </div>
 
-                <button onclick="guardarCanal()" class="btn btn-success btn-block">
-                  <i class="fas fa-save" id="btnIcon"></i> <span id="btnText">Guardar</span>
-                </button>
-                <button onclick="limpiarForm()" class="btn btn-secondary btn-block mt-2">
-                  <i class="fas fa-times"></i> Limpiar
-                </button>
+                <button onclick="guardarCanal()" class="btn btn-success btn-block"><i class="fas fa-save" id="btnIcon"></i> <span id="btnText">Guardar</span></button>
+                <button onclick="limpiarForm()" class="btn btn-secondary btn-block mt-2"><i class="fas fa-times"></i> Limpiar</button>
 
                 <hr>
                 <h6><i class="fas fa-download"></i> Importar / Exportar</h6>
                 <div class="d-flex gap-2">
-                  <button onclick="exportarJSON()" class="btn btn-outline-info btn-sm flex-fill">
-                    <i class="fas fa-file-export"></i> Exportar JSON
-                  </button>
+                  <button onclick="exportarJSON()" class="btn btn-outline-info btn-sm flex-fill"><i class="fas fa-file-export"></i> Exportar JSON</button>
                   <label class="btn btn-outline-warning btn-sm flex-fill mb-0" style="cursor:pointer;">
                     <i class="fas fa-file-import"></i> Importar JSON
                     <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importarJSON(event)">
@@ -328,10 +261,23 @@
                 </div>
               </div>
               <div class="card-body">
+
+                <!-- ✅ BARRA DE ACCIONES MASIVAS -->
+                <div class="bulk-actions" id="bulkActions">
+                  <span class="count"><i class="fas fa-check-circle"></i> <span id="selectedCount">0</span> seleccionados</span>
+                  <button class="btn btn-sm btn-danger" onclick="borrarSeleccionados()">
+                    <i class="fas fa-trash"></i> Eliminar seleccionados
+                  </button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="deseleccionarTodo()">
+                    <i class="fas fa-times"></i> Cancelar
+                  </button>
+                </div>
+
                 <div class="table-responsive">
                   <table class="table table-striped table-hover table-sm">
                     <thead>
                       <tr>
+                        <th class="checkbox-cell"><input type="checkbox" id="selectAll" onchange="toggleSelectAll()" title="Seleccionar todos"></th>
                         <th>Logo</th>
                         <th>Nombre</th>
                         <th>Categoría</th>
@@ -341,7 +287,7 @@
                       </tr>
                     </thead>
                     <tbody id="tablaCanales">
-                      <tr><td colspan="6" class="text-center">Cargando...</td></tr>
+                      <tr><td colspan="7" class="text-center">Cargando...</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -365,6 +311,7 @@
 <script>
   verificarAdmin();
   let canalesLocales = [];
+  let seleccionados = new Set();
 
   function cerrarSesionAdmin() { localStorage.removeItem('nubaraPlayAdmin'); window.location.href = 'login.html'; }
 
@@ -385,57 +332,36 @@
     icon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
   })();
 
-  // ✅ NUEVO: Búsqueda de logo en Google
   function buscarLogoGoogle() {
     const nombre = document.getElementById('canalNombre').value.trim();
-    if (!nombre) {
-      return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal para buscar su logo', 'info');
-    }
-    const query = encodeURIComponent(nombre + ' logo');
-    window.open(`https://www.google.com/search?tbm=isch&q=${query}`, '_blank');
+    if (!nombre) return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal para buscar su logo', 'info');
+    window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(nombre + ' logo')}`, '_blank');
   }
 
   function buscarLogoGooglePNG() {
     const nombre = document.getElementById('canalNombre').value.trim();
-    if (!nombre) {
-      return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal para buscar su logo', 'info');
-    }
-    const query = encodeURIComponent(nombre + ' logo png transparente');
-    window.open(`https://www.google.com/search?tbm=isch&q=${query}`, '_blank');
+    if (!nombre) return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal para buscar su logo', 'info');
+    window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(nombre + ' logo png transparente')}`, '_blank');
   }
 
   function buscarLogoWikipedia() {
     const nombre = document.getElementById('canalNombre').value.trim();
-    if (!nombre) {
-      return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal para buscar su logo', 'info');
-    }
-    const query = encodeURIComponent(nombre + ' logo');
-    window.open(`https://es.wikipedia.org/w/index.php?search=${query}&title=Especial:B%C3%BAsqueda&fulltext=1`, '_blank');
+    if (!nombre) return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal para buscar su logo', 'info');
+    window.open(`https://es.wikipedia.org/w/index.php?search=${encodeURIComponent(nombre + ' logo')}&title=Especial:Búsqueda&fulltext=1`, '_blank');
   }
 
   function detectarTipo() {
     const url = document.getElementById('canalUrl').value.trim();
     const tipoSelect = document.getElementById('canalTipo');
     const hint = document.getElementById('tipoDetectado');
-    
     if (!url) { hint.textContent = 'Tipo detectado: -'; return; }
-    
     const lower = url.toLowerCase();
-    let tipo = 'hls';
-    let tipoTexto = 'HLS';
-    
-    if (lower.includes('youtube.com') || lower.includes('youtu.be') || /^UC[a-zA-Z0-9_-]{22}$/.test(url) || /^[a-zA-Z0-9_-]{11}$/.test(url)) {
-      tipo = 'youtube'; tipoTexto = 'YouTube ▶️';
-    } else if (lower.includes('.mpd') || lower.includes('dash')) {
-      tipo = 'dash'; tipoTexto = 'DASH 📦';
-    } else if (lower.includes('.mp4')) {
-      tipo = 'mp4'; tipoTexto = 'MP4 🎞️';
-    } else if (lower.includes('.php') || lower.includes('embed') || lower.includes('dailymotion') || lower.includes('vimeo') || lower.includes('twitch')) {
-      tipo = 'iframe'; tipoTexto = 'Embed 🌐';
-    } else if (lower.includes('.m3u8') || lower.includes('m3u8')) {
-      tipo = 'hls'; tipoTexto = 'HLS 📡';
-    }
-    
+    let tipo = 'hls', tipoTexto = 'HLS';
+    if (lower.includes('youtube.com') || lower.includes('youtu.be') || /^UC[a-zA-Z0-9_-]{22}$/.test(url) || /^[a-zA-Z0-9_-]{11}$/.test(url)) { tipo = 'youtube'; tipoTexto = 'YouTube ▶️'; }
+    else if (lower.includes('.mpd') || lower.includes('dash')) { tipo = 'dash'; tipoTexto = 'DASH 📦'; }
+    else if (lower.includes('.mp4')) { tipo = 'mp4'; tipoTexto = 'MP4 🎞️'; }
+    else if (lower.includes('.php') || lower.includes('embed') || lower.includes('dailymotion') || lower.includes('vimeo') || lower.includes('twitch')) { tipo = 'iframe'; tipoTexto = 'Embed 🌐'; }
+    else if (lower.includes('.m3u8') || lower.includes('m3u8')) { tipo = 'hls'; tipoTexto = 'HLS 📡'; }
     tipoSelect.value = tipo;
     hint.innerHTML = `Tipo detectado: <strong>${tipoTexto}</strong>`;
   }
@@ -443,11 +369,7 @@
   function actualizarPreviewLogo() {
     const url = document.getElementById('canalLogo').value.trim();
     const box = document.getElementById('logoPreview');
-    if (!url) {
-      box.innerHTML = '<div class="preview-placeholder"><i class="fas fa-image"></i>Vista previa del logo</div>';
-      box.classList.remove('has-content');
-      return;
-    }
+    if (!url) { box.innerHTML = '<div class="preview-placeholder"><i class="fas fa-image"></i>Vista previa del logo</div>'; box.classList.remove('has-content'); return; }
     box.classList.add('has-content');
     box.innerHTML = `<img src="${url}" onerror="this.parentElement.innerHTML='<div class=\\'preview-placeholder\\'><i class=\\'fas fa-exclamation-triangle\\'></i>Error al cargar</div>'; this.parentElement.classList.remove('has-content');">`;
   }
@@ -455,44 +377,99 @@
   function cargarCanales() {
     db.collection("canales").onSnapshot((snapshot) => {
       canalesLocales = [];
-      snapshot.forEach((doc) => {
-        canalesLocales.push({ id: doc.id, ...doc.data() });
-      });
+      snapshot.forEach((doc) => { canalesLocales.push({ id: doc.id, ...doc.data() }); });
       renderizarTabla();
     });
+  }
+
+  // ✅ SELECCIÓN MÚLTIPLE
+  function toggleSelectAll() {
+    const selectAll = document.getElementById('selectAll').checked;
+    const checkboxes = document.querySelectorAll('.canal-checkbox');
+    checkboxes.forEach(cb => {
+      cb.checked = selectAll;
+      const id = cb.dataset.id;
+      if (selectAll) seleccionados.add(id); else seleccionados.delete(id);
+      const row = cb.closest('tr');
+      if (row) row.classList.toggle('row-selected', selectAll);
+    });
+    actualizarBulkActions();
+  }
+
+  function toggleSeleccion(id, checkbox) {
+    if (checkbox.checked) {
+      seleccionados.add(id);
+      checkbox.closest('tr').classList.add('row-selected');
+    } else {
+      seleccionados.delete(id);
+      checkbox.closest('tr').classList.remove('row-selected');
+      document.getElementById('selectAll').checked = false;
+    }
+    actualizarBulkActions();
+  }
+
+  function actualizarBulkActions() {
+    const bulk = document.getElementById('bulkActions');
+    const count = document.getElementById('selectedCount');
+    count.textContent = seleccionados.size;
+    if (seleccionados.size > 0) bulk.classList.add('visible');
+    else bulk.classList.remove('visible');
+  }
+
+  function deseleccionarTodo() {
+    seleccionados.clear();
+    document.getElementById('selectAll').checked = false;
+    document.querySelectorAll('.canal-checkbox').forEach(cb => {
+      cb.checked = false;
+      cb.closest('tr').classList.remove('row-selected');
+    });
+    actualizarBulkActions();
+  }
+
+  async function borrarSeleccionados() {
+    if (seleccionados.size === 0) return;
+    const result = await Swal.fire({
+      title: `¿Eliminar ${seleccionados.size} canal(es)?`,
+      text: 'Esta acción no se puede deshacer',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, eliminar',
+      cancelButtonText: 'Cancelar'
+    });
+    if (!result.isConfirmed) return;
+
+    const ids = [...seleccionados];
+    let eliminados = 0;
+    for (const id of ids) {
+      try {
+        await db.collection("canales").doc(id).delete();
+        eliminados++;
+      } catch (e) { console.error('Error al eliminar:', e); }
+    }
+    deseleccionarTodo();
+    Swal.fire('Eliminado', `${eliminados} canal(es) eliminado(s)`, 'success');
   }
 
   function renderizarTabla() {
     const tbody = document.getElementById('tablaCanales');
     const busqueda = document.getElementById('buscarCanal').value.toLowerCase();
-    
     let canalesFiltrados = canalesLocales;
     if (busqueda) {
-      canalesFiltrados = canalesFiltrados.filter(c => 
-        (c.nombre || '').toLowerCase().includes(busqueda) ||
-        (c.categoria || '').toLowerCase().includes(busqueda)
-      );
+      canalesFiltrados = canalesFiltrados.filter(c => (c.nombre || '').toLowerCase().includes(busqueda) || (c.categoria || '').toLowerCase().includes(busqueda));
     }
-    
     canalesFiltrados.sort((a, b) => (a.nombre || '').localeCompare(b.nombre || ''));
     document.getElementById('totalCanales').textContent = canalesLocales.length;
-    
-    if (canalesFiltrados.length === 0) { 
-      tbody.innerHTML = '<tr><td colspan="6" class="text-center">No hay canales</td></tr>'; 
-      return; 
-    }
-    
+    if (canalesFiltrados.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="text-center">No hay canales</td></tr>'; return; }
     tbody.innerHTML = '';
     canalesFiltrados.forEach((canal) => {
       const tipo = canal.tipo || 'hls';
       const tipoClass = `tipo-${tipo}`;
-      
-      const logoHTML = canal.logo 
-        ? `<img src="${canal.logo}" class="logo-mini" onerror="this.outerHTML='<div class=\\'logo-placeholder\\'><i class=\\'fas fa-tv\\'></i></div>'">`
-        : `<div class="logo-placeholder"><i class="fas fa-tv"></i></div>`;
-      
+      const isSelected = seleccionados.has(canal.id);
+      const logoHTML = canal.logo ? `<img src="${canal.logo}" class="logo-mini" onerror="this.outerHTML='<div class=\\'logo-placeholder\\'><i class=\\'fas fa-tv\\'></i></div>'">` : `<div class="logo-placeholder"><i class="fas fa-tv"></i></div>`;
       const tr = document.createElement('tr');
+      if (isSelected) tr.classList.add('row-selected');
       tr.innerHTML = `
+        <td class="checkbox-cell"><input type="checkbox" class="canal-checkbox" data-id="${canal.id}" ${isSelected ? 'checked' : ''} onchange="toggleSeleccion('${canal.id}', this)"></td>
         <td>${logoHTML}</td>
         <td><strong>${canal.nombre || '-'}</strong></td>
         <td>${canal.categoria || '-'}</td>
@@ -511,7 +488,6 @@
   function editarCanal(id) {
     const canal = canalesLocales.find(c => c.id === id);
     if (!canal) return;
-    
     document.getElementById('canalId').value = canal.id;
     document.getElementById('canalNombre').value = canal.nombre || '';
     document.getElementById('canalCategoria').value = canal.categoria || 'Otros';
@@ -519,10 +495,8 @@
     document.getElementById('canalTipo').value = canal.tipo || 'hls';
     document.getElementById('canalCalidad').value = canal.calidad || 'HD';
     document.getElementById('canalLogo').value = canal.logo || '';
-    
     actualizarPreviewLogo();
     detectarTipo();
-    
     document.getElementById('formTitle').innerHTML = '✏️ Editar Canal';
     document.getElementById('btnText').textContent = 'Actualizar';
     document.getElementById('btnIcon').className = 'fas fa-sync';
@@ -539,40 +513,17 @@
       calidad: document.getElementById('canalCalidad').value,
       logo: document.getElementById('canalLogo').value.trim()
     };
-    
-    if (!data.nombre || !data.url) {
-      return Swal.fire('Error', 'El nombre y la URL son obligatorios', 'error');
-    }
-    
+    if (!data.nombre || !data.url) return Swal.fire('Error', 'El nombre y la URL son obligatorios', 'error');
     try {
-      if (id) {
-        await db.collection("canales").doc(id).update(data);
-        Swal.fire('¡Actualizado!', 'Canal actualizado correctamente', 'success');
-      } else {
-        data.fechaAgregado = new Date();
-        data.visitas = 0;
-        await db.collection("canales").add(data);
-        Swal.fire('¡Éxito!', 'Canal agregado correctamente', 'success');
-      }
+      if (id) { await db.collection("canales").doc(id).update(data); Swal.fire('¡Actualizado!', 'Canal actualizado correctamente', 'success'); }
+      else { data.fechaAgregado = new Date(); data.visitas = 0; await db.collection("canales").add(data); Swal.fire('¡Éxito!', 'Canal agregado correctamente', 'success'); }
       limpiarForm();
-    } catch (error) {
-      Swal.fire('Error', 'No se pudo guardar: ' + error.message, 'error');
-    }
+    } catch (error) { Swal.fire('Error', 'No se pudo guardar: ' + error.message, 'error'); }
   }
 
   function borrarCanal(id) {
-    Swal.fire({ 
-      title: '¿Eliminar canal?', 
-      text: 'Esta acción no se puede deshacer',
-      icon: 'warning', 
-      showCancelButton: true, 
-      confirmButtonText: 'Sí, eliminar',
-      cancelButtonText: 'Cancelar'
-    }).then((r) => {
-      if (r.isConfirmed) {
-        db.collection("canales").doc(id).delete();
-        Swal.fire('Eliminado', 'El canal ha sido eliminado', 'success');
-      }
+    Swal.fire({ title: '¿Eliminar canal?', text: 'Esta acción no se puede deshacer', icon: 'warning', showCancelButton: true, confirmButtonText: 'Sí, eliminar', cancelButtonText: 'Cancelar' }).then((r) => {
+      if (r.isConfirmed) { db.collection("canales").doc(id).delete(); Swal.fire('Eliminado', 'El canal ha sido eliminado', 'success'); }
     });
   }
 
@@ -592,9 +543,7 @@
   }
 
   function exportarJSON() {
-    if (canalesLocales.length === 0) {
-      return Swal.fire('Sin datos', 'No hay canales para exportar', 'info');
-    }
+    if (canalesLocales.length === 0) return Swal.fire('Sin datos', 'No hay canales para exportar', 'info');
     const dataStr = JSON.stringify(canalesLocales, null, 2);
     const blob = new Blob([dataStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -609,36 +558,19 @@
   function importarJSON(event) {
     const file = event.target.files[0];
     if (!file) return;
-    
     const reader = new FileReader();
     reader.onload = async (e) => {
       try {
         const canales = JSON.parse(e.target.result);
-        if (!Array.isArray(canales)) {
-          return Swal.fire('Error', 'El archivo no contiene un array válido', 'error');
-        }
-        const result = await Swal.fire({
-          title: `¿Importar ${canales.length} canales?`,
-          text: 'Se agregarán a tu base de datos',
-          icon: 'question',
-          showCancelButton: true,
-          confirmButtonText: 'Sí, importar',
-          cancelButtonText: 'Cancelar'
-        });
+        if (!Array.isArray(canales)) return Swal.fire('Error', 'El archivo no contiene un array válido', 'error');
+        const result = await Swal.fire({ title: `¿Importar ${canales.length} canales?`, text: 'Se agregarán a tu base de datos', icon: 'question', showCancelButton: true, confirmButtonText: 'Sí, importar', cancelButtonText: 'Cancelar' });
         if (!result.isConfirmed) return;
         let importados = 0;
         for (const canal of canales) {
-          if (canal.nombre && canal.url) {
-            canal.fechaAgregado = canal.fechaAgregado || new Date();
-            canal.visitas = canal.visitas || 0;
-            await db.collection("canales").add(canal);
-            importados++;
-          }
+          if (canal.nombre && canal.url) { canal.fechaAgregado = canal.fechaAgregado || new Date(); canal.visitas = canal.visitas || 0; await db.collection("canales").add(canal); importados++; }
         }
         Swal.fire('¡Importado!', `${importados} canales agregados`, 'success');
-      } catch (error) {
-        Swal.fire('Error', 'Archivo JSON inválido: ' + error.message, 'error');
-      }
+      } catch (error) { Swal.fire('Error', 'Archivo JSON inválido: ' + error.message, 'error'); }
     };
     reader.readAsText(file);
   }
