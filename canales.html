@@ -8,9 +8,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
   <style>
-    /* ============================================ */
-    /* 🌗 TEMAS: OSCURO Y CLARO */
-    /* ============================================ */
     :root {
       --sidebar-bg: #343a40;
       --sidebar-text: #c2c7d0;
@@ -51,72 +48,27 @@
       transition: background 0.3s, color 0.3s;
     }
 
-    .main-sidebar {
-      background: var(--sidebar-bg) !important;
-    }
+    .main-sidebar { background: var(--sidebar-bg) !important; }
 
-    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link {
-      color: var(--sidebar-text);
-    }
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link { color: var(--sidebar-text); }
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover { background: var(--sidebar-hover); }
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active { background: var(--sidebar-active); }
 
-    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover {
-      background: var(--sidebar-hover);
-    }
+    .card { background: var(--card-bg); border-color: var(--border-color); color: var(--text-primary); }
+    .card-header { background: var(--card-header-bg); border-color: var(--border-color); color: var(--text-primary); }
+    .form-control, .custom-select { background: var(--input-bg); border-color: var(--input-border); color: var(--text-primary); }
+    .form-control:focus { background: var(--input-bg); color: var(--text-primary); }
+    .form-control::placeholder { color: var(--text-muted); }
+    .table { color: var(--text-primary); }
+    .table-striped tbody tr:nth-of-type(odd) { background: var(--table-stripe); }
+    .table-hover tbody tr:hover { background: var(--table-hover); }
+    .content-header h1 { color: var(--text-primary); }
+    .content-header .text-muted { color: var(--text-muted); }
+    .navbar-brand { color: var(--text-primary) !important; }
+    .main-header { background: var(--card-bg); border-bottom: 1px solid var(--border-color); }
+    .content-wrapper { background: var(--main-bg); }
+    .main-footer { background: var(--card-bg); color: var(--text-muted); border-top: 1px solid var(--border-color); }
 
-    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
-      background: var(--sidebar-active);
-    }
-
-    .card {
-      background: var(--card-bg);
-      border-color: var(--border-color);
-      color: var(--text-primary);
-    }
-
-    .card-header {
-      background: var(--card-header-bg);
-      border-color: var(--border-color);
-      color: var(--text-primary);
-    }
-
-    .form-control, .custom-select {
-      background: var(--input-bg);
-      border-color: var(--input-border);
-      color: var(--text-primary);
-    }
-
-    .form-control:focus {
-      background: var(--input-bg);
-      color: var(--text-primary);
-    }
-
-    .form-control::placeholder {
-      color: var(--text-muted);
-    }
-
-    .table {
-      color: var(--text-primary);
-    }
-
-    .table-striped tbody tr:nth-of-type(odd) {
-      background: var(--table-stripe);
-    }
-
-    .table-hover tbody tr:hover {
-      background: var(--table-hover);
-    }
-
-    .content-header h1 {
-      color: var(--text-primary);
-    }
-
-    .content-header .text-muted {
-      color: var(--text-muted);
-    }
-
-    /* ============================================ */
-    /* 🌗 TOGGLE BUTTON */
-    /* ============================================ */
     .theme-toggle {
       background: transparent;
       border: 1px solid var(--border-color);
@@ -132,19 +84,8 @@
       transition: all 0.3s;
       margin-left: 10px;
     }
+    .theme-toggle:hover { background: var(--sidebar-hover); transform: rotate(180deg); }
 
-    .theme-toggle:hover {
-      background: var(--sidebar-hover);
-      transform: rotate(180deg);
-    }
-
-    .theme-toggle i {
-      transition: all 0.3s;
-    }
-
-    /* ============================================ */
-    /* 🎨 OTROS ESTILOS */
-    /* ============================================ */
     .preview-box {
       width: 100%;
       height: 120px;
@@ -157,29 +98,10 @@
       border: 2px dashed var(--text-muted);
       margin-top: 8px;
     }
-
-    .preview-box.has-content {
-      border-style: solid;
-      border-color: #28a745;
-    }
-
-    .preview-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .preview-placeholder {
-      color: var(--text-muted);
-      text-align: center;
-      font-size: 12px;
-    }
-
-    .preview-placeholder i {
-      font-size: 28px;
-      display: block;
-      margin-bottom: 5px;
-    }
+    .preview-box.has-content { border-style: solid; border-color: #28a745; }
+    .preview-box img { width: 100%; height: 100%; object-fit: contain; }
+    .preview-placeholder { color: var(--text-muted); text-align: center; font-size: 12px; }
+    .preview-placeholder i { font-size: 28px; display: block; margin-bottom: 5px; }
 
     .tipo-badge {
       display: inline-block;
@@ -189,7 +111,6 @@
       font-weight: 700;
       text-transform: uppercase;
     }
-
     .tipo-hls { background: #52b54b; color: #fff; }
     .tipo-dash { background: #17a2b8; color: #fff; }
     .tipo-mp4 { background: #ffc107; color: #000; }
@@ -197,26 +118,8 @@
     .tipo-youtube { background: #e50914; color: #fff; }
     .tipo-unknown { background: #6c757d; color: #fff; }
 
-    .logo-mini {
-      width: 60px;
-      height: 35px;
-      object-fit: contain;
-      border-radius: 4px;
-      background: #fff;
-      padding: 3px;
-    }
-
-    .logo-placeholder {
-      width: 60px;
-      height: 35px;
-      background: var(--card-header-bg);
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 11px;
-    }
+    .logo-mini { width: 60px; height: 35px; object-fit: contain; border-radius: 4px; background: #fff; padding: 3px; }
+    .logo-placeholder { width: 60px; height: 35px; background: var(--card-header-bg); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 11px; }
 
     .info-box {
       background: rgba(82, 181, 75, 0.1);
@@ -227,36 +130,8 @@
       font-size: 13px;
       color: #52b54b;
     }
-
-    .info-box i {
-      margin-right: 8px;
-    }
-
-    .form-hint {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 4px;
-      display: block;
-    }
-
-    .navbar-brand {
-      color: var(--text-primary) !important;
-    }
-
-    .main-header {
-      background: var(--card-bg);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .content-wrapper {
-      background: var(--main-bg);
-    }
-
-    .main-footer {
-      background: var(--card-bg);
-      color: var(--text-muted);
-      border-top: 1px solid var(--border-color);
-    }
+    .info-box i { margin-right: 8px; }
+    .form-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; display: block; }
   </style>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed" data-theme="dark">
@@ -292,42 +167,12 @@
     <div class="sidebar">
       <nav class="mt-2">
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
-          <li class="nav-item">
-            <a href="admin.html" class="nav-link">
-              <i class="nav-icon fas fa-chart-line"></i>
-              <p>Dashboard</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="canales.html" class="nav-link active">
-              <i class="nav-icon fas fa-tv"></i>
-              <p>Canales TV</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="peliculas.html" class="nav-link">
-              <i class="nav-icon fas fa-film"></i>
-              <p>Películas TMDB</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="agenda.html" class="nav-link">
-              <i class="nav-icon fas fa-calendar-alt"></i>
-              <p>Agenda Deportiva</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="estadisticas.html" class="nav-link">
-              <i class="nav-icon fas fa-chart-bar"></i>
-              <p>Estadísticas</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="usuarios.html" class="nav-link">
-              <i class="nav-icon fas fa-users"></i>
-              <p>Usuarios</p>
-            </a>
-          </li>
+          <li class="nav-item"><a href="admin.html" class="nav-link"><i class="nav-icon fas fa-chart-line"></i><p>Dashboard</p></a></li>
+          <li class="nav-item"><a href="canales.html" class="nav-link active"><i class="nav-icon fas fa-tv"></i><p>Canales TV</p></a></li>
+          <li class="nav-item"><a href="peliculas.html" class="nav-link"><i class="nav-icon fas fa-film"></i><p>Películas TMDB</p></a></li>
+          <li class="nav-item"><a href="agenda.html" class="nav-link"><i class="nav-icon fas fa-calendar-alt"></i><p>Agenda Deportiva</p></a></li>
+          <li class="nav-item"><a href="estadisticas.html" class="nav-link"><i class="nav-icon fas fa-chart-bar"></i><p>Estadísticas</p></a></li>
+          <li class="nav-item"><a href="usuarios.html" class="nav-link"><i class="nav-icon fas fa-users"></i><p>Usuarios</p></a></li>
         </ul>
       </nav>
     </div>
@@ -344,12 +189,9 @@
     <section class="content">
       <div class="container-fluid">
         <div class="row">
-          <!-- Formulario -->
           <div class="col-md-5">
             <div class="card card-danger">
-              <div class="card-header">
-                <h3 class="card-title" id="formTitle">➕ Agregar Canal</h3>
-              </div>
+              <div class="card-header"><h3 class="card-title" id="formTitle">➕ Agregar Canal</h3></div>
               <div class="card-body">
                 <input type="hidden" id="canalId">
 
@@ -448,7 +290,6 @@
             </div>
           </div>
 
-          <!-- Tabla -->
           <div class="col-md-7">
             <div class="card card-primary">
               <div class="card-header">
@@ -498,98 +339,62 @@
 
   function cerrarSesionAdmin() { localStorage.removeItem('nubaraPlayAdmin'); window.location.href = 'login.html'; }
 
-  // ============================================
-  // 🌗 TOGGLE TEMA OSCURO/CLARO
-  // ============================================
   function toggleTheme() {
     const body = document.body;
     const icon = document.getElementById('themeIcon');
     const currentTheme = body.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    
     body.setAttribute('data-theme', newTheme);
     localStorage.setItem('nubaraPlayAdminTheme', newTheme);
-    
-    if (newTheme === 'dark') {
-      icon.className = 'fas fa-sun';
-    } else {
-      icon.className = 'fas fa-moon';
-    }
+    icon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
   }
 
-  // Cargar tema guardado
   (function() {
     const savedTheme = localStorage.getItem('nubaraPlayAdminTheme') || 'dark';
     document.body.setAttribute('data-theme', savedTheme);
     const icon = document.getElementById('themeIcon');
-    if (savedTheme === 'dark') {
-      icon.className = 'fas fa-sun';
-    } else {
-      icon.className = 'fas fa-moon';
-    }
+    icon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
   })();
 
-  // ✅ DETECTAR TIPO AUTOMÁTICAMENTE
   function detectarTipo() {
     const url = document.getElementById('canalUrl').value.trim();
     const tipoSelect = document.getElementById('canalTipo');
     const hint = document.getElementById('tipoDetectado');
     
-    if (!url) {
-      hint.textContent = 'Tipo detectado: -';
-      return;
-    }
+    if (!url) { hint.textContent = 'Tipo detectado: -'; return; }
     
     const lower = url.toLowerCase();
     let tipo = 'hls';
     let tipoTexto = 'HLS';
     
-    // YouTube
     if (lower.includes('youtube.com') || lower.includes('youtu.be') || /^UC[a-zA-Z0-9_-]{22}$/.test(url) || /^[a-zA-Z0-9_-]{11}$/.test(url)) {
-      tipo = 'youtube';
-      tipoTexto = 'YouTube ▶️';
-    }
-    // DASH
-    else if (lower.includes('.mpd') || lower.includes('dash')) {
-      tipo = 'dash';
-      tipoTexto = 'DASH 📦';
-    }
-    // MP4
-    else if (lower.includes('.mp4')) {
-      tipo = 'mp4';
-      tipoTexto = 'MP4 🎞️';
-    }
-    // Embeds
-    else if (lower.includes('.php') || lower.includes('embed') || lower.includes('dailymotion') || lower.includes('vimeo') || lower.includes('twitch')) {
-      tipo = 'iframe';
-      tipoTexto = 'Embed 🌐';
-    }
-    // HLS
-    else if (lower.includes('.m3u8') || lower.includes('m3u8')) {
-      tipo = 'hls';
-      tipoTexto = 'HLS 📡';
+      tipo = 'youtube'; tipoTexto = 'YouTube ▶️';
+    } else if (lower.includes('.mpd') || lower.includes('dash')) {
+      tipo = 'dash'; tipoTexto = 'DASH 📦';
+    } else if (lower.includes('.mp4')) {
+      tipo = 'mp4'; tipoTexto = 'MP4 🎞️';
+    } else if (lower.includes('.php') || lower.includes('embed') || lower.includes('dailymotion') || lower.includes('vimeo') || lower.includes('twitch')) {
+      tipo = 'iframe'; tipoTexto = 'Embed 🌐';
+    } else if (lower.includes('.m3u8') || lower.includes('m3u8')) {
+      tipo = 'hls'; tipoTexto = 'HLS 📡';
     }
     
     tipoSelect.value = tipo;
     hint.innerHTML = `Tipo detectado: <strong>${tipoTexto}</strong>`;
   }
 
-  // ✅ PREVIEW DEL LOGO
   function actualizarPreviewLogo() {
     const url = document.getElementById('canalLogo').value.trim();
     const box = document.getElementById('logoPreview');
-    
     if (!url) {
       box.innerHTML = '<div class="preview-placeholder"><i class="fas fa-image"></i>Vista previa del logo</div>';
       box.classList.remove('has-content');
       return;
     }
-    
     box.classList.add('has-content');
     box.innerHTML = `<img src="${url}" onerror="this.parentElement.innerHTML='<div class=\\'preview-placeholder\\'><i class=\\'fas fa-exclamation-triangle\\'></i>Error al cargar</div>'; this.parentElement.classList.remove('has-content');">`;
   }
 
-  // ✅ CARGAR CANALES
   function cargarCanales() {
     db.collection("canales").onSnapshot((snapshot) => {
       canalesLocales = [];
@@ -612,9 +417,7 @@
       );
     }
     
-    // Ordenar alfabéticamente
     canalesFiltrados.sort((a, b) => (a.nombre || '').localeCompare(b.nombre || ''));
-    
     document.getElementById('totalCanales').textContent = canalesLocales.length;
     
     if (canalesFiltrados.length === 0) { 
@@ -731,12 +534,10 @@
     actualizarPreviewLogo();
   }
 
-  // ✅ EXPORTAR JSON
   function exportarJSON() {
     if (canalesLocales.length === 0) {
       return Swal.fire('Sin datos', 'No hay canales para exportar', 'info');
     }
-    
     const dataStr = JSON.stringify(canalesLocales, null, 2);
     const blob = new Blob([dataStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -745,11 +546,9 @@
     a.download = `canales-nubaraplay-${Date.now()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    
     Swal.fire('Exportado', `${canalesLocales.length} canales exportados`, 'success');
   }
 
-  // ✅ IMPORTAR JSON
   function importarJSON(event) {
     const file = event.target.files[0];
     if (!file) return;
@@ -758,11 +557,9 @@
     reader.onload = async (e) => {
       try {
         const canales = JSON.parse(e.target.result);
-        
         if (!Array.isArray(canales)) {
           return Swal.fire('Error', 'El archivo no contiene un array válido', 'error');
         }
-        
         const result = await Swal.fire({
           title: `¿Importar ${canales.length} canales?`,
           text: 'Se agregarán a tu base de datos',
@@ -771,9 +568,7 @@
           confirmButtonText: 'Sí, importar',
           cancelButtonText: 'Cancelar'
         });
-        
         if (!result.isConfirmed) return;
-        
         let importados = 0;
         for (const canal of canales) {
           if (canal.nombre && canal.url) {
@@ -783,7 +578,6 @@
             importados++;
           }
         }
-        
         Swal.fire('¡Importado!', `${importados} canales agregados`, 'success');
       } catch (error) {
         Swal.fire('Error', 'Archivo JSON inválido: ' + error.message, 'error');
@@ -792,7 +586,6 @@
     reader.readAsText(file);
   }
 
-  // Inicializar
   cargarCanales();
 </script>
 </body>
