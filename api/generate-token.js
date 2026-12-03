@@ -1,4 +1,3 @@
-// 🔐 GENERAR TOKEN SEGURO
 import crypto from 'crypto';
 
 const SECRET_KEY = process.env.SECRET_KEY || 'nubaraplay-2026-secret-key-change-this';
@@ -18,7 +17,6 @@ export default function handler(req, res) {
     return res.status(400).json({ error: 'Falta ?url=' });
   }
 
-  // ✅ VALIDAR REFERER
   const referer = req.headers.referer || '';
   const esValido = DOMINIOS_AUTORIZADOS.some(d => referer.includes(d));
 
@@ -26,7 +24,6 @@ export default function handler(req, res) {
     return res.status(403).json({ error: 'Origen no autorizado' });
   }
 
-  // ✅ GENERAR TOKEN
   const timestamp = Date.now();
   const data = `${targetUrl}|${timestamp}`;
   const signature = crypto.createHmac('sha256', SECRET_KEY).update(data).digest('hex');
