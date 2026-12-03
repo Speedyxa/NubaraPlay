@@ -477,7 +477,6 @@
         const iconosCat = { 'Deportes': '⚽', 'Noticias': '📰', 'Entretenimiento': '🎭', 'Musica': '🎵', 'Infantil': '🧸', 'Cine': '🎬', 'Variedades': '🎪', 'HBO': '🎬', 'Series': '📺', 'Documentales': '🌍', 'TV Mexico': '🇲🇽', 'TV Centroamerica': '🌎', 'TV RD': '🇩🇴', 'TV Religiosa': '⛪', 'Adulto': '🔞', 'Otros': '📡' };
         
         let player = null;
-        let currentHls = null;
         let todosLosCanales = [];
         let categoriaFiltro = 'todas';
         let ambientAnimFrame = null;
@@ -590,24 +589,12 @@
             setTimeout(() => toast.classList.remove('visible'), 2000);
         }
 
-        // 🔐 OBTENER URL SEGURA CON TOKEN (Vercel Functions)
-        function obtenerUrlSegura(url) {
-            return fetch(`/api/generate-token?url=${encodeURIComponent(url)}`, {
-                headers: {
-                    'Referer': window.location.href
-                }
-            })
-            .then(response => {
-                if (!response.ok) throw new Error('Error al obtener token');
-                return response.json();
-            })
-            .then(data => data.secureUrl);
-        }
-
-        // ✅ FUNCIÓN NUEVA: Reproducir URL directa con Video.js
+        // ✅ REPRODUCCIÓN DIRECTA - SIN PROXY
         function reproducirDirecto(streamUrl) {
             const loading = document.getElementById('embyLoading');
             const buffer = document.getElementById('bufferIndicator');
+            
+            console.log('🎬 Reproduciendo:', streamUrl);
             
             player.src({
                 src: streamUrl,
@@ -615,24 +602,40 @@
             });
             
             player.ready(() => {
-                loading.classList.remove('visible');
                 player.play().catch(e => {
-                    console.log('Autoplay bloqueado:', e);
+                    console.log('⚠️ Autoplay bloqueado:', e);
                     showToast('👆 Presiona play para iniciar');
                 });
             });
             
-            player.on('loadedmetadata', () => loading.classList.remove('visible'));
-            player.on('error', () => {
+            player.on('loadedmetadata', () => {
+                console.log('✅ Metadata cargada');
                 loading.classList.remove('visible');
-                showToast('❌ Error al cargar el canal');
-                console.error('Video.js error:', player.error());
             });
+            
+            player.on('error', (e) => {
+                console.error('❌ Error de Video.js:', player.error());
+                loading.classList.remove('visible');
+                
+                const error = player.error();
+                if (error) {
+                    switch(error.code) {
+                        case 1: showToast('⏳ El video fue abortado'); break;
+                        case 2: showToast('🌐 Error de red'); break;
+                        case 3: showToast('🎬 Error al decodificar'); break;
+                        case 4: showToast('❌ Formato no soportado o URL inválida'); break;
+                        default: showToast('❌ Error desconocido');
+                    }
+                }
+            });
+            
             player.on('waiting', () => buffer.classList.add('visible'));
             player.on('playing', () => {
                 buffer.classList.remove('visible');
                 loading.classList.remove('visible');
             });
+            
+            player.on('canplay', () => loading.classList.remove('visible'));
         }
 
         // REPRODUCTOR
@@ -655,7 +658,7 @@
             });
         }
 
-        // ✅ FUNCIÓN CORREGIDA: Detecta HTTPS y reproduce directo
+        // ✅ FUNCION SIMPLE - SIN PROXY
         function abrirReproductor(canal) {
             const embyPlayer = document.getElementById('embyPlayer');
             const loading = document.getElementById('embyLoading');
@@ -672,11 +675,10 @@
             if (!player) initPlayer();
             
             const url = canal.url.toLowerCase();
-            const esM3U8 = url.includes('.m3u8');
             const esEmbed = canal.tipo === 'iframe' || url.includes('.php') || url.includes('embed');
-            const esHTTPS = canal.url.startsWith('https://');  // ✅ DETECCIÓN
             
             if (esEmbed) {
+                // IFRAME
                 loading.classList.remove('visible');
                 player.pause();
                 document.getElementById('embyVideo').style.display = 'none';
@@ -691,36 +693,13 @@
                 }
                 iframe.src = canal.url;
                 iframe.style.display = 'block';
-            } else if (esM3U8) {
-                document.getElementById('embyVideo').style.display = 'block';
-                const existingIframe = document.getElementById('embyIframe');
-                if (existingIframe) existingIframe.style.display = 'none';
-                
-                // ✅ SI ES HTTPS → reproduce DIRECTO (sin proxy)
-                if (esHTTPS) {
-                    reproducirDirecto(canal.url);
-                } else {
-                    // ✅ SI ES HTTP → usa proxy con token
-                    obtenerUrlSegura(canal.url)
-                        .then(secureUrl => reproducirDirecto(secureUrl))
-                        .catch(err => {
-                            console.warn('Proxy no disponible, intentando directo:', err);
-                            // 🔧 FALLBACK: intenta directo aunque sea HTTP
-                            reproducirDirecto(canal.url.replace('http://', 'https://'));
-                        });
-                }
             } else {
+                // ✅ REPRODUCCIÓN DIRECTA - SIN PROXY
                 document.getElementById('embyVideo').style.display = 'block';
                 const existingIframe = document.getElementById('embyIframe');
                 if (existingIframe) existingIframe.style.display = 'none';
                 
-                if (esHTTPS) {
-                    reproducirDirecto(canal.url);
-                } else {
-                    obtenerUrlSegura(canal.url)
-                        .then(secureUrl => reproducirDirecto(secureUrl))
-                        .catch(() => reproducirDirecto(canal.url));
-                }
+                reproducirDirecto(canal.url);
             }
             
             if (canal.id) {
