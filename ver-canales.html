@@ -8,6 +8,7 @@
     <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
     <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="https://cdn.dashjs.org/latest/dash.all.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
@@ -50,173 +51,46 @@
             border-bottom: 1px solid rgba(255,255,255,0.05);
             transition: all 0.3s;
         }
-        .navbar.scrolled { 
-            background: rgba(10,10,10,0.98);
-            padding: 12px 5%;
-        }
+        .navbar.scrolled { background: rgba(10,10,10,0.98); padding: 12px 5%; }
         .navbar-left { display: flex; align-items: center; gap: 30px; }
-        .logo { 
-            color: var(--accent); 
-            font-size: 26px; 
-            font-weight: 900; 
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
+        .logo { color: var(--accent); font-size: 26px; font-weight: 900; text-decoration: none; letter-spacing: -0.5px; }
         .nav-links { display: flex; gap: 8px; list-style: none; }
-        .nav-links a { 
-            color: #b0b0b0; 
-            text-decoration: none; 
-            font-size: 14px; 
-            font-weight: 500;
-            padding: 8px 16px;
-            border-radius: 8px;
-            transition: all 0.2s;
-        }
+        .nav-links a { color: #b0b0b0; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 8px; transition: all 0.2s; }
         .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.05); }
         .nav-links a.active { color: #fff; background: rgba(229,9,20,0.15); }
         .navbar-right { display: flex; align-items: center; gap: 15px; }
-        .user-info { 
-            background: linear-gradient(135deg, var(--accent), #ff416c);
-            padding: 6px 14px; 
-            border-radius: 8px; 
-            font-size: 12px; 
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-        .logout-btn { 
-            background: transparent; 
-            border: 1px solid rgba(255,255,255,0.2); 
-            color: #fff; 
-            padding: 8px 18px; 
-            border-radius: 8px; 
-            cursor: pointer; 
-            font-size: 13px;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-        .logout-btn:hover { 
-            background: rgba(255,255,255,0.1);
-            border-color: rgba(255,255,255,0.4);
-        }
+        .user-info { background: linear-gradient(135deg, var(--accent), #ff416c); padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
+        .logout-btn { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 8px 18px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+        .logout-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); }
 
-        .hero-section { 
-            position: relative; 
-            height: 45vh;
-            min-height: 320px;
-            max-height: 450px;
-            background: var(--gradient-hero);
-            display: flex; 
-            align-items: center; 
-            padding: 0 5%;
-            margin-top: 70px;
-            overflow: hidden;
-        }
-        .hero-pattern {
-            position: absolute;
-            inset: 0;
-            background-image: 
-                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 50%);
-            opacity: 0.6;
-        }
+        .hero-section { position: relative; height: 45vh; min-height: 320px; max-height: 450px; background: var(--gradient-hero); display: flex; align-items: center; padding: 0 5%; margin-top: 70px; overflow: hidden; }
+        .hero-pattern { position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 50%); opacity: 0.6; }
         .hero-content { position: relative; z-index: 2; max-width: 600px; }
-        .hero-badge { 
-            display: inline-flex; 
-            align-items: center; 
-            gap: 8px; 
-            background: rgba(255,255,255,0.15);
-            border: 1px solid rgba(255,255,255,0.2);
-            color: #fff;
-            padding: 6px 16px; 
-            border-radius: 30px; 
-            font-size: 11px; 
-            font-weight: 700; 
-            text-transform: uppercase; 
-            letter-spacing: 1.5px;
-            margin-bottom: 20px;
-            backdrop-filter: blur(10px);
-        }
-        .hero-title { 
-            font-size: 48px; 
-            font-weight: 900; 
-            line-height: 1.1; 
-            margin-bottom: 16px; 
-            color: #fff;
-            letter-spacing: -1px;
-        }
-        .hero-desc { 
-            font-size: 16px; 
-            color: rgba(255,255,255,0.85); 
-            line-height: 1.6; 
-            font-weight: 400;
-        }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 16px; border-radius: 30px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 20px; backdrop-filter: blur(10px); }
+        .hero-title { font-size: 48px; font-weight: 900; line-height: 1.1; margin-bottom: 16px; color: #fff; letter-spacing: -1px; }
+        .hero-desc { font-size: 16px; color: rgba(255,255,255,0.85); line-height: 1.6; font-weight: 400; }
 
         .buscador-section { padding: 30px 5% 20px; background: var(--bg-main); }
         .buscador-container { max-width: 500px; margin: 0 auto; position: relative; }
-        .buscador-input { 
-            width: 100%; 
-            padding: 14px 20px 14px 48px; 
-            background: var(--bg-input); 
-            border: 1px solid var(--border); 
-            border-radius: 12px; 
-            color: var(--text); 
-            font-size: 14px; 
-            outline: none; 
-            transition: all 0.3s;
-            font-family: 'Inter', sans-serif;
-        }
-        .buscador-input:focus { 
-            border-color: var(--accent);
-            background: #252525;
-            box-shadow: 0 0 0 3px rgba(229,9,20,0.1);
-        }
+        .buscador-input { width: 100%; padding: 14px 20px 14px 48px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-size: 14px; outline: none; transition: all 0.3s; font-family: 'Inter', sans-serif; }
+        .buscador-input:focus { border-color: var(--accent); background: #252525; box-shadow: 0 0 0 3px rgba(229,9,20,0.1); }
         .buscador-input::placeholder { color: var(--text-muted); }
         .buscador-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 15px; }
 
-        .filtros-section { 
-            padding: 0 5% 25px; 
-            background: var(--bg-main);
-            position: sticky;
-            top: 65px;
-            z-index: 100;
-        }
+        .filtros-section { padding: 0 5% 25px; background: var(--bg-main); position: sticky; top: 65px; z-index: 100; }
         .filtros-container { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
         .filtros-container::-webkit-scrollbar { display: none; }
-        .filtro-chip { 
-            background: var(--bg-card); 
-            color: var(--text-muted); 
-            border: 1px solid var(--border); 
-            padding: 10px 18px; 
-            border-radius: 10px; 
-            cursor: pointer; 
-            font-size: 13px; 
-            font-weight: 600; 
-            white-space: nowrap; 
-            transition: all 0.2s;
-            font-family: 'Inter', sans-serif;
-        }
+        .filtro-chip { background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border); padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; white-space: nowrap; transition: all 0.2s; font-family: 'Inter', sans-serif; }
         .filtro-chip:hover { background: var(--bg-card-hover); color: #fff; border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
         .filtro-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 15px rgba(229,9,20,0.3); }
 
         .content-section { padding: 10px 5% 60px; }
-        
         .favoritos-section, .historial-section { margin-bottom: 50px; }
         .section-header { display: flex; align-items: center; margin-bottom: 20px; gap: 12px; }
         .section-title { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
-
         .favoritos-scroll, .historial-scroll { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: none; }
         .favoritos-scroll::-webkit-scrollbar, .historial-scroll::-webkit-scrollbar { display: none; }
-        
-        .favorito-card, .historial-card { 
-            flex: 0 0 180px; 
-            background: var(--bg-card); 
-            border-radius: 12px; 
-            overflow: hidden; 
-            cursor: pointer; 
-            transition: all 0.3s; 
-            position: relative;
-            border: 1px solid var(--border);
-        }
+        .favorito-card, .historial-card { flex: 0 0 180px; background: var(--bg-card); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; position: relative; border: 1px solid var(--border); }
         .favorito-card { border: 2px solid #ffd700; }
         .favorito-card:hover, .historial-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
         .favorito-img, .historial-img { width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; background: #000; padding: 20px; }
@@ -230,32 +104,18 @@
         .categoria-icon { font-size: 20px; }
         .categoria-title { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
         .categoria-count { color: var(--text-muted); font-size: 13px; font-weight: 500; margin-left: auto; }
-        
         .grid-canales { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
 
-        .card { 
-            background: var(--bg-card); 
-            border-radius: 12px; 
-            overflow: hidden; 
-            cursor: pointer; 
-            transition: all 0.3s; 
-            position: relative; 
-            border: 1px solid var(--border);
-            aspect-ratio: 16/10;
-        }
+        .card { background: var(--bg-card); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; position: relative; border: 1px solid var(--border); aspect-ratio: 16/10; }
         .card:hover { transform: translateY(-5px) scale(1.03); z-index: 10; border-color: var(--accent); box-shadow: 0 15px 40px rgba(229,9,20,0.2); }
         .card-img-container { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%); padding: 25px; position: relative; }
         .card img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s; }
         .card:hover img { transform: scale(1.05); }
-        
         .live-indicator { position: absolute; top: 10px; left: 10px; background: var(--accent); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; animation: pulse 1.5s infinite; display: flex; align-items: center; gap: 4px; }
         .live-indicator::before { content: ''; width: 6px; height: 6px; background: #fff; border-radius: 50%; }
-        
         .quality-badge { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.85); color: #ffd700; padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; border: 1px solid rgba(255,215,0,0.3); backdrop-filter: blur(10px); }
-
         .nuevo-badge { position: absolute; top: 10px; left: 10px; background: linear-gradient(135deg, #52b54b, #2d8a3e); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 2px 8px rgba(82,181,75,0.4); animation: pulseNuevo 2s infinite; }
         @keyframes pulseNuevo { 0%, 100% { box-shadow: 0 2px 8px rgba(82,181,75,0.4); } 50% { box-shadow: 0 2px 15px rgba(82,181,75,0.7); } }
-        
         .fav-btn { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); border: none; color: #fff; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 14px; opacity: 0; transition: all 0.2s; display: flex; align-items: center; justify-content: center; z-index: 10; backdrop-filter: blur(10px); }
         .card:hover .fav-btn { opacity: 1; }
         .fav-btn:hover { background: rgba(255,215,0,0.3); transform: scale(1.1); }
@@ -264,14 +124,11 @@
         /* REPRODUCTOR */
         #embyPlayer { position: fixed; inset: 0; background: #000; z-index: 10000; display: none; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
         #embyPlayer.activo { display: block; }
-
         .ambient-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
         .ambient-bg.visible { opacity: 1; }
         .ambient-bg canvas { width: 100%; height: 100%; object-fit: cover; filter: blur(80px) brightness(0.3) saturate(1.8); transform: scale(1.3); }
-
         #embyPlayer.theater-mode .emby-top-bar { opacity: 0; transition: opacity 0.3s; }
         #embyPlayer.theater-mode:hover .emby-top-bar { opacity: 1; }
-
         #embyPlayer.mini-mode { position: fixed; bottom: 20px; right: 20px; width: 380px; height: 230px; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.9); border: 2px solid rgba(255,255,255,0.15); z-index: 9998; cursor: move; transition: all 0.3s; }
         #embyPlayer.mini-mode:hover { border-color: var(--emby-green); box-shadow: 0 25px 70px rgba(82, 181, 75, 0.3); }
         #embyPlayer.mini-mode .emby-top-bar { padding: 8px 12px; }
@@ -279,9 +136,7 @@
         #embyPlayer.mini-mode .emby-live-badge { font-size: 9px; padding: 2px 6px; }
         #embyPlayer.mini-mode .top-btn { width: 28px; height: 28px; font-size: 11px; }
         #embyPlayer.mini-mode .video-js { height: calc(100% - 50px) !important; }
-        #embyPlayer.mini-mode .ambient-bg,
-        #embyPlayer.mini-mode .channel-transition,
-        #embyPlayer.mini-mode .shortcuts-overlay { display: none !important; }
+        #embyPlayer.mini-mode .ambient-bg, #embyPlayer.mini-mode .channel-transition, #embyPlayer.mini-mode .shortcuts-overlay { display: none !important; }
 
         .emby-top-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 10002; display: flex; align-items: center; padding: 20px 30px; background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); gap: 15px; }
         .emby-back-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 18px; cursor: pointer; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
@@ -589,16 +444,65 @@
             setTimeout(() => toast.classList.remove('visible'), 2000);
         }
 
-        // ✅ REPRODUCCIÓN DIRECTA - SIN PROXY
+        // ✅ DETECTAR YOUTUBE Y CONSTRUIR URL
+        function esYouTube(url) {
+            const lower = url.toLowerCase();
+            return lower.includes('youtube.com') || lower.includes('youtu.be') || lower.includes('youtube-nocookie.com');
+        }
+
+        function construirYouTubeUrl(url) {
+            if (url.includes('/embed/')) return url;
+            
+            const channelMatch = url.match(/channel=([a-zA-Z0-9_-]+)/);
+            if (channelMatch) {
+                return `https://www.youtube.com/embed/live_stream?channel=${channelMatch[1]}`;
+            }
+            
+            const videoMatch = url.match(/(?:v=|youtu\.be\/|\/shorts\/|\/live\/)([a-zA-Z0-9_-]{11})/);
+            if (videoMatch) {
+                return `https://www.youtube.com/embed/${videoMatch[1]}?autoplay=1`;
+            }
+            
+            if (/^[a-zA-Z0-9_-]{11}$/.test(url.trim())) {
+                return `https://www.youtube.com/embed/${url.trim()}?autoplay=1`;
+            }
+            
+            if (/^UC[a-zA-Z0-9_-]{22}$/.test(url.trim())) {
+                return `https://www.youtube.com/embed/live_stream?channel=${url.trim()}`;
+            }
+            
+            return url;
+        }
+
+        // ✅ DETECTAR TIPO DE STREAM
+        function detectarTipoStream(url) {
+            const lower = url.toLowerCase();
+            if (lower.includes('.m3u8') || lower.includes('m3u8')) return 'hls';
+            if (lower.includes('.mpd') || lower.includes('dash')) return 'dash';
+            if (lower.includes('.mp4')) return 'mp4';
+            if (lower.includes('.webm')) return 'webm';
+            if (lower.includes('.ogg') || lower.includes('.ogv')) return 'ogg';
+            return 'hls';
+        }
+
+        // ✅ REPRODUCCIÓN DIRECTA
         function reproducirDirecto(streamUrl) {
             const loading = document.getElementById('embyLoading');
             const buffer = document.getElementById('bufferIndicator');
+            const tipo = detectarTipoStream(streamUrl);
             
             console.log('🎬 Reproduciendo:', streamUrl);
+            console.log('📡 Tipo detectado:', tipo);
+            
+            let mimeType = 'application/x-mpegURL';
+            if (tipo === 'dash') mimeType = 'application/dash+xml';
+            else if (tipo === 'mp4') mimeType = 'video/mp4';
+            else if (tipo === 'webm') mimeType = 'video/webm';
+            else if (tipo === 'ogg') mimeType = 'video/ogg';
             
             player.src({
                 src: streamUrl,
-                type: 'application/x-mpegURL'
+                type: mimeType
             });
             
             player.ready(() => {
@@ -613,10 +517,9 @@
                 loading.classList.remove('visible');
             });
             
-            player.on('error', (e) => {
+            player.on('error', () => {
                 console.error('❌ Error de Video.js:', player.error());
                 loading.classList.remove('visible');
-                
                 const error = player.error();
                 if (error) {
                     switch(error.code) {
@@ -634,7 +537,6 @@
                 buffer.classList.remove('visible');
                 loading.classList.remove('visible');
             });
-            
             player.on('canplay', () => loading.classList.remove('visible'));
         }
 
@@ -658,7 +560,7 @@
             });
         }
 
-        // ✅ FUNCION SIMPLE - SIN PROXY
+        // ✅ FUNCIÓN PRINCIPAL
         function abrirReproductor(canal) {
             const embyPlayer = document.getElementById('embyPlayer');
             const loading = document.getElementById('embyLoading');
@@ -671,17 +573,40 @@
             buffer.classList.remove('visible');
             
             showChannelTransition(canal);
-            
             if (!player) initPlayer();
             
-            const url = canal.url.toLowerCase();
-            const esEmbed = canal.tipo === 'iframe' || url.includes('.php') || url.includes('embed');
+            const url = canal.url;
+            const urlLower = url.toLowerCase();
             
-            if (esEmbed) {
-                // IFRAME
+            const esYT = esYouTube(url);
+            const esEmbed = canal.tipo === 'iframe' || urlLower.includes('.php') || urlLower.includes('embed') || urlLower.includes('dailymotion') || urlLower.includes('vimeo') || urlLower.includes('twitch');
+            
+            if (esYT) {
                 loading.classList.remove('visible');
                 player.pause();
                 document.getElementById('embyVideo').style.display = 'none';
+                
+                let iframe = document.getElementById('embyIframe');
+                if (!iframe) {
+                    iframe = document.createElement('iframe');
+                    iframe.id = 'embyIframe';
+                    iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100vh;border:none;z-index:1;';
+                    iframe.allowFullscreen = true;
+                    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+                    embyPlayer.appendChild(iframe);
+                }
+                
+                const ytUrl = construirYouTubeUrl(url);
+                console.log('🎬 YouTube URL:', ytUrl);
+                
+                iframe.src = ytUrl;
+                iframe.style.display = 'block';
+                
+            } else if (esEmbed) {
+                loading.classList.remove('visible');
+                player.pause();
+                document.getElementById('embyVideo').style.display = 'none';
+                
                 let iframe = document.getElementById('embyIframe');
                 if (!iframe) {
                     iframe = document.createElement('iframe');
@@ -691,15 +616,14 @@
                     iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
                     embyPlayer.appendChild(iframe);
                 }
-                iframe.src = canal.url;
+                iframe.src = url;
                 iframe.style.display = 'block';
+                
             } else {
-                // ✅ REPRODUCCIÓN DIRECTA - SIN PROXY
                 document.getElementById('embyVideo').style.display = 'block';
                 const existingIframe = document.getElementById('embyIframe');
                 if (existingIframe) existingIframe.style.display = 'none';
-                
-                reproducirDirecto(canal.url);
+                reproducirDirecto(url);
             }
             
             if (canal.id) {
@@ -764,7 +688,6 @@
             }
         });
 
-        // VERIFICAR CANAL NUEVO (últimos 7 días)
         function esCanalNuevo(canal) {
             if (!canal.fechaAgregado) return false;
             const fecha = canal.fechaAgregado.toDate ? canal.fechaAgregado.toDate() : new Date(canal.fechaAgregado);
@@ -773,7 +696,6 @@
             return diasDiferencia <= 7;
         }
 
-        // FUNCIONES DE LA PÁGINA
         db.collection("canales").onSnapshot((snapshot) => {
             todosLosCanales = [];
             snapshot.forEach((doc) => {
@@ -852,7 +774,6 @@
             return `Hace ${Math.floor(diff/86400)}d`;
         }
 
-        // ORDEN ALFABÉTICO A-Z + BADGE NUEVO
         function renderizarCategorias() {
             const container = document.getElementById('categoriasContainer');
             const busqueda = document.getElementById('buscadorInput').value.toLowerCase();
@@ -873,7 +794,6 @@
             Object.keys(categoriasMap).sort().forEach(categoria => {
                 const canales = categoriasMap[categoria];
                 
-                // ORDEN ALFABÉTICO A-Z
                 canales.sort((a, b) => {
                     const nombreA = (a.nombre || '').toLowerCase();
                     const nombreB = (b.nombre || '').toLowerCase();
