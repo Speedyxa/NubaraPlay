@@ -36,7 +36,6 @@
             -webkit-font-smoothing: antialiased;
         }
         
-        /* NAVBAR */
         .navbar { 
             position: fixed; 
             top: 0; 
@@ -100,7 +99,6 @@
             border-color: rgba(255,255,255,0.4);
         }
 
-        /* HERO */
         .hero-section { 
             position: relative; 
             height: 45vh;
@@ -153,7 +151,6 @@
             font-weight: 400;
         }
 
-        /* BUSCADOR */
         .buscador-section { padding: 30px 5% 20px; background: var(--bg-main); }
         .buscador-container { max-width: 500px; margin: 0 auto; position: relative; }
         .buscador-input { 
@@ -176,7 +173,6 @@
         .buscador-input::placeholder { color: var(--text-muted); }
         .buscador-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 15px; }
 
-        /* FILTROS */
         .filtros-section { 
             padding: 0 5% 25px; 
             background: var(--bg-main);
@@ -202,7 +198,6 @@
         .filtro-chip:hover { background: var(--bg-card-hover); color: #fff; border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
         .filtro-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 15px rgba(229,9,20,0.3); }
 
-        /* CONTENIDO */
         .content-section { padding: 10px 5% 60px; }
         
         .favoritos-section, .historial-section { margin-bottom: 50px; }
@@ -230,7 +225,6 @@
         .favorito-star { position: absolute; top: 8px; right: 8px; color: #ffd700; font-size: 16px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8)); }
         .historial-time { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.85); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 600; backdrop-filter: blur(10px); }
 
-        /* CATEGORÍAS */
         .categoria-section { margin-bottom: 45px; }
         .categoria-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
         .categoria-icon { font-size: 20px; }
@@ -596,6 +590,51 @@
             setTimeout(() => toast.classList.remove('visible'), 2000);
         }
 
+        // 🔐 OBTENER URL SEGURA CON TOKEN (Vercel Functions)
+        function obtenerUrlSegura(url) {
+            return fetch(`/api/generate-token?url=${encodeURIComponent(url)}`, {
+                headers: {
+                    'Referer': window.location.href
+                }
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Error al obtener token');
+                return response.json();
+            })
+            .then(data => data.secureUrl);
+        }
+
+        // ✅ FUNCIÓN NUEVA: Reproducir URL directa con Video.js
+        function reproducirDirecto(streamUrl) {
+            const loading = document.getElementById('embyLoading');
+            const buffer = document.getElementById('bufferIndicator');
+            
+            player.src({
+                src: streamUrl,
+                type: 'application/x-mpegURL'
+            });
+            
+            player.ready(() => {
+                loading.classList.remove('visible');
+                player.play().catch(e => {
+                    console.log('Autoplay bloqueado:', e);
+                    showToast('👆 Presiona play para iniciar');
+                });
+            });
+            
+            player.on('loadedmetadata', () => loading.classList.remove('visible'));
+            player.on('error', () => {
+                loading.classList.remove('visible');
+                showToast('❌ Error al cargar el canal');
+                console.error('Video.js error:', player.error());
+            });
+            player.on('waiting', () => buffer.classList.add('visible'));
+            player.on('playing', () => {
+                buffer.classList.remove('visible');
+                loading.classList.remove('visible');
+            });
+        }
+
         // REPRODUCTOR
         function initPlayer() {
             player = videojs('embyVideo', {
@@ -616,6 +655,7 @@
             });
         }
 
+        // ✅ FUNCIÓN CORREGIDA: Detecta HTTPS y reproduce directo
         function abrirReproductor(canal) {
             const embyPlayer = document.getElementById('embyPlayer');
             const loading = document.getElementById('embyLoading');
@@ -634,6 +674,7 @@
             const url = canal.url.toLowerCase();
             const esM3U8 = url.includes('.m3u8');
             const esEmbed = canal.tipo === 'iframe' || url.includes('.php') || url.includes('embed');
+            const esHTTPS = canal.url.startsWith('https://');  // ✅ DETECCIÓN
             
             if (esEmbed) {
                 loading.classList.remove('visible');
@@ -655,36 +696,31 @@
                 const existingIframe = document.getElementById('embyIframe');
                 if (existingIframe) existingIframe.style.display = 'none';
                 
-                let streamUrl = canal.url;
-                if (streamUrl.startsWith('http://')) streamUrl = streamUrl.replace('http://', 'https://');
-                
-                player.src({ src: streamUrl, type: 'application/x-mpegURL' });
-                
-                player.ready(() => {
-                    player.play().catch(e => console.log('Autoplay:', e));
-                    showQualityBadge(canal.calidad || 'HD');
-                });
-                
-                player.on('loadedmetadata', () => loading.classList.remove('visible'));
-                player.on('error', () => {
-                    loading.classList.remove('visible');
-                    showToast('❌ Error al cargar el canal');
-                });
-                player.on('waiting', () => buffer.classList.add('visible'));
-                player.on('playing', () => {
-                    buffer.classList.remove('visible');
-                    loading.classList.remove('visible');
-                });
+                // ✅ SI ES HTTPS → reproduce DIRECTO (sin proxy)
+                if (esHTTPS) {
+                    reproducirDirecto(canal.url);
+                } else {
+                    // ✅ SI ES HTTP → usa proxy con token
+                    obtenerUrlSegura(canal.url)
+                        .then(secureUrl => reproducirDirecto(secureUrl))
+                        .catch(err => {
+                            console.warn('Proxy no disponible, intentando directo:', err);
+                            // 🔧 FALLBACK: intenta directo aunque sea HTTP
+                            reproducirDirecto(canal.url.replace('http://', 'https://'));
+                        });
+                }
             } else {
                 document.getElementById('embyVideo').style.display = 'block';
                 const existingIframe = document.getElementById('embyIframe');
                 if (existingIframe) existingIframe.style.display = 'none';
                 
-                player.src({ src: canal.url, type: 'video/mp4' });
-                player.ready(() => {
-                    loading.classList.remove('visible');
-                    player.play();
-                });
+                if (esHTTPS) {
+                    reproducirDirecto(canal.url);
+                } else {
+                    obtenerUrlSegura(canal.url)
+                        .then(secureUrl => reproducirDirecto(secureUrl))
+                        .catch(() => reproducirDirecto(canal.url));
+                }
             }
             
             if (canal.id) {
@@ -837,7 +873,7 @@
             return `Hace ${Math.floor(diff/86400)}d`;
         }
 
-        // ✅ ORDEN ALFABÉTICO A-Z + BADGE NUEVO
+        // ORDEN ALFABÉTICO A-Z + BADGE NUEVO
         function renderizarCategorias() {
             const container = document.getElementById('categoriasContainer');
             const busqueda = document.getElementById('buscadorInput').value.toLowerCase();
@@ -858,7 +894,7 @@
             Object.keys(categoriasMap).sort().forEach(categoria => {
                 const canales = categoriasMap[categoria];
                 
-                // ✅ ORDEN ALFABÉTICO A-Z
+                // ORDEN ALFABÉTICO A-Z
                 canales.sort((a, b) => {
                     const nombreA = (a.nombre || '').toLowerCase();
                     const nombreB = (b.nombre || '').toLowerCase();
