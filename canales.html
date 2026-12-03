@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,135 +8,80 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
   <style>
-    :root {
-      --bg-body: #1f2329;
-      --bg-card: #2b3036;
-      --bg-input: #1a1e23;
-      --bg-hover: #3a4148;
-      --text: #ffffff;
-      --text-muted: #adb5bd;
-      --border: #4b545c;
-    }
-    [data-theme="light"] {
-      --bg-body: #f4f6f9;
-      --bg-card: #ffffff;
-      --bg-input: #ffffff;
-      --bg-hover: #e9ecef;
-      --text: #212529;
-      --text-muted: #6c757d;
-      --border: #dee2e6;
-    }
-
-    body { background-color: var(--bg-body) !important; color: var(--text) !important; }
-    .content-wrapper { background-color: var(--bg-body) !important; }
-    .content-header h1 { color: var(--text) !important; }
-
-    .main-header { background-color: var(--bg-card) !important; border-bottom: 1px solid var(--border) !important; }
-    .main-header .nav-link, .main-header .navbar-brand, .brand-text { color: var(--text) !important; }
-
-    .main-sidebar { background-color: var(--bg-card) !important; }
-    .nav-sidebar .nav-link p { color: var(--text) !important; }
-    .brand-link .brand-text { color: var(--text) !important; }
-
-    .main-footer { background-color: var(--bg-card) !important; color: var(--text-muted) !important; border-top: 1px solid var(--border) !important; }
-
-    .card { background-color: var(--bg-card) !important; border-color: var(--border) !important; }
-    .card-header { background-color: var(--bg-card) !important; border-bottom: 1px solid var(--border) !important; color: var(--text) !important; }
-    .card-body { background-color: var(--bg-card) !important; color: var(--text) !important; }
-
-    .table { color: var(--text) !important; }
-    .table thead th { background-color: var(--bg-hover) !important; color: var(--text) !important; border-color: var(--border) !important; }
-    .table tbody td { background-color: var(--bg-card) !important; color: var(--text) !important; border-color: var(--border) !important; }
-    .table-hover tbody tr:hover td { background-color: var(--bg-hover) !important; color: var(--text) !important; }
-
-    .form-control, input[type="text"], input[type="url"], input[type="number"], select, textarea {
-      background-color: var(--bg-input) !important;
-      color: var(--text) !important;
-      border-color: var(--border) !important;
-    }
-    .form-control::placeholder { color: var(--text-muted) !important; }
-    select option { background-color: var(--bg-card) !important; color: var(--text) !important; }
-    label { color: var(--text) !important; }
-
-    .modal-content { background-color: var(--bg-card) !important; color: var(--text) !important; border-color: var(--border) !important; }
-    .modal-header { background-color: var(--bg-card) !important; border-bottom-color: var(--border) !important; }
-    .modal-header .modal-title { color: var(--text) !important; }
-    .modal-body { background-color: var(--bg-card) !important; color: var(--text) !important; }
-    .modal-footer { background-color: var(--bg-card) !important; border-top-color: var(--border) !important; }
-    .close { color: var(--text) !important; }
-
-    .alert-info { background-color: #0c5460 !important; color: #d1ecf1 !important; border-color: #17a2b8 !important; }
-    .alert-success { background-color: #155724 !important; color: #d4edda !important; border-color: #28a745 !important; }
-    .alert-danger { background-color: #721c24 !important; color: #f8d7da !important; border-color: #dc3545 !important; }
-
-    .badge-categoria { background-color: #17a2b8 !important; color: #fff !important; padding: 5px 10px; border-radius: 12px; font-size: 12px; }
-    .badge-tipo { background-color: #6c757d !important; color: #fff !important; padding: 3px 8px; border-radius: 10px; font-size: 10px; margin-left: 5px; }
-
-    .btn-editar { background-color: #4a6fa5 !important; color: #fff !important; }
-    .btn-eliminar { background-color: #dc3545 !important; color: #fff !important; }
-
-    .theme-toggle {
-      background: transparent;
-      border: 2px solid var(--border);
-      color: var(--text);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 18px;
+    .preview-box {
+      width: 100%;
+      height: 120px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.3s;
+      border: 2px dashed #6c757d;
+      margin-top: 8px;
     }
-    .theme-toggle:hover { background: #e50914; border-color: #e50914; transform: rotate(180deg); }
-
-    .preview-logo { width: 80px; height: 50px; object-fit: contain; background: #000; border-radius: 4px; padding: 3px; margin-top: 5px; display: none; border: 1px solid var(--border); }
-    .preview-logo.show { display: block; }
-
-    ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track { background: var(--bg-input); }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
-    ::-webkit-scrollbar-thumb:hover { background: #4a6fa5; }
-
-    .swal2-popup { background-color: var(--bg-card) !important; color: var(--text) !important; }
-    .swal2-title, .swal2-content { color: var(--text) !important; }
-    .swal2-input, .swal2-textarea { background-color: var(--bg-input) !important; color: var(--text) !important; border-color: var(--border) !important; }
-
-    .nav-tabs .nav-link { color: var(--text-muted) !important; background-color: var(--bg-input) !important; border-color: var(--border) !important; }
-    .nav-tabs .nav-link.active { background-color: #ffc107 !important; color: #212529 !important; font-weight: bold !important; }
-
-    /* ✅ CHECKBOXES SELECCIÓN MÚLTIPLE */
-    .canal-checkbox, #selectAll {
-      width: 18px;
-      height: 18px;
-      cursor: pointer;
-      accent-color: #e50914;
+    .preview-box.has-content { border-style: solid; border-color: #28a745; }
+    .preview-box img { width: 100%; height: 100%; object-fit: contain; }
+    .preview-placeholder { color: #6c757d; text-align: center; font-size: 12px; }
+    .preview-placeholder i { font-size: 28px; display: block; margin-bottom: 5px; }
+    .tipo-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
     }
-    #btnEliminarSeleccion {
-      animation: fadeIn 0.3s;
+    .tipo-hls { background: #52b54b; color: #fff; }
+    .tipo-dash { background: #17a2b8; color: #fff; }
+    .tipo-mp4 { background: #ffc107; color: #000; }
+    .tipo-iframe { background: #6f42c1; color: #fff; }
+    .tipo-youtube { background: #e50914; color: #fff; }
+    .tipo-unknown { background: #6c757d; color: #fff; }
+    .logo-mini {
+      width: 60px;
+      height: 35px;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #fff;
+      padding: 3px;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-5px); }
-      to { opacity: 1; transform: translateY(0); }
+    .logo-placeholder {
+      width: 60px;
+      height: 35px;
+      background: #343a40;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6c757d;
+      font-size: 11px;
     }
-    tr.seleccionado { background-color: rgba(229, 9, 20, 0.15) !important; }
-
-    * { transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+    .info-box {
+      background: rgba(82, 181, 75, 0.1);
+      border-left: 4px solid #52b54b;
+      padding: 12px 15px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 13px;
+      color: #52b54b;
+    }
+    .info-box i { margin-right: 8px; }
+    .form-hint {
+      font-size: 11px;
+      color: #6c757d;
+      margin-top: 4px;
+      display: block;
+    }
   </style>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
   <nav class="main-header navbar navbar-expand navbar-white navbar-light">
-    <a href="#" class="navbar-brand"><span class="brand-text font-weight-bold">📺 NubaraPlay Admin</span></a>
-    <ul class="navbar-nav ml-auto">
-      <li class="nav-item">
-        <a class="nav-link" href="#" onclick="toggleTema(); return false;" title="Cambiar tema">
-          <button class="theme-toggle" type="button"><i class="fas fa-sun" id="themeIcon"></i></button>
-        </a>
-      </li>
-      <li class="nav-item"><a class="nav-link" href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Web</a></li>
-      <li class="nav-item"><a class="nav-link" href="#" onclick="cerrarSesionAdmin(); return false;"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+    <a href="#" class="navbar-brand"><span class="brand-text font-weight-bold">📺 NubaraPlay</span></a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" href="index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Web</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="cerrarSesionAdmin()"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
     </ul>
   </nav>
 
@@ -147,8 +92,9 @@
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
           <li class="nav-item"><a href="admin.html" class="nav-link"><i class="nav-icon fas fa-chart-line"></i><p>Dashboard</p></a></li>
           <li class="nav-item"><a href="canales.html" class="nav-link active"><i class="nav-icon fas fa-tv"></i><p>Canales TV</p></a></li>
-          <li class="nav-item"><a href="peliculas.html" class="nav-link"><i class="nav-icon fas fa-film"></i><p>Películas</p></a></li>
-          <li class="nav-item"><a href="agenda.html" class="nav-link"><i class="nav-icon fas fa-calendar-alt"></i><p>Agenda</p></a></li>
+          <li class="nav-item"><a href="peliculas.html" class="nav-link"><i class="nav-icon fas fa-film"></i><p>Películas TMDB</p></a></li>
+          <li class="nav-item"><a href="agenda.html" class="nav-link"><i class="nav-icon fas fa-calendar-alt"></i><p>Agenda Deportiva</p></a></li>
+          <li class="nav-item"><a href="estadisticas.html" class="nav-link"><i class="nav-icon fas fa-chart-bar"></i><p>Estadísticas</p></a></li>
           <li class="nav-item"><a href="usuarios.html" class="nav-link"><i class="nav-icon fas fa-users"></i><p>Usuarios</p></a></li>
         </ul>
       </nav>
@@ -158,218 +104,149 @@
   <div class="content-wrapper">
     <div class="content-header">
       <div class="container-fluid">
-        <h1 class="m-0"><i class="fas fa-tv"></i> Gestión de Canales de TV</h1>
+        <h1 class="m-0">📺 Gestión de Canales TV</h1>
+        <p class="text-muted mt-1">Agrega, edita y organiza tus canales en vivo</p>
       </div>
     </div>
 
     <section class="content">
       <div class="container-fluid">
         <div class="row">
-          
-          <!-- FORMULARIO IZQUIERDO -->
-          <div class="col-md-4">
-            <div class="card">
-              <div class="card-header">
-                <h4 style="margin:0; color:#ffc107;"><i class="fas fa-plus-circle"></i> Agregar Canal</h4>
-              </div>
+          <!-- Formulario -->
+          <div class="col-md-5">
+            <div class="card card-danger">
+              <div class="card-header"><h3 class="card-title" id="formTitle">➕ Agregar Canal</h3></div>
               <div class="card-body">
-                <div class="form-group">
-                  <label><i class="fas fa-tv"></i> Nombre del Canal</label>
-                  <input type="text" class="form-control" id="inputNombre" placeholder="Ej: TUDN, ESPN, CNN">
+                <input type="hidden" id="canalId">
+
+                <div class="info-box">
+                  <i class="fas fa-info-circle"></i>
+                  <strong>YouTube:</strong> Solo pega el Channel ID (UC...) o Video ID (11 caracteres). El sistema construye la URL automáticamente.
                 </div>
+
+                <div class="form-group">
+                  <label><i class="fas fa-tv"></i> Nombre del Canal *</label>
+                  <input type="text" id="canalNombre" class="form-control" placeholder="Ej: ESPN HD">
+                </div>
+
+                <div class="form-group">
+                  <label><i class="fas fa-folder"></i> Categoría *</label>
+                  <select id="canalCategoria" class="form-control">
+                    <option value="Deportes">⚽ Deportes</option>
+                    <option value="Noticias">📰 Noticias</option>
+                    <option value="Entretenimiento">🎭 Entretenimiento</option>
+                    <option value="Musica">🎵 Música</option>
+                    <option value="Infantil">🧸 Infantil</option>
+                    <option value="Cine">🎬 Cine</option>
+                    <option value="HBO">🎬 HBO</option>
+                    <option value="Series">📺 Series</option>
+                    <option value="Documentales">🌍 Documentales</option>
+                    <option value="TV Mexico">🇲🇽 TV México</option>
+                    <option value="TV Centroamerica">🌎 TV Centroamérica</option>
+                    <option value="TV RD">🇩🇴 TV RD</option>
+                    <option value="TV Religiosa">⛪ TV Religiosa</option>
+                    <option value="Latinos US">🇺🇸 Latinos US</option>
+                    <option value="Variedades">🎪 Variedades</option>
+                    <option value="Cultura">🎨 Cultura</option>
+                    <option value="Adulto">🔞 Adulto</option>
+                    <option value="Otros">📡 Otros</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label><i class="fas fa-link"></i> URL del Stream *</label>
+                  <input type="text" id="canalUrl" class="form-control" placeholder="https://... o Channel ID de YouTube" oninput="detectarTipo()">
+                  <small class="form-hint" id="tipoDetectado">Tipo detectado: -</small>
+                </div>
+
+                <div class="form-group">
+                  <label><i class="fas fa-cog"></i> Tipo (auto-detectado)</label>
+                  <select id="canalTipo" class="form-control">
+                    <option value="hls">📡 HLS (.m3u8)</option>
+                    <option value="dash">📦 DASH (.mpd)</option>
+                    <option value="mp4">🎞️ MP4 directo</option>
+                    <option value="iframe">🌐 Embed / Iframe</option>
+                    <option value="youtube">▶️ YouTube</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label><i class="fas fa-star"></i> Calidad</label>
+                  <select id="canalCalidad" class="form-control">
+                    <option value="HD">HD</option>
+                    <option value="FHD">Full HD (1080p)</option>
+                    <option value="4K">4K</option>
+                    <option value="SD">SD</option>
+                  </select>
+                </div>
+
                 <div class="form-group">
                   <label><i class="fas fa-image"></i> URL del Logo</label>
-                  <input type="url" class="form-control" id="inputLogo" placeholder="https://..." oninput="previewLogo(this.value, 'previewLogoNuevo')">
-                  <img id="previewLogoNuevo" class="preview-logo" alt="preview">
+                  <input type="text" id="canalLogo" class="form-control" placeholder="https://...logo.png" oninput="actualizarPreviewLogo()">
+                  <small class="form-hint">Recomendado: 200x120px, fondo transparente</small>
+                  <div class="preview-box" id="logoPreview">
+                    <div class="preview-placeholder">
+                      <i class="fas fa-image"></i>
+                      Vista previa del logo
+                    </div>
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label><i class="fas fa-link"></i> URL del Stream</label>
-                  <input type="text" class="form-control" id="inputUrl" placeholder="https://... (m3u8, php, embed)">
+
+                <button onclick="guardarCanal()" class="btn btn-success btn-block">
+                  <i class="fas fa-save" id="btnIcon"></i> <span id="btnText">Guardar</span>
+                </button>
+                <button onclick="limpiarForm()" class="btn btn-secondary btn-block mt-2">
+                  <i class="fas fa-times"></i> Limpiar
+                </button>
+
+                <hr>
+                <h6><i class="fas fa-download"></i> Importar / Exportar</h6>
+                <div class="d-flex gap-2">
+                  <button onclick="exportarJSON()" class="btn btn-outline-info btn-sm flex-fill">
+                    <i class="fas fa-file-export"></i> Exportar JSON
+                  </button>
+                  <label class="btn btn-outline-warning btn-sm flex-fill mb-0" style="cursor:pointer;">
+                    <i class="fas fa-file-import"></i> Importar JSON
+                    <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importarJSON(event)">
+                  </label>
                 </div>
-                <div class="form-group">
-                  <label><i class="fas fa-folder"></i> Categoría</label>
-                  <input type="text" class="form-control" id="inputCategoria" placeholder="Ej: Deportes, Noticias, Cine..." list="listaCategorias">
-                  <datalist id="listaCategorias">
-                    <option value="Deportes"><option value="Noticias"><option value="Cine">
-                    <option value="Series"><option value="Documentales"><option value="Musica">
-                    <option value="Infantil"><option value="Entretenimiento"><option value="Variedades">
-                    <option value="HBO"><option value="TV Mexico"><option value="TV Centroamerica">
-                    <option value="TV RD"><option value="TV Religiosa"><option value="Adulto"><option value="Otros">
-                  </datalist>
-                  <small style="color:var(--text-muted); font-size:11px;">Puedes escribir cualquier nombre de categoría nuevo.</small>
-                </div>
-                <div class="form-group">
-                  <label><i class="fas fa-cogs"></i> Tipo de Reproductor</label>
-                  <select class="form-control" id="inputTipo">
-                    <option value="auto">Auto (detectar por URL)</option>
-                    <option value="hls">HLS (.m3u8)</option>
-                    <option value="iframe">iFrame (.php, embed)</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label><i class="fas fa-signal"></i> Calidad</label>
-                  <select class="form-control" id="inputCalidad">
-                    <option value="HD">HD</option>
-                    <option value="SD">SD</option>
-                    <option value="4K">4K</option>
-                    <option value="FHD">Full HD</option>
-                  </select>
-                </div>
-                <button class="btn btn-success btn-block" onclick="guardarCanal()"><i class="fas fa-save"></i> Guardar</button>
-                <button class="btn btn-secondary btn-block mt-2" onclick="limpiarFormulario()"><i class="fas fa-eraser"></i> Limpiar</button>
-                <button class="btn btn-warning btn-block mt-2" data-toggle="modal" data-target="#modalImportarJSON"><i class="fas fa-file-import"></i> Importar Lista JSON</button>
               </div>
             </div>
           </div>
 
-          <!-- TABLA DERECHA -->
-          <div class="col-md-8">
-            <div class="card">
-              <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
-                <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap;">
-                  <h4 style="margin:0; color:#fff;"><i class="fas fa-list"></i> Canales Existentes (<span id="totalCanales">0</span>)</h4>
-                  <button id="btnEliminarSeleccion" class="btn btn-sm btn-danger" style="display:none;" onclick="eliminarSeleccionados()">
-                    <i class="fas fa-trash"></i> Eliminar seleccionados (<span id="contadorSeleccion">0</span>)
-                  </button>
-                </div>
-                <div style="position:relative;">
-                  <i class="fas fa-search" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); pointer-events:none;"></i>
-                  <input type="text" id="buscarCanal" class="form-control" placeholder="Buscar..." style="padding-left:35px; width:200px;">
+          <!-- Tabla -->
+          <div class="col-md-7">
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Canales Registrados (<span id="totalCanales">0</span>)</h3>
+                <div class="card-tools">
+                  <input type="text" id="buscarCanal" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px;" oninput="filtrarTabla()">
                 </div>
               </div>
-              <div class="card-body p-0">
+              <div class="card-body">
                 <div class="table-responsive">
-                  <table class="table table-hover mb-0">
+                  <table class="table table-striped table-hover table-sm">
                     <thead>
                       <tr>
-                        <th style="width:40px;"><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"></th>
                         <th>Logo</th>
                         <th>Nombre</th>
                         <th>Categoría</th>
-                        <th>Reproductor</th>
-                        <th>Acciones</th>
+                        <th>Tipo</th>
+                        <th>Visitas</th>
+                        <th style="width:100px">Acciones</th>
                       </tr>
                     </thead>
-                    <tbody id="tbodyCanales">
-                      <tr><td colspan="6" class="text-center">Cargando canales...</td></tr>
+                    <tbody id="tablaCanales">
+                      <tr><td colspan="6" class="text-center">Cargando...</td></tr>
                     </tbody>
                   </table>
                 </div>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
-  </div>
-
-  <footer class="main-footer">
-    <strong>NubaraPlay</strong> - Panel de Administración
-  </footer>
-</div>
-
-<!-- MODAL EDITAR CANAL -->
-<div class="modal fade" id="modalEditarCanal" tabindex="-1" role="dialog">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title"><i class="fas fa-edit"></i> Editar Canal</h5>
-        <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
-      </div>
-      <div class="modal-body">
-        <input type="hidden" id="editId">
-        <div class="form-group">
-          <label><i class="fas fa-tv"></i> Nombre del Canal</label>
-          <input type="text" class="form-control" id="editNombre">
-        </div>
-        <div class="form-group">
-          <label><i class="fas fa-link"></i> URL del Stream</label>
-          <input type="text" class="form-control" id="editUrl">
-          <small class="text-muted" id="editUrlInfo"></small>
-        </div>
-        <div class="form-group">
-          <label><i class="fas fa-image"></i> URL del Logo</label>
-          <input type="url" class="form-control" id="editLogo" oninput="previewLogo(this.value, 'previewLogoEditar')">
-          <img id="previewLogoEditar" class="preview-logo" alt="preview">
-        </div>
-        <div class="form-group">
-          <label><i class="fas fa-folder"></i> Categoría</label>
-          <input type="text" class="form-control" id="editCategoria" list="listaCategorias">
-        </div>
-        <div class="form-group">
-          <label><i class="fas fa-cogs"></i> Tipo de Reproductor</label>
-          <select class="form-control" id="editTipo">
-            <option value="auto">Auto (detectar por URL)</option>
-            <option value="hls">HLS (.m3u8)</option>
-            <option value="iframe">iFrame (.php, embed)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label><i class="fas fa-signal"></i> Calidad</label>
-          <select class="form-control" id="editCalidad">
-            <option value="HD">HD</option>
-            <option value="SD">SD</option>
-            <option value="4K">4K</option>
-            <option value="FHD">Full HD</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label><i class="fas fa-eye"></i> Visitas</label>
-          <input type="number" class="form-control" id="editVisitas" min="0">
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-        <button type="button" class="btn btn-info" onclick="guardarEdicion()"><i class="fas fa-save"></i> Guardar Cambios</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL IMPORTAR JSON -->
-<div class="modal fade" id="modalImportarJSON" tabindex="-1" role="dialog">
-  <div class="modal-dialog modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title"><i class="fas fa-file-import"></i> Importar Canales desde JSON</h5>
-        <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
-      </div>
-      <div class="modal-body">
-        <ul class="nav nav-tabs" role="tablist">
-          <li class="nav-item">
-            <a class="nav-link active" data-toggle="tab" href="#tab-local"><i class="fas fa-folder-open"></i> Archivo Local</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" data-toggle="tab" href="#tab-remote"><i class="fas fa-globe"></i> URL Remota</a>
-          </li>
-        </ul>
-        <div class="tab-content pt-3">
-          <div class="tab-pane fade show active" id="tab-local">
-            <p class="text-muted">Selecciona un archivo <code>.json</code> desde tu computadora.</p>
-            <div class="form-group"><input type="file" id="fileInput" class="form-control-file" accept=".json,application/json"></div>
-            <div id="fileStatus" class="alert" style="display:none;"></div>
-          </div>
-          <div class="tab-pane fade" id="tab-remote">
-            <p class="text-muted">Ingresa la URL donde está alojado tu archivo JSON.</p>
-            <div class="form-group">
-              <label>URL del JSON</label>
-              <input type="url" id="urlInput" class="form-control" placeholder="https://tuservidor.com/lista.json">
-            </div>
-            <div id="urlStatus" class="alert" style="display:none;"></div>
-            <button type="button" class="btn btn-primary" onclick="descargarJSON()"><i class="fas fa-download"></i> Descargar y Previsualizar</button>
-            <div class="mt-3">
-              <label>Vista previa:</label>
-              <textarea id="urlPreview" class="form-control" rows="6" readonly></textarea>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-        <button type="button" class="btn btn-warning" onclick="procesarEImportar()"><i class="fas fa-upload"></i> Importar a Firebase</button>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -379,371 +256,279 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
 
 <script>
-  // ✅ TEMA
-  function toggleTema() {
-    const html = document.documentElement;
-    const icon = document.getElementById('themeIcon');
-    if (html.getAttribute('data-theme') === 'dark') {
-      html.setAttribute('data-theme', 'light');
-      icon.className = 'fas fa-moon';
-      localStorage.setItem('nubaraPlayTema', 'light');
-    } else {
-      html.setAttribute('data-theme', 'dark');
-      icon.className = 'fas fa-sun';
-      localStorage.setItem('nubaraPlayTema', 'dark');
-    }
-  }
-  (function() {
-    const tema = localStorage.getItem('nubaraPlayTema') || 'dark';
-    document.documentElement.setAttribute('data-theme', tema);
-    document.getElementById('themeIcon').className = tema === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-  })();
-
-  // ✅ SESIÓN
-  function verificarAdmin() {
-    if (!localStorage.getItem('nubaraPlayAdmin')) window.location.href = 'login.html';
-  }
   verificarAdmin();
-  function cerrarSesionAdmin() {
-    localStorage.removeItem('nubaraPlayAdmin');
-    window.location.href = 'login.html';
-  }
+  let canalesLocales = [];
 
-  // ✅ FIREBASE
-  const firebaseConfig = {
-    apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
-    authDomain: "nubaraplay.firebaseapp.com",
-    projectId: "nubaraplay",
-    storageBucket: "nubaraplay.firebasestorage.app",
-    messagingSenderId: "873822057409",
-    appId: "1:873822057409:web:f854a974f457eedd0c7540"
-  };
-  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-  const db = firebase.firestore();
+  function cerrarSesionAdmin() { localStorage.removeItem('nubaraPlayAdmin'); window.location.href = 'login.html'; }
 
-  // ✅ VARIABLES GLOBALES
-  let todosCanales = [];
-
-  // ✅ CARGAR CANALES
-  db.collection("canales").onSnapshot((snapshot) => {
-    todosCanales = [];
-    snapshot.forEach(doc => todosCanales.push({ id: doc.id, ...doc.data() }));
-    document.getElementById('totalCanales').textContent = todosCanales.length;
-    renderizarTabla();
-  });
-
-  function renderizarTabla() {
-    const busqueda = (document.getElementById('buscarCanal').value || '').toLowerCase();
-    const filtrados = todosCanales.filter(c => 
-      (c.nombre || '').toLowerCase().includes(busqueda) || 
-      (c.categoria || '').toLowerCase().includes(busqueda)
-    );
-
-    const tbody = document.getElementById('tbodyCanales');
-    if (filtrados.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" class="text-center">No hay canales</td></tr>';
+  // ✅ DETECTAR TIPO AUTOMÁTICAMENTE
+  function detectarTipo() {
+    const url = document.getElementById('canalUrl').value.trim();
+    const tipoSelect = document.getElementById('canalTipo');
+    const hint = document.getElementById('tipoDetectado');
+    
+    if (!url) {
+      hint.textContent = 'Tipo detectado: -';
       return;
     }
-
-    tbody.innerHTML = filtrados.map(c => {
-      const logo = c.logo || 'https://via.placeholder.com/50x50/181818/808080?text=TV';
-      const tipoBadge = c.tipo && c.tipo !== 'auto' ? `<span class="badge-tipo">${c.tipo.toUpperCase()}</span>` : '';
-      const nombreEsc = (c.nombre || '').replace(/"/g, '&quot;');
-      const nombreSeguro = (c.nombre || '').replace(/'/g, "\\'");
-      return `
-        <tr>
-          <td><input type="checkbox" class="canal-checkbox" value="${c.id}" onchange="actualizarContadorSeleccion()"></td>
-          <td><img src="${logo}" style="width:50px; height:50px; object-fit:contain; background:#000; border-radius:4px; padding:3px;" onerror="this.src='https://via.placeholder.com/50x50/181818/808080?text=TV'"></td>
-          <td><strong>${nombreEsc}</strong></td>
-          <td><span class="badge-categoria">${c.categoria || 'General'}</span></td>
-          <td><small>${(c.url || '').substring(0, 25)}...${tipoBadge}</small></td>
-          <td>
-            <button class="btn btn-sm btn-editar" onclick="editarCanal('${c.id}')" title="Editar"><i class="fas fa-edit"></i></button>
-            <button class="btn btn-sm btn-eliminar" onclick="eliminarCanal('${c.id}', '${nombreSeguro}')" title="Eliminar"><i class="fas fa-trash"></i></button>
-          </td>
-        </tr>
-      `;
-    }).join('');
-  }
-
-  document.getElementById('buscarCanal').addEventListener('input', renderizarTabla);
-
-  // ✅ PREVIEW LOGO
-  function previewLogo(url, imgId) {
-    const img = document.getElementById(imgId);
-    if (url && url.startsWith('http')) {
-      img.src = url;
-      img.classList.add('show');
-      img.onerror = () => img.classList.remove('show');
-    } else {
-      img.classList.remove('show');
+    
+    const lower = url.toLowerCase();
+    let tipo = 'hls';
+    let tipoTexto = 'HLS';
+    
+    // YouTube
+    if (lower.includes('youtube.com') || lower.includes('youtu.be') || /^UC[a-zA-Z0-9_-]{22}$/.test(url) || /^[a-zA-Z0-9_-]{11}$/.test(url)) {
+      tipo = 'youtube';
+      tipoTexto = 'YouTube ▶️';
     }
+    // DASH
+    else if (lower.includes('.mpd') || lower.includes('dash')) {
+      tipo = 'dash';
+      tipoTexto = 'DASH 📦';
+    }
+    // MP4
+    else if (lower.includes('.mp4')) {
+      tipo = 'mp4';
+      tipoTexto = 'MP4 🎞️';
+    }
+    // Embeds
+    else if (lower.includes('.php') || lower.includes('embed') || lower.includes('dailymotion') || lower.includes('vimeo') || lower.includes('twitch')) {
+      tipo = 'iframe';
+      tipoTexto = 'Embed 🌐';
+    }
+    // HLS
+    else if (lower.includes('.m3u8') || lower.includes('m3u8')) {
+      tipo = 'hls';
+      tipoTexto = 'HLS 📡';
+    }
+    
+    tipoSelect.value = tipo;
+    hint.innerHTML = `Tipo detectado: <strong>${tipoTexto}</strong>`;
   }
 
-  // ✅ GUARDAR NUEVO CANAL
-  function guardarCanal() {
-    const nombre = document.getElementById('inputNombre').value.trim();
-    const url = document.getElementById('inputUrl').value.trim();
-    const logo = document.getElementById('inputLogo').value.trim();
-    const categoria = document.getElementById('inputCategoria').value.trim();
-    const tipo = document.getElementById('inputTipo').value;
-    const calidad = document.getElementById('inputCalidad').value;
-
-    if (!nombre || !url) return Swal.fire('Error', 'Nombre y URL son obligatorios', 'error');
-
-    db.collection("canales").add({
-      nombre, url,
-      logo: logo || 'https://via.placeholder.com/200x120/181818/808080?text=TV',
-      categoria: categoria || 'General',
-      tipo, calidad,
-      visitas: 0,
-      fecha: new Date()
-    }).then(() => {
-      Swal.fire('Éxito', 'Canal agregado', 'success');
-      limpiarFormulario();
-    }).catch(err => Swal.fire('Error', err.message, 'error'));
+  // ✅ PREVIEW DEL LOGO
+  function actualizarPreviewLogo() {
+    const url = document.getElementById('canalLogo').value.trim();
+    const box = document.getElementById('logoPreview');
+    
+    if (!url) {
+      box.innerHTML = '<div class="preview-placeholder"><i class="fas fa-image"></i>Vista previa del logo</div>';
+      box.classList.remove('has-content');
+      return;
+    }
+    
+    box.classList.add('has-content');
+    box.innerHTML = `<img src="${url}" onerror="this.parentElement.innerHTML='<div class=\\'preview-placeholder\\'><i class=\\'fas fa-exclamation-triangle\\'></i>Error al cargar</div>'; this.parentElement.classList.remove('has-content');">`;
   }
 
-  function limpiarFormulario() {
-    ['inputNombre','inputLogo','inputUrl','inputCategoria'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('inputTipo').value = 'auto';
-    document.getElementById('inputCalidad').value = 'HD';
-    document.getElementById('previewLogoNuevo').classList.remove('show');
-  }
-
-  // ✅ EDITAR CANAL
-  function editarCanal(id) {
-    const canal = todosCanales.find(c => c.id === id);
-    if (!canal) return Swal.fire('Error', 'Canal no encontrado', 'error');
-
-    document.getElementById('editId').value = canal.id;
-    document.getElementById('editNombre').value = canal.nombre || '';
-    document.getElementById('editUrl').value = canal.url || '';
-    document.getElementById('editLogo').value = canal.logo || '';
-    document.getElementById('editCategoria').value = canal.categoria || '';
-    document.getElementById('editTipo').value = canal.tipo || 'auto';
-    document.getElementById('editCalidad').value = canal.calidad || 'HD';
-    document.getElementById('editVisitas').value = canal.visitas || 0;
-
-    const url = (canal.url || '').toLowerCase();
-    const info = document.getElementById('editUrlInfo');
-    if (url.includes('.m3u8')) info.innerHTML = '🟢 Detectado: HLS (.m3u8)';
-    else if (url.includes('.php') || url.includes('embed')) info.innerHTML = '🟡 Detectado: iFrame';
-    else info.innerHTML = '⚪ Tipo desconocido, usa "auto"';
-
-    previewLogo(canal.logo, 'previewLogoEditar');
-    $('#modalEditarCanal').modal('show');
-  }
-
-  function guardarEdicion() {
-    const id = document.getElementById('editId').value;
-    const nombre = document.getElementById('editNombre').value.trim();
-    const url = document.getElementById('editUrl').value.trim();
-
-    if (!nombre || !url) return Swal.fire('Error', 'Nombre y URL son obligatorios', 'error');
-
-    Swal.fire({
-      title: '¿Guardar cambios?',
-      icon: 'question',
-      showCancelButton: true,
-      confirmButtonColor: '#17a2b8',
-      confirmButtonText: 'Sí, guardar'
-    }).then(result => {
-      if (!result.isConfirmed) return;
-      db.collection("canales").doc(id).update({
-        nombre, url,
-        logo: document.getElementById('editLogo').value.trim() || 'https://via.placeholder.com/200x120/181818/808080?text=TV',
-        categoria: document.getElementById('editCategoria').value.trim() || 'General',
-        tipo: document.getElementById('editTipo').value,
-        calidad: document.getElementById('editCalidad').value,
-        visitas: parseInt(document.getElementById('editVisitas').value) || 0,
-        fechaEdicion: new Date()
-      }).then(() => {
-        Swal.fire('Éxito', 'Canal actualizado', 'success');
-        $('#modalEditarCanal').modal('hide');
-      }).catch(err => Swal.fire('Error', err.message, 'error'));
+  // ✅ CARGAR CANALES
+  function cargarCanales() {
+    db.collection("canales").onSnapshot((snapshot) => {
+      canalesLocales = [];
+      snapshot.forEach((doc) => {
+        canalesLocales.push({ id: doc.id, ...doc.data() });
+      });
+      renderizarTabla();
     });
   }
 
-  // ✅ ELIMINAR UNO
-  function eliminarCanal(id, nombre) {
-    Swal.fire({
-      title: `¿Eliminar "${nombre}"?`,
-      text: "Esta acción no se puede deshacer",
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#dc3545',
-      confirmButtonText: 'Sí, eliminar'
-    }).then(result => {
-      if (result.isConfirmed) {
-        db.collection("canales").doc(id).delete().then(() => {
-          Swal.fire('Eliminado', 'Canal eliminado', 'success');
-        });
+  function renderizarTabla() {
+    const tbody = document.getElementById('tablaCanales');
+    const busqueda = document.getElementById('buscarCanal').value.toLowerCase();
+    
+    let canalesFiltrados = canalesLocales;
+    if (busqueda) {
+      canalesFiltrados = canalesFiltrados.filter(c => 
+        (c.nombre || '').toLowerCase().includes(busqueda) ||
+        (c.categoria || '').toLowerCase().includes(busqueda)
+      );
+    }
+    
+    // Ordenar alfabéticamente
+    canalesFiltrados.sort((a, b) => (a.nombre || '').localeCompare(b.nombre || ''));
+    
+    document.getElementById('totalCanales').textContent = canalesLocales.length;
+    
+    if (canalesFiltrados.length === 0) { 
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center">No hay canales</td></tr>'; 
+      return; 
+    }
+    
+    tbody.innerHTML = '';
+    canalesFiltrados.forEach((canal) => {
+      const tipo = canal.tipo || 'hls';
+      const tipoClass = `tipo-${tipo}`;
+      
+      const logoHTML = canal.logo 
+        ? `<img src="${canal.logo}" class="logo-mini" onerror="this.outerHTML='<div class=\\'logo-placeholder\\'><i class=\\'fas fa-tv\\'></i></div>'">`
+        : `<div class="logo-placeholder"><i class="fas fa-tv"></i></div>`;
+      
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${logoHTML}</td>
+        <td><strong>${canal.nombre || '-'}</strong></td>
+        <td>${canal.categoria || '-'}</td>
+        <td><span class="tipo-badge ${tipoClass}">${tipo.toUpperCase()}</span></td>
+        <td>${canal.visitas || 0}</td>
+        <td>
+          <button class="btn btn-sm btn-primary" onclick="editarCanal('${canal.id}')"><i class="fas fa-edit"></i></button>
+          <button class="btn btn-sm btn-danger" onclick="borrarCanal('${canal.id}')"><i class="fas fa-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function filtrarTabla() { renderizarTabla(); }
+
+  function editarCanal(id) {
+    const canal = canalesLocales.find(c => c.id === id);
+    if (!canal) return;
+    
+    document.getElementById('canalId').value = canal.id;
+    document.getElementById('canalNombre').value = canal.nombre || '';
+    document.getElementById('canalCategoria').value = canal.categoria || 'Otros';
+    document.getElementById('canalUrl').value = canal.url || '';
+    document.getElementById('canalTipo').value = canal.tipo || 'hls';
+    document.getElementById('canalCalidad').value = canal.calidad || 'HD';
+    document.getElementById('canalLogo').value = canal.logo || '';
+    
+    actualizarPreviewLogo();
+    detectarTipo();
+    
+    document.getElementById('formTitle').innerHTML = '✏️ Editar Canal';
+    document.getElementById('btnText').textContent = 'Actualizar';
+    document.getElementById('btnIcon').className = 'fas fa-sync';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function guardarCanal() {
+    const id = document.getElementById('canalId').value;
+    const data = {
+      nombre: document.getElementById('canalNombre').value.trim(),
+      categoria: document.getElementById('canalCategoria').value,
+      url: document.getElementById('canalUrl').value.trim(),
+      tipo: document.getElementById('canalTipo').value,
+      calidad: document.getElementById('canalCalidad').value,
+      logo: document.getElementById('canalLogo').value.trim()
+    };
+    
+    if (!data.nombre || !data.url) {
+      return Swal.fire('Error', 'El nombre y la URL son obligatorios', 'error');
+    }
+    
+    try {
+      if (id) {
+        await db.collection("canales").doc(id).update(data);
+        Swal.fire('¡Actualizado!', 'Canal actualizado correctamente', 'success');
+      } else {
+        data.fechaAgregado = new Date();
+        data.visitas = 0;
+        await db.collection("canales").add(data);
+        Swal.fire('¡Éxito!', 'Canal agregado correctamente', 'success');
+      }
+      limpiarForm();
+    } catch (error) {
+      Swal.fire('Error', 'No se pudo guardar: ' + error.message, 'error');
+    }
+  }
+
+  function borrarCanal(id) {
+    Swal.fire({ 
+      title: '¿Eliminar canal?', 
+      text: 'Esta acción no se puede deshacer',
+      icon: 'warning', 
+      showCancelButton: true, 
+      confirmButtonText: 'Sí, eliminar',
+      cancelButtonText: 'Cancelar'
+    }).then((r) => {
+      if (r.isConfirmed) {
+        db.collection("canales").doc(id).delete();
+        Swal.fire('Eliminado', 'El canal ha sido eliminado', 'success');
       }
     });
   }
 
-  // ✅ ✅ ✅ SELECCIÓN MÚLTIPLE ✅ ✅ ✅
-  function toggleSelectAll() {
-    const selectAll = document.getElementById('selectAll').checked;
-    const checkboxes = document.querySelectorAll('.canal-checkbox');
-    checkboxes.forEach(cb => {
-      cb.checked = selectAll;
-      cb.closest('tr').classList.toggle('seleccionado', selectAll);
-    });
-    actualizarContadorSeleccion();
+  function limpiarForm() {
+    document.getElementById('canalId').value = '';
+    document.getElementById('canalNombre').value = '';
+    document.getElementById('canalCategoria').value = 'Deportes';
+    document.getElementById('canalUrl').value = '';
+    document.getElementById('canalTipo').value = 'hls';
+    document.getElementById('canalCalidad').value = 'HD';
+    document.getElementById('canalLogo').value = '';
+    document.getElementById('formTitle').innerHTML = '➕ Agregar Canal';
+    document.getElementById('btnText').textContent = 'Guardar';
+    document.getElementById('btnIcon').className = 'fas fa-save';
+    document.getElementById('tipoDetectado').textContent = 'Tipo detectado: -';
+    actualizarPreviewLogo();
   }
 
-  function actualizarContadorSeleccion() {
-    const checkboxes = document.querySelectorAll('.canal-checkbox');
-    const seleccionados = document.querySelectorAll('.canal-checkbox:checked');
-    const contador = document.getElementById('contadorSeleccion');
-    const btn = document.getElementById('btnEliminarSeleccion');
-    const selectAll = document.getElementById('selectAll');
-
-    // Marcar filas visualmente
-    checkboxes.forEach(cb => {
-      cb.closest('tr').classList.toggle('seleccionado', cb.checked);
-    });
-
-    contador.textContent = seleccionados.length;
-    btn.style.display = seleccionados.length > 0 ? 'inline-block' : 'none';
-
-    // Actualizar checkbox "seleccionar todos"
-    selectAll.checked = seleccionados.length === checkboxes.length && checkboxes.length > 0;
-    selectAll.indeterminate = seleccionados.length > 0 && seleccionados.length < checkboxes.length;
-  }
-
-  function eliminarSeleccionados() {
-    const seleccionados = document.querySelectorAll('.canal-checkbox:checked');
-    const ids = Array.from(seleccionados).map(cb => cb.value);
-
-    if (ids.length === 0) return Swal.fire('Error', 'No hay canales seleccionados', 'error');
-
-    Swal.fire({
-      title: `¿Eliminar ${ids.length} canal(es)?`,
-      text: "Esta acción no se puede deshacer",
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#dc3545',
-      cancelButtonColor: '#6c757d',
-      confirmButtonText: 'Sí, eliminar todos'
-    }).then(result => {
-      if (!result.isConfirmed) return;
-
-      Swal.fire({
-        title: 'Eliminando...',
-        text: `Procesando ${ids.length} canales`,
-        allowOutsideClick: false,
-        didOpen: () => Swal.showLoading()
-      });
-
-      const batch = db.batch();
-      ids.forEach(id => batch.delete(db.collection("canales").doc(id)));
-
-      batch.commit().then(() => {
-        Swal.fire('Éxito', `${ids.length} canal(es) eliminado(s)`, 'success');
-        document.getElementById('selectAll').checked = false;
-        document.getElementById('selectAll').indeterminate = false;
-        actualizarContadorSeleccion();
-      }).catch(err => Swal.fire('Error', err.message, 'error'));
-    });
+  // ✅ EXPORTAR JSON
+  function exportarJSON() {
+    if (canalesLocales.length === 0) {
+      return Swal.fire('Sin datos', 'No hay canales para exportar', 'info');
+    }
+    
+    const dataStr = JSON.stringify(canalesLocales, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `canales-nubaraplay-${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    
+    Swal.fire('Exportado', `${canalesLocales.length} canales exportados`, 'success');
   }
 
   // ✅ IMPORTAR JSON
-  let canalesPendientes = [];
-
-  document.getElementById('fileInput').addEventListener('change', function(e) {
-    const file = e.target.files[0];
+  function importarJSON(event) {
+    const file = event.target.files[0];
     if (!file) return;
+    
     const reader = new FileReader();
-    reader.onload = function(ev) {
+    reader.onload = async (e) => {
       try {
-        const json = JSON.parse(ev.target.result);
-        if (!Array.isArray(json)) throw new Error("Debe ser una lista [...]");
-        canalesPendientes = json;
-        const st = document.getElementById('fileStatus');
-        st.style.display = 'block';
-        st.className = 'alert alert-success';
-        st.innerHTML = `<i class="fas fa-check-circle"></i> <strong>${json.length} canales</strong> detectados.`;
-      } catch (err) {
-        const st = document.getElementById('fileStatus');
-        st.style.display = 'block';
-        st.className = 'alert alert-danger';
-        st.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${err.message}`;
-        canalesPendientes = [];
+        const canales = JSON.parse(e.target.result);
+        
+        if (!Array.isArray(canales)) {
+          return Swal.fire('Error', 'El archivo no contiene un array válido', 'error');
+        }
+        
+        const result = await Swal.fire({
+          title: `¿Importar ${canales.length} canales?`,
+          text: 'Se agregarán a tu base de datos',
+          icon: 'question',
+          showCancelButton: true,
+          confirmButtonText: 'Sí, importar',
+          cancelButtonText: 'Cancelar'
+        });
+        
+        if (!result.isConfirmed) return;
+        
+        let importados = 0;
+        for (const canal of canales) {
+          if (canal.nombre && canal.url) {
+            canal.fechaAgregado = canal.fechaAgregado || new Date();
+            canal.visitas = canal.visitas || 0;
+            await db.collection("canales").add(canal);
+            importados++;
+          }
+        }
+        
+        Swal.fire('¡Importado!', `${importados} canales agregados`, 'success');
+      } catch (error) {
+        Swal.fire('Error', 'Archivo JSON inválido: ' + error.message, 'error');
       }
     };
     reader.readAsText(file);
-  });
-
-  async function descargarJSON() {
-    const url = document.getElementById('urlInput').value.trim();
-    const st = document.getElementById('urlStatus');
-    const prev = document.getElementById('urlPreview');
-    if (!url) { st.style.display='block'; st.className='alert alert-danger'; st.innerHTML='Ingresa una URL'; return; }
-    st.style.display='block'; st.className='alert alert-info'; st.innerHTML='<i class="fas fa-spinner fa-spin"></i> Descargando...';
-    try {
-      const r = await fetch(url);
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const json = JSON.parse(await r.text());
-      if (!Array.isArray(json)) throw new Error("Debe ser una lista [...]");
-      canalesPendientes = json;
-      prev.value = JSON.stringify(json, null, 2);
-      st.className = 'alert alert-success';
-      st.innerHTML = `<i class="fas fa-check-circle"></i> <strong>${json.length} canales</strong> listos.`;
-    } catch (err) {
-      st.className = 'alert alert-danger';
-      st.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${err.message}`;
-      canalesPendientes = [];
-    }
   }
 
-  function procesarEImportar() {
-    if (canalesPendientes.length === 0) {
-      const prev = document.getElementById('urlPreview').value;
-      if (prev) try { canalesPendientes = JSON.parse(prev); } catch(e){}
-    }
-    if (canalesPendientes.length === 0) return Swal.fire('Error', 'No hay canales para importar', 'error');
-
-    Swal.fire({
-      title: `¿Importar ${canalesPendientes.length} canales?`,
-      icon: 'question', showCancelButton: true,
-      confirmButtonColor: '#ffc107', confirmButtonText: 'Sí, importar'
-    }).then(result => {
-      if (!result.isConfirmed) return;
-      Swal.fire({ title: 'Procesando...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-      const batch = db.batch();
-      let count = 0;
-      canalesPendientes.forEach(c => {
-        if (c.nombre && c.url) {
-          batch.set(db.collection("canales").doc(), {
-            nombre: c.nombre.trim(),
-            url: c.url.trim(),
-            categoria: c.categoria ? c.categoria.trim() : "General",
-            logo: c.logo ? c.logo.trim() : "https://via.placeholder.com/200x120/181818/808080?text=TV",
-            tipo: c.tipo ? c.tipo.trim() : "auto",
-            calidad: c.calidad ? c.calidad.trim() : "HD",
-            visitas: 0,
-            fecha: new Date()
-          });
-          count++;
-        }
-      });
-      batch.commit().then(() => {
-        Swal.fire('Éxito', `${count} canales importados`, 'success');
-        canalesPendientes = [];
-        document.getElementById('fileInput').value = '';
-        document.getElementById('urlInput').value = '';
-        document.getElementById('urlPreview').value = '';
-        document.getElementById('fileStatus').style.display = 'none';
-        document.getElementById('urlStatus').style.display = 'none';
-        $('#modalImportarJSON').modal('hide');
-      }).catch(err => Swal.fire('Error', err.message, 'error'));
-    });
-  }
+  // Inicializar
+  cargarCanales();
 </script>
 </body>
 </html>
