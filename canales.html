@@ -132,6 +132,21 @@
     }
     .info-box i { margin-right: 8px; }
     .form-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; display: block; }
+
+    /* ✅ NUEVO: Botones de búsqueda de logo */
+    .btn-buscar-logo {
+      font-size: 12px;
+      padding: 5px 12px;
+      margin-top: 6px;
+      margin-right: 5px;
+    }
+    .btn-buscar-logo i { margin-right: 4px; }
+    .grupo-botones-logo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed" data-theme="dark">
@@ -260,6 +275,20 @@
                   <label><i class="fas fa-image"></i> URL del Logo</label>
                   <input type="text" id="canalLogo" class="form-control" placeholder="https://...logo.png" oninput="actualizarPreviewLogo()">
                   <small class="form-hint">Recomendado: 200x120px, fondo transparente</small>
+
+                  <!-- ✅ NUEVO: Botones de búsqueda de logo -->
+                  <div class="grupo-botones-logo">
+                    <button type="button" class="btn btn-outline-primary btn-buscar-logo" onclick="buscarLogoGoogle()">
+                      <i class="fab fa-google"></i> Buscar Logo en Google
+                    </button>
+                    <button type="button" class="btn btn-outline-info btn-buscar-logo" onclick="buscarLogoGooglePNG()">
+                      <i class="fas fa-image"></i> Logo PNG Transparente
+                    </button>
+                    <button type="button" class="btn btn-outline-success btn-buscar-logo" onclick="buscarLogoWikipedia()">
+                      <i class="fab fa-wikipedia-w"></i> Wikipedia
+                    </button>
+                  </div>
+
                   <div class="preview-box" id="logoPreview">
                     <div class="preview-placeholder">
                       <i class="fas fa-image"></i>
@@ -355,6 +384,34 @@
     const icon = document.getElementById('themeIcon');
     icon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
   })();
+
+  // ✅ NUEVO: Búsqueda de logo en Google
+  function buscarLogoGoogle() {
+    const nombre = document.getElementById('canalNombre').value.trim();
+    if (!nombre) {
+      return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal para buscar su logo', 'info');
+    }
+    const query = encodeURIComponent(nombre + ' logo');
+    window.open(`https://www.google.com/search?tbm=isch&q=${query}`, '_blank');
+  }
+
+  function buscarLogoGooglePNG() {
+    const nombre = document.getElementById('canalNombre').value.trim();
+    if (!nombre) {
+      return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal para buscar su logo', 'info');
+    }
+    const query = encodeURIComponent(nombre + ' logo png transparente');
+    window.open(`https://www.google.com/search?tbm=isch&q=${query}`, '_blank');
+  }
+
+  function buscarLogoWikipedia() {
+    const nombre = document.getElementById('canalNombre').value.trim();
+    if (!nombre) {
+      return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal para buscar su logo', 'info');
+    }
+    const query = encodeURIComponent(nombre + ' logo');
+    window.open(`https://es.wikipedia.org/w/index.php?search=${query}&title=Especial:B%C3%BAsqueda&fulltext=1`, '_blank');
+  }
 
   function detectarTipo() {
     const url = document.getElementById('canalUrl').value.trim();
