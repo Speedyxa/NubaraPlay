@@ -441,9 +441,19 @@
             setTimeout(() => toast.classList.remove('visible'), 2000);
         }
 
-        function esYouTube(url) {
-            const lower = url.toLowerCase();
-            return lower.includes('youtube.com') || lower.includes('youtu.be') || lower.includes('youtube-nocookie.com');
+        // ✅ FIX: esYouTube ahora acepta IDs puros y tipo guardado
+        function esYouTube(url, tipo) {
+            const lower = (url || '').toLowerCase();
+            const clean = (url || '').trim();
+            // 1. URLs de YouTube
+            if (lower.includes('youtube.com') || lower.includes('youtu.be') || lower.includes('youtube-nocookie.com')) return true;
+            // 2. Tipo guardado como youtube en el panel
+            if (tipo === 'youtube') return true;
+            // 3. Channel ID (UC + 22 caracteres)
+            if (/^UC[a-zA-Z0-9_-]{22}$/.test(clean)) return true;
+            // 4. Video ID (exactamente 11 caracteres alfanuméricos)
+            if (/^[a-zA-Z0-9_-]{11}$/.test(clean) && !clean.includes('.')) return true;
+            return false;
         }
 
         function construirYouTubeUrl(url) {
@@ -532,9 +542,10 @@
             if (!player) initPlayer();
             
             const url = canal.url;
-            const urlLower = url.toLowerCase();
+            const urlLower = (url || '').toLowerCase();
             
-            const esYT = esYouTube(url);
+            // ✅ FIX: pasamos canal.tipo a esYouTube
+            const esYT = esYouTube(url, canal.tipo);
             const esEmbed = canal.tipo === 'iframe' || urlLower.includes('.php') || urlLower.includes('embed') || urlLower.includes('dailymotion') || urlLower.includes('vimeo') || urlLower.includes('twitch');
             
             if (esYT) {
@@ -550,7 +561,9 @@
                     iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
                     embyPlayer.appendChild(iframe);
                 }
-                iframe.src = construirYouTubeUrl(url);
+                const ytUrl = construirYouTubeUrl(url);
+                console.log('🎬 YouTube URL:', ytUrl);
+                iframe.src = ytUrl;
                 iframe.style.display = 'block';
             } else if (esEmbed) {
                 loading.classList.remove('visible');
