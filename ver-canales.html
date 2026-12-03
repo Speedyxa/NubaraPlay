@@ -1,799 +1,779 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gestión de Canales - NubaraPlay Admin</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
-  <style>
-    /* ============================================ */
-    /* 🌗 TEMAS: OSCURO Y CLARO */
-    /* ============================================ */
-    :root {
-      --sidebar-bg: #343a40;
-      --sidebar-text: #c2c7d0;
-      --sidebar-hover: #494e53;
-      --sidebar-active: #007bff;
-      --main-bg: #f4f6f9;
-      --card-bg: #ffffff;
-      --card-header-bg: #f8f9fa;
-      --text-primary: #212529;
-      --text-muted: #6c757d;
-      --border-color: #dee2e6;
-      --input-bg: #ffffff;
-      --input-border: #ced4da;
-      --table-stripe: #f8f9fa;
-      --table-hover: #e9ecef;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <title>Canales TV - NubaraPlay</title>
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="https://cdn.dashjs.org/latest/dash.all.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    [data-theme="dark"] {
-      --sidebar-bg: #1a1a2e;
-      --sidebar-text: #c2c7d0;
-      --sidebar-hover: #16213e;
-      --sidebar-active: #0f3460;
-      --main-bg: #0a0a0a;
-      --card-bg: #1a1a1a;
-      --card-header-bg: #161616;
-      --text-primary: #ffffff;
-      --text-muted: #8a8a8a;
-      --border-color: #2a2a2a;
-      --input-bg: #1f1f1f;
-      --input-border: #333;
-      --table-stripe: #1e1e1e;
-      --table-hover: #252525;
-    }
+    <style>
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-card: #1a1a1a;
+            --bg-card-hover: #252525;
+            --bg-input: #1f1f1f;
+            --text: #ffffff;
+            --text-muted: #8a8a8a;
+            --accent: #e50914;
+            --emby-green: #52b54b;
+            --border: #2a2a2a;
+            --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
 
-    body {
-      background: var(--main-bg);
-      color: var(--text-primary);
-      transition: background 0.3s, color 0.3s;
-    }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+            background: var(--bg-main); 
+            color: var(--text); 
+            min-height: 100vh; 
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .navbar { 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            padding: 18px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            z-index: 1000; 
+            background: rgba(10,10,10,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+        .navbar.scrolled { background: rgba(10,10,10,0.98); padding: 12px 5%; }
+        .navbar-left { display: flex; align-items: center; gap: 30px; }
+        .logo { color: var(--accent); font-size: 26px; font-weight: 900; text-decoration: none; letter-spacing: -0.5px; }
+        .nav-links { display: flex; gap: 8px; list-style: none; }
+        .nav-links a { color: #b0b0b0; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 8px; transition: all 0.2s; }
+        .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.05); }
+        .nav-links a.active { color: #fff; background: rgba(229,9,20,0.15); }
+        .navbar-right { display: flex; align-items: center; gap: 15px; }
+        .user-info { background: linear-gradient(135deg, var(--accent), #ff416c); padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
+        .logout-btn { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 8px 18px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+        .logout-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); }
 
-    .main-sidebar {
-      background: var(--sidebar-bg) !important;
-    }
+        .hero-section { position: relative; height: 45vh; min-height: 320px; max-height: 450px; background: var(--gradient-hero); display: flex; align-items: center; padding: 0 5%; margin-top: 70px; overflow: hidden; }
+        .hero-pattern { position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 50%); opacity: 0.6; }
+        .hero-content { position: relative; z-index: 2; max-width: 600px; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 16px; border-radius: 30px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 20px; backdrop-filter: blur(10px); }
+        .hero-title { font-size: 48px; font-weight: 900; line-height: 1.1; margin-bottom: 16px; color: #fff; letter-spacing: -1px; }
+        .hero-desc { font-size: 16px; color: rgba(255,255,255,0.85); line-height: 1.6; font-weight: 400; }
 
-    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link {
-      color: var(--sidebar-text);
-    }
+        .buscador-section { padding: 30px 5% 20px; background: var(--bg-main); }
+        .buscador-container { max-width: 500px; margin: 0 auto; position: relative; }
+        .buscador-input { width: 100%; padding: 14px 20px 14px 48px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-size: 14px; outline: none; transition: all 0.3s; font-family: 'Inter', sans-serif; }
+        .buscador-input:focus { border-color: var(--accent); background: #252525; box-shadow: 0 0 0 3px rgba(229,9,20,0.1); }
+        .buscador-input::placeholder { color: var(--text-muted); }
+        .buscador-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 15px; }
 
-    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover {
-      background: var(--sidebar-hover);
-    }
+        .filtros-section { padding: 0 5% 25px; background: var(--bg-main); position: sticky; top: 65px; z-index: 100; }
+        .filtros-container { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
+        .filtros-container::-webkit-scrollbar { display: none; }
+        .filtro-chip { background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border); padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; white-space: nowrap; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+        .filtro-chip:hover { background: var(--bg-card-hover); color: #fff; border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+        .filtro-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 15px rgba(229,9,20,0.3); }
 
-    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
-      background: var(--sidebar-active);
-    }
+        .content-section { padding: 10px 5% 60px; }
+        .favoritos-section, .historial-section { margin-bottom: 50px; }
+        .section-header { display: flex; align-items: center; margin-bottom: 20px; gap: 12px; }
+        .section-title { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+        .favoritos-scroll, .historial-scroll { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: none; }
+        .favoritos-scroll::-webkit-scrollbar, .historial-scroll::-webkit-scrollbar { display: none; }
+        .favorito-card, .historial-card { flex: 0 0 180px; background: var(--bg-card); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; position: relative; border: 1px solid var(--border); }
+        .favorito-card { border: 2px solid #ffd700; }
+        .favorito-card:hover, .historial-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .favorito-img, .historial-img { width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; background: #000; padding: 20px; }
+        .favorito-img img, .historial-img img { width: 100%; height: 100%; object-fit: contain; }
+        .favorito-name, .historial-name { padding: 12px; text-align: center; font-size: 12px; font-weight: 600; background: var(--bg-card); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .favorito-star { position: absolute; top: 8px; right: 8px; color: #ffd700; font-size: 16px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8)); }
+        .historial-time { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.85); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 600; backdrop-filter: blur(10px); }
 
-    .card {
-      background: var(--card-bg);
-      border-color: var(--border-color);
-      color: var(--text-primary);
-    }
+        .categoria-section { margin-bottom: 45px; }
+        .categoria-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+        .categoria-icon { font-size: 20px; }
+        .categoria-title { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+        .categoria-count { color: var(--text-muted); font-size: 13px; font-weight: 500; margin-left: auto; }
+        .grid-canales { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
 
-    .card-header {
-      background: var(--card-header-bg);
-      border-color: var(--border-color);
-      color: var(--text-primary);
-    }
+        .card { background: var(--bg-card); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; position: relative; border: 1px solid var(--border); aspect-ratio: 16/10; }
+        .card:hover { transform: translateY(-5px) scale(1.03); z-index: 10; border-color: var(--accent); box-shadow: 0 15px 40px rgba(229,9,20,0.2); }
+        .card-img-container { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%); padding: 25px; position: relative; }
+        .card img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s; }
+        .card:hover img { transform: scale(1.05); }
+        .live-indicator { position: absolute; top: 10px; left: 10px; background: var(--accent); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; animation: pulse 1.5s infinite; display: flex; align-items: center; gap: 4px; }
+        .live-indicator::before { content: ''; width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+        .quality-badge { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.85); color: #ffd700; padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; border: 1px solid rgba(255,215,0,0.3); backdrop-filter: blur(10px); }
+        .nuevo-badge { position: absolute; top: 10px; left: 10px; background: linear-gradient(135deg, #52b54b, #2d8a3e); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 2px 8px rgba(82,181,75,0.4); animation: pulseNuevo 2s infinite; }
+        @keyframes pulseNuevo { 0%, 100% { box-shadow: 0 2px 8px rgba(82,181,75,0.4); } 50% { box-shadow: 0 2px 15px rgba(82,181,75,0.7); } }
+        .fav-btn { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); border: none; color: #fff; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 14px; opacity: 0; transition: all 0.2s; display: flex; align-items: center; justify-content: center; z-index: 10; backdrop-filter: blur(10px); }
+        .card:hover .fav-btn { opacity: 1; }
+        .fav-btn:hover { background: rgba(255,215,0,0.3); transform: scale(1.1); }
+        .fav-btn.active { color: #ffd700; opacity: 1; background: rgba(255,215,0,0.2); }
 
-    .form-control, .custom-select {
-      background: var(--input-bg);
-      border-color: var(--input-border);
-      color: var(--text-primary);
-    }
+        #embyPlayer { position: fixed; inset: 0; background: #000; z-index: 10000; display: none; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        #embyPlayer.activo { display: block; }
+        .ambient-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
+        .ambient-bg.visible { opacity: 1; }
+        .ambient-bg canvas { width: 100%; height: 100%; object-fit: cover; filter: blur(80px) brightness(0.3) saturate(1.8); transform: scale(1.3); }
+        #embyPlayer.theater-mode .emby-top-bar { opacity: 0; transition: opacity 0.3s; }
+        #embyPlayer.theater-mode:hover .emby-top-bar { opacity: 1; }
+        #embyPlayer.mini-mode { position: fixed; bottom: 20px; right: 20px; width: 380px; height: 230px; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.9); border: 2px solid rgba(255,255,255,0.15); z-index: 9998; cursor: move; transition: all 0.3s; }
+        #embyPlayer.mini-mode:hover { border-color: var(--emby-green); box-shadow: 0 25px 70px rgba(82, 181, 75, 0.3); }
+        #embyPlayer.mini-mode .emby-top-bar { padding: 8px 12px; }
+        #embyPlayer.mini-mode .emby-title { font-size: 12px; }
+        #embyPlayer.mini-mode .emby-live-badge { font-size: 9px; padding: 2px 6px; }
+        #embyPlayer.mini-mode .top-btn { width: 28px; height: 28px; font-size: 11px; }
+        #embyPlayer.mini-mode .video-js { height: calc(100% - 50px) !important; }
+        #embyPlayer.mini-mode .ambient-bg, #embyPlayer.mini-mode .channel-transition, #embyPlayer.mini-mode .shortcuts-overlay { display: none !important; }
 
-    .form-control:focus {
-      background: var(--input-bg);
-      color: var(--text-primary);
-    }
+        .emby-top-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 10002; display: flex; align-items: center; padding: 20px 30px; background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); gap: 15px; }
+        .emby-back-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 18px; cursor: pointer; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .emby-back-btn:hover { background: var(--emby-green); transform: scale(1.1); }
+        .emby-title { font-size: 20px; font-weight: 700; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+        .emby-live-badge { background: var(--accent); color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; animation: pulse 2s infinite; }
+        .emby-top-right { margin-left: auto; display: flex; gap: 10px; }
+        .top-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 16px; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .top-btn:hover { background: var(--emby-green); transform: scale(1.1); }
+        .top-btn.active { background: var(--emby-green); }
 
-    .form-control::placeholder {
-      color: var(--text-muted);
-    }
+        .video-js { width: 100% !important; height: 100vh !important; position: relative; z-index: 1; }
+        .vjs-theme-emby .vjs-big-play-button { background: rgba(255,255,255,0.2); border: 3px solid rgba(255,255,255,0.5); border-radius: 50%; width: 100px; height: 100px; line-height: 94px; font-size: 48px; top: 50%; left: 50%; transform: translate(-50%, -50%); backdrop-filter: blur(10px); }
+        .vjs-theme-emby .vjs-big-play-button:hover { background: var(--emby-green); border-color: var(--emby-green); }
+        .vjs-theme-emby .vjs-play-progress, .vjs-theme-emby .vjs-volume-level { background-color: var(--emby-green); }
+        .vjs-theme-emby .vjs-slider { background-color: rgba(255,255,255,0.2); }
 
-    .table {
-      color: var(--text-primary);
-    }
+        .channel-transition { position: absolute; inset: 0; background: rgba(0,0,0,0.95); z-index: 10006; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .channel-transition.visible { opacity: 1; pointer-events: auto; }
+        .channel-transition .channel-logo { width: 120px; height: 120px; object-fit: contain; margin-bottom: 20px; animation: scaleIn 0.4s; border-radius: 12px; }
+        .channel-transition .channel-name { color: #fff; font-size: 28px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; animation: fadeIn 0.4s; }
+        .channel-transition .channel-category { color: var(--emby-green); font-size: 14px; margin-top: 10px; font-weight: 600; animation: fadeIn 0.5s; }
 
-    .table-striped tbody tr:nth-of-type(odd) {
-      background: var(--table-stripe);
-    }
+        .shortcuts-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(10,10,10,0.95); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 30px 40px; z-index: 10005; display: none; backdrop-filter: blur(20px); min-width: 340px; box-shadow: 0 25px 60px rgba(0,0,0,0.8); }
+        .shortcuts-overlay.visible { display: block; animation: fadeIn 0.3s; }
+        .shortcuts-overlay h3 { color: #fff; margin-bottom: 20px; font-size: 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; }
+        .shortcuts-overlay h3 i { color: var(--emby-green); }
+        .shortcut-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .shortcut-row:last-child { border-bottom: none; }
+        .shortcut-key { background: rgba(255,255,255,0.1); color: #fff; padding: 5px 12px; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 12px; font-weight: 700; border: 1px solid rgba(255,255,255,0.2); }
+        .shortcut-desc { color: rgba(255,255,255,0.8); font-size: 14px; }
 
-    .table-hover tbody tr:hover {
-      background: var(--table-hover);
-    }
+        .quality-float { position: absolute; top: 80px; right: 30px; background: rgba(0,0,0,0.8); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; z-index: 10003; backdrop-filter: blur(10px); border: 1px solid var(--emby-green); display: none; animation: fadeIn 0.3s; }
+        .quality-float.visible { display: block; }
 
-    .content-header h1 {
-      color: var(--text-primary);
-    }
+        .buffer-indicator { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: none; flex-direction: column; align-items: center; gap: 12px; z-index: 10004; }
+        .buffer-indicator.visible { display: flex; }
+        .buffer-spinner { width: 50px; height: 50px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--emby-green); border-radius: 50%; animation: spin 0.8s linear infinite; }
+        .buffer-text { color: #fff; font-size: 13px; font-weight: 600; }
 
-    .content-header .text-muted {
-      color: var(--text-muted);
-    }
+        .emby-loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; border: 5px solid rgba(255,255,255,0.1); border-top-color: var(--emby-green); border-radius: 50%; animation: spin 1s linear infinite; display: none; z-index: 10003; }
+        .emby-loading.visible { display: block; }
 
-    /* ============================================ */
-    /* 🌗 TOGGLE BUTTON */
-    /* ============================================ */
-    .theme-toggle {
-      background: transparent;
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      transition: all 0.3s;
-      margin-left: 10px;
-    }
+        .toast { position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; z-index: 10007; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+        .toast.visible { opacity: 1; }
 
-    .theme-toggle:hover {
-      background: var(--sidebar-hover);
-      transform: rotate(180deg);
-    }
+        @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
 
-    .theme-toggle i {
-      transition: all 0.3s;
-    }
+        .loading, .no-results { text-align: center; padding: 80px 20px; color: var(--text-muted); font-size: 18px; }
 
-    /* ============================================ */
-    /* 🎨 OTROS ESTILOS */
-    /* ============================================ */
-    .preview-box {
-      width: 100%;
-      height: 120px;
-      border-radius: 8px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #1a1a2e, #16213e);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px dashed var(--text-muted);
-      margin-top: 8px;
-    }
-
-    .preview-box.has-content {
-      border-style: solid;
-      border-color: #28a745;
-    }
-
-    .preview-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .preview-placeholder {
-      color: var(--text-muted);
-      text-align: center;
-      font-size: 12px;
-    }
-
-    .preview-placeholder i {
-      font-size: 28px;
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .tipo-badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .tipo-hls { background: #52b54b; color: #fff; }
-    .tipo-dash { background: #17a2b8; color: #fff; }
-    .tipo-mp4 { background: #ffc107; color: #000; }
-    .tipo-iframe { background: #6f42c1; color: #fff; }
-    .tipo-youtube { background: #e50914; color: #fff; }
-    .tipo-unknown { background: #6c757d; color: #fff; }
-
-    .logo-mini {
-      width: 60px;
-      height: 35px;
-      object-fit: contain;
-      border-radius: 4px;
-      background: #fff;
-      padding: 3px;
-    }
-
-    .logo-placeholder {
-      width: 60px;
-      height: 35px;
-      background: var(--card-header-bg);
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 11px;
-    }
-
-    .info-box {
-      background: rgba(82, 181, 75, 0.1);
-      border-left: 4px solid #52b54b;
-      padding: 12px 15px;
-      border-radius: 6px;
-      margin-bottom: 15px;
-      font-size: 13px;
-      color: #52b54b;
-    }
-
-    .info-box i {
-      margin-right: 8px;
-    }
-
-    .form-hint {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 4px;
-      display: block;
-    }
-
-    .navbar-brand {
-      color: var(--text-primary) !important;
-    }
-
-    .main-header {
-      background: var(--card-bg);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .content-wrapper {
-      background: var(--main-bg);
-    }
-
-    .main-footer {
-      background: var(--card-bg);
-      color: var(--text-muted);
-      border-top: 1px solid var(--border-color);
-    }
-  </style>
+        @media (max-width: 768px) {
+            .hero-section { height: 35vh; min-height: 250px; }
+            .hero-title { font-size: 32px; }
+            .nav-links { display: none; }
+            .fav-btn { opacity: 1; }
+            .grid-canales { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+            .favorito-card, .historial-card { flex: 0 0 150px; }
+            #embyPlayer.mini-mode { width: 280px; height: 170px; bottom: 10px; right: 10px; }
+            .channel-transition .channel-logo { width: 80px; height: 80px; }
+            .channel-transition .channel-name { font-size: 20px; }
+            .shortcuts-overlay { min-width: 280px; padding: 20px; }
+        }
+    </style>
 </head>
-<body class="hold-transition sidebar-mini layout-fixed" data-theme="dark">
-<div class="wrapper">
-  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
-    <a href="#" class="navbar-brand">
-      <i class="fas fa-tv mr-2"></i>
-      <span class="brand-text font-weight-bold">NubaraPlay</span>
-    </a>
-    <ul class="navbar-nav ml-auto">
-      <li class="nav-item">
-        <a class="nav-link" href="index.html" target="_blank">
-          <i class="fas fa-external-link-alt"></i> Ver Web
-        </a>
-      </li>
-      <li class="nav-item">
-        <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
-          <i class="fas fa-sun" id="themeIcon"></i>
-        </button>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="#" onclick="cerrarSesionAdmin()">
-          <i class="fas fa-sign-out-alt"></i> Salir
-        </a>
-      </li>
-    </ul>
-  </nav>
-
-  <aside class="main-sidebar sidebar-dark-primary elevation-4">
-    <a href="admin.html" class="brand-link">
-      <span class="brand-text font-weight-light">Panel Admin</span>
-    </a>
-    <div class="sidebar">
-      <nav class="mt-2">
-        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
-          <li class="nav-item">
-            <a href="admin.html" class="nav-link">
-              <i class="nav-icon fas fa-chart-line"></i>
-              <p>Dashboard</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="canales.html" class="nav-link active">
-              <i class="nav-icon fas fa-tv"></i>
-              <p>Canales TV</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="peliculas.html" class="nav-link">
-              <i class="nav-icon fas fa-film"></i>
-              <p>Películas TMDB</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="agenda.html" class="nav-link">
-              <i class="nav-icon fas fa-calendar-alt"></i>
-              <p>Agenda Deportiva</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="estadisticas.html" class="nav-link">
-              <i class="nav-icon fas fa-chart-bar"></i>
-              <p>Estadísticas</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="usuarios.html" class="nav-link">
-              <i class="nav-icon fas fa-users"></i>
-              <p>Usuarios</p>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </aside>
-
-  <div class="content-wrapper">
-    <div class="content-header">
-      <div class="container-fluid">
-        <h1 class="m-0">📺 Gestión de Canales TV</h1>
-        <p class="text-muted mt-1">Agrega, edita y organiza tus canales en vivo</p>
-      </div>
-    </div>
-
-    <section class="content">
-      <div class="container-fluid">
-        <div class="row">
-          <!-- Formulario -->
-          <div class="col-md-5">
-            <div class="card card-danger">
-              <div class="card-header">
-                <h3 class="card-title" id="formTitle">➕ Agregar Canal</h3>
-              </div>
-              <div class="card-body">
-                <input type="hidden" id="canalId">
-
-                <div class="info-box">
-                  <i class="fas fa-info-circle"></i>
-                  <strong>YouTube:</strong> Solo pega el Channel ID (UC...) o Video ID (11 caracteres). El sistema construye la URL automáticamente.
-                </div>
-
-                <div class="form-group">
-                  <label><i class="fas fa-tv"></i> Nombre del Canal *</label>
-                  <input type="text" id="canalNombre" class="form-control" placeholder="Ej: ESPN HD">
-                </div>
-
-                <div class="form-group">
-                  <label><i class="fas fa-folder"></i> Categoría *</label>
-                  <select id="canalCategoria" class="form-control custom-select">
-                    <option value="Deportes">⚽ Deportes</option>
-                    <option value="Noticias">📰 Noticias</option>
-                    <option value="Entretenimiento">🎭 Entretenimiento</option>
-                    <option value="Musica">🎵 Música</option>
-                    <option value="Infantil">🧸 Infantil</option>
-                    <option value="Cine">🎬 Cine</option>
-                    <option value="HBO">🎬 HBO</option>
-                    <option value="Series">📺 Series</option>
-                    <option value="Documentales">🌍 Documentales</option>
-                    <option value="TV Mexico">🇲🇽 TV México</option>
-                    <option value="TV Centroamerica">🌎 TV Centroamérica</option>
-                    <option value="TV RD">🇩🇴 TV RD</option>
-                    <option value="TV Religiosa">⛪ TV Religiosa</option>
-                    <option value="Latinos US">🇺🇸 Latinos US</option>
-                    <option value="Variedades">🎪 Variedades</option>
-                    <option value="Cultura">🎨 Cultura</option>
-                    <option value="Adulto">🔞 Adulto</option>
-                    <option value="Otros">📡 Otros</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label><i class="fas fa-link"></i> URL del Stream *</label>
-                  <input type="text" id="canalUrl" class="form-control" placeholder="https://... o Channel ID de YouTube" oninput="detectarTipo()">
-                  <small class="form-hint" id="tipoDetectado">Tipo detectado: -</small>
-                </div>
-
-                <div class="form-group">
-                  <label><i class="fas fa-cog"></i> Tipo (auto-detectado)</label>
-                  <select id="canalTipo" class="form-control custom-select">
-                    <option value="hls">📡 HLS (.m3u8)</option>
-                    <option value="dash">📦 DASH (.mpd)</option>
-                    <option value="mp4">🎞️ MP4 directo</option>
-                    <option value="iframe">🌐 Embed / Iframe</option>
-                    <option value="youtube">▶️ YouTube</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label><i class="fas fa-star"></i> Calidad</label>
-                  <select id="canalCalidad" class="form-control custom-select">
-                    <option value="HD">HD</option>
-                    <option value="FHD">Full HD (1080p)</option>
-                    <option value="4K">4K</option>
-                    <option value="SD">SD</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label><i class="fas fa-image"></i> URL del Logo</label>
-                  <input type="text" id="canalLogo" class="form-control" placeholder="https://...logo.png" oninput="actualizarPreviewLogo()">
-                  <small class="form-hint">Recomendado: 200x120px, fondo transparente</small>
-                  <div class="preview-box" id="logoPreview">
-                    <div class="preview-placeholder">
-                      <i class="fas fa-image"></i>
-                      Vista previa del logo
-                    </div>
-                  </div>
-                </div>
-
-                <button onclick="guardarCanal()" class="btn btn-success btn-block">
-                  <i class="fas fa-save" id="btnIcon"></i> <span id="btnText">Guardar</span>
-                </button>
-                <button onclick="limpiarForm()" class="btn btn-secondary btn-block mt-2">
-                  <i class="fas fa-times"></i> Limpiar
-                </button>
-
-                <hr>
-                <h6><i class="fas fa-download"></i> Importar / Exportar</h6>
-                <div class="d-flex gap-2">
-                  <button onclick="exportarJSON()" class="btn btn-outline-info btn-sm flex-fill">
-                    <i class="fas fa-file-export"></i> Exportar JSON
-                  </button>
-                  <label class="btn btn-outline-warning btn-sm flex-fill mb-0" style="cursor:pointer;">
-                    <i class="fas fa-file-import"></i> Importar JSON
-                    <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importarJSON(event)">
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tabla -->
-          <div class="col-md-7">
-            <div class="card card-primary">
-              <div class="card-header">
-                <h3 class="card-title">Canales Registrados (<span id="totalCanales">0</span>)</h3>
-                <div class="card-tools">
-                  <input type="text" id="buscarCanal" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px;" oninput="filtrarTabla()">
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="table-responsive">
-                  <table class="table table-striped table-hover table-sm">
-                    <thead>
-                      <tr>
-                        <th>Logo</th>
-                        <th>Nombre</th>
-                        <th>Categoría</th>
-                        <th>Tipo</th>
-                        <th>Visitas</th>
-                        <th style="width:100px">Acciones</th>
-                      </tr>
-                    </thead>
-                    <tbody id="tablaCanales">
-                      <tr><td colspan="6" class="text-center">Cargando...</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo">NUBARAPLAY</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="ver-canales.html" class="active">Canales TV</a></li>
+                <li><a href="genero.html">Películas</a></li>
+            </ul>
         </div>
-      </div>
-    </section>
-  </div>
-</div>
+        <div class="navbar-right">
+            <span class="user-info" id="userInfo">Usuario</span>
+            <button class="logout-btn" onclick="cerrarSesion()">Salir</button>
+        </div>
+    </nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-<script src="config.js"></script>
+    <div class="hero-section">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🔴 En Vivo Ahora</div>
+            <h1 class="hero-title">Deportes y Entretenimiento Sin Límites</h1>
+            <p class="hero-desc">Accede a la mejor programación en vivo.</p>
+        </div>
+    </div>
 
-<script>
-  verificarAdmin();
-  let canalesLocales = [];
+    <div class="buscador-section">
+        <div class="buscador-container">
+            <i class="fas fa-search buscador-icon"></i>
+            <input type="text" class="buscador-input" id="buscadorInput" placeholder="Buscar canales...">
+        </div>
+    </div>
 
-  function cerrarSesionAdmin() { localStorage.removeItem('nubaraPlayAdmin'); window.location.href = 'login.html'; }
+    <div class="filtros-section">
+        <div class="filtros-container" id="filtrosContainer">
+            <button class="filtro-chip active" data-categoria="todas">📺 Todos</button>
+        </div>
+    </div>
 
-  // ============================================
-  // 🌗 TOGGLE TEMA OSCURO/CLARO
-  // ============================================
-  function toggleTheme() {
-    const body = document.body;
-    const icon = document.getElementById('themeIcon');
-    const currentTheme = body.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    
-    body.setAttribute('data-theme', newTheme);
-    localStorage.setItem('nubaraPlayAdminTheme', newTheme);
-    
-    if (newTheme === 'dark') {
-      icon.className = 'fas fa-sun';
-    } else {
-      icon.className = 'fas fa-moon';
-    }
-  }
+    <div class="content-section" id="contenido">
+        <div class="favoritos-section" id="favoritosSection" style="display:none;">
+            <div class="section-header"><h2 class="section-title">⭐ Mis Favoritos</h2></div>
+            <div class="favoritos-scroll" id="favoritosContainer"></div>
+        </div>
+        <div class="historial-section" id="historialSection" style="display:none;">
+            <div class="section-header"><h2 class="section-title">🕐 Vistos Recientemente</h2></div>
+            <div class="historial-scroll" id="historialContainer"></div>
+        </div>
+        <div id="categoriasContainer"><div class="loading">Cargando catálogo...</div></div>
+    </div>
 
-  // Cargar tema guardado
-  (function() {
-    const savedTheme = localStorage.getItem('nubaraPlayAdminTheme') || 'dark';
-    document.body.setAttribute('data-theme', savedTheme);
-    const icon = document.getElementById('themeIcon');
-    if (savedTheme === 'dark') {
-      icon.className = 'fas fa-sun';
-    } else {
-      icon.className = 'fas fa-moon';
-    }
-  })();
+    <div id="embyPlayer">
+        <div class="ambient-bg" id="ambientBg"><canvas id="ambientCanvas"></canvas></div>
 
-  // ✅ DETECTAR TIPO AUTOMÁTICAMENTE
-  function detectarTipo() {
-    const url = document.getElementById('canalUrl').value.trim();
-    const tipoSelect = document.getElementById('canalTipo');
-    const hint = document.getElementById('tipoDetectado');
-    
-    if (!url) {
-      hint.textContent = 'Tipo detectado: -';
-      return;
-    }
-    
-    const lower = url.toLowerCase();
-    let tipo = 'hls';
-    let tipoTexto = 'HLS';
-    
-    // YouTube
-    if (lower.includes('youtube.com') || lower.includes('youtu.be') || /^UC[a-zA-Z0-9_-]{22}$/.test(url) || /^[a-zA-Z0-9_-]{11}$/.test(url)) {
-      tipo = 'youtube';
-      tipoTexto = 'YouTube ▶️';
-    }
-    // DASH
-    else if (lower.includes('.mpd') || lower.includes('dash')) {
-      tipo = 'dash';
-      tipoTexto = 'DASH 📦';
-    }
-    // MP4
-    else if (lower.includes('.mp4')) {
-      tipo = 'mp4';
-      tipoTexto = 'MP4 🎞️';
-    }
-    // Embeds
-    else if (lower.includes('.php') || lower.includes('embed') || lower.includes('dailymotion') || lower.includes('vimeo') || lower.includes('twitch')) {
-      tipo = 'iframe';
-      tipoTexto = 'Embed 🌐';
-    }
-    // HLS
-    else if (lower.includes('.m3u8') || lower.includes('m3u8')) {
-      tipo = 'hls';
-      tipoTexto = 'HLS 📡';
-    }
-    
-    tipoSelect.value = tipo;
-    hint.innerHTML = `Tipo detectado: <strong>${tipoTexto}</strong>`;
-  }
+        <div class="emby-top-bar">
+            <button class="emby-back-btn" onclick="cerrarReproductor()" title="Volver (Esc)"><i class="fas fa-arrow-left"></i></button>
+            <div class="emby-title" id="embyTitle">CANAL</div>
+            <div class="emby-live-badge">EN VIVO</div>
+            <div class="emby-top-right">
+                <button class="top-btn" onclick="toggleTheaterMode()" title="Theater mode (T)"><i class="fas fa-tv" id="theaterIcon"></i></button>
+                <button class="top-btn" onclick="toggleMiniPlayer()" title="Mini player (I)"><i class="fas fa-compress-alt" id="miniIcon"></i></button>
+                <button class="top-btn" onclick="toggleShortcuts()" title="Atajos (?)"><i class="fas fa-keyboard"></i></button>
+                <button class="top-btn" onclick="togglePiP()" title="Picture in Picture"><i class="fas fa-clone"></i></button>
+                <button class="top-btn" onclick="cerrarReproductor()" title="Cerrar (Esc)"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
 
-  // ✅ PREVIEW DEL LOGO
-  function actualizarPreviewLogo() {
-    const url = document.getElementById('canalLogo').value.trim();
-    const box = document.getElementById('logoPreview');
-    
-    if (!url) {
-      box.innerHTML = '<div class="preview-placeholder"><i class="fas fa-image"></i>Vista previa del logo</div>';
-      box.classList.remove('has-content');
-      return;
-    }
-    
-    box.classList.add('has-content');
-    box.innerHTML = `<img src="${url}" onerror="this.parentElement.innerHTML='<div class=\\'preview-placeholder\\'><i class=\\'fas fa-exclamation-triangle\\'></i>Error al cargar</div>'; this.parentElement.classList.remove('has-content');">`;
-  }
+        <div class="emby-loading" id="embyLoading"></div>
+        <div class="buffer-indicator" id="bufferIndicator">
+            <div class="buffer-spinner"></div>
+            <div class="buffer-text">Cargando stream...</div>
+        </div>
 
-  // ✅ CARGAR CANALES
-  function cargarCanales() {
-    db.collection("canales").onSnapshot((snapshot) => {
-      canalesLocales = [];
-      snapshot.forEach((doc) => {
-        canalesLocales.push({ id: doc.id, ...doc.data() });
-      });
-      renderizarTabla();
-    });
-  }
+        <div class="channel-transition" id="channelTransition">
+            <img class="channel-logo" id="transitionLogo" src="" alt="">
+            <div class="channel-name" id="transitionName">CANAL</div>
+            <div class="channel-category" id="transitionCategory">Categoría</div>
+        </div>
 
-  function renderizarTabla() {
-    const tbody = document.getElementById('tablaCanales');
-    const busqueda = document.getElementById('buscarCanal').value.toLowerCase();
-    
-    let canalesFiltrados = canalesLocales;
-    if (busqueda) {
-      canalesFiltrados = canalesFiltrados.filter(c => 
-        (c.nombre || '').toLowerCase().includes(busqueda) ||
-        (c.categoria || '').toLowerCase().includes(busqueda)
-      );
-    }
-    
-    // Ordenar alfabéticamente
-    canalesFiltrados.sort((a, b) => (a.nombre || '').localeCompare(b.nombre || ''));
-    
-    document.getElementById('totalCanales').textContent = canalesLocales.length;
-    
-    if (canalesFiltrados.length === 0) { 
-      tbody.innerHTML = '<tr><td colspan="6" class="text-center">No hay canales</td></tr>'; 
-      return; 
-    }
-    
-    tbody.innerHTML = '';
-    canalesFiltrados.forEach((canal) => {
-      const tipo = canal.tipo || 'hls';
-      const tipoClass = `tipo-${tipo}`;
-      
-      const logoHTML = canal.logo 
-        ? `<img src="${canal.logo}" class="logo-mini" onerror="this.outerHTML='<div class=\\'logo-placeholder\\'><i class=\\'fas fa-tv\\'></i></div>'">`
-        : `<div class="logo-placeholder"><i class="fas fa-tv"></i></div>`;
-      
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${logoHTML}</td>
-        <td><strong>${canal.nombre || '-'}</strong></td>
-        <td>${canal.categoria || '-'}</td>
-        <td><span class="tipo-badge ${tipoClass}">${tipo.toUpperCase()}</span></td>
-        <td>${canal.visitas || 0}</td>
-        <td>
-          <button class="btn btn-sm btn-primary" onclick="editarCanal('${canal.id}')"><i class="fas fa-edit"></i></button>
-          <button class="btn btn-sm btn-danger" onclick="borrarCanal('${canal.id}')"><i class="fas fa-trash"></i></button>
-        </td>`;
-      tbody.appendChild(tr);
-    });
-  }
+        <div class="quality-float" id="qualityFloat">HD</div>
 
-  function filtrarTabla() { renderizarTabla(); }
+        <div class="shortcuts-overlay" id="shortcutsOverlay">
+            <h3><i class="fas fa-keyboard"></i> Atajos de teclado</h3>
+            <div class="shortcut-row"><span class="shortcut-desc">Play/Pause</span><span class="shortcut-key">Espacio / K</span></div>
+            <div class="shortcut-row"><span class="shortcut-desc">Adelantar 10s</span><span class="shortcut-key">→</span></div>
+            <div class="shortcut-row"><span class="shortcut-desc">Retroceder 10s</span><span class="shortcut-key">←</span></div>
+            <div class="shortcut-row"><span class="shortcut-desc">Subir volumen</span><span class="shortcut-key">↑</span></div>
+            <div class="shortcut-row"><span class="shortcut-desc">Bajar volumen</span><span class="shortcut-key">↓</span></div>
+            <div class="shortcut-row"><span class="shortcut-desc">Pantalla completa</span><span class="shortcut-key">F</span></div>
+            <div class="shortcut-row"><span class="shortcut-desc">Silenciar</span><span class="shortcut-key">M</span></div>
+            <div class="shortcut-row"><span class="shortcut-desc">Theater mode</span><span class="shortcut-key">T</span></div>
+            <div class="shortcut-row"><span class="shortcut-desc">Mini player</span><span class="shortcut-key">I</span></div>
+            <div class="shortcut-row"><span class="shortcut-desc">Atajos</span><span class="shortcut-key">?</span></div>
+            <div class="shortcut-row"><span class="shortcut-desc">Cerrar</span><span class="shortcut-key">Esc</span></div>
+        </div>
 
-  function editarCanal(id) {
-    const canal = canalesLocales.find(c => c.id === id);
-    if (!canal) return;
-    
-    document.getElementById('canalId').value = canal.id;
-    document.getElementById('canalNombre').value = canal.nombre || '';
-    document.getElementById('canalCategoria').value = canal.categoria || 'Otros';
-    document.getElementById('canalUrl').value = canal.url || '';
-    document.getElementById('canalTipo').value = canal.tipo || 'hls';
-    document.getElementById('canalCalidad').value = canal.calidad || 'HD';
-    document.getElementById('canalLogo').value = canal.logo || '';
-    
-    actualizarPreviewLogo();
-    detectarTipo();
-    
-    document.getElementById('formTitle').innerHTML = '✏️ Editar Canal';
-    document.getElementById('btnText').textContent = 'Actualizar';
-    document.getElementById('btnIcon').className = 'fas fa-sync';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+        <div class="toast" id="toast"></div>
 
-  async function guardarCanal() {
-    const id = document.getElementById('canalId').value;
-    const data = {
-      nombre: document.getElementById('canalNombre').value.trim(),
-      categoria: document.getElementById('canalCategoria').value,
-      url: document.getElementById('canalUrl').value.trim(),
-      tipo: document.getElementById('canalTipo').value,
-      calidad: document.getElementById('canalCalidad').value,
-      logo: document.getElementById('canalLogo').value.trim()
-    };
-    
-    if (!data.nombre || !data.url) {
-      return Swal.fire('Error', 'El nombre y la URL son obligatorios', 'error');
-    }
-    
-    try {
-      if (id) {
-        await db.collection("canales").doc(id).update(data);
-        Swal.fire('¡Actualizado!', 'Canal actualizado correctamente', 'success');
-      } else {
-        data.fechaAgregado = new Date();
-        data.visitas = 0;
-        await db.collection("canales").add(data);
-        Swal.fire('¡Éxito!', 'Canal agregado correctamente', 'success');
-      }
-      limpiarForm();
-    } catch (error) {
-      Swal.fire('Error', 'No se pudo guardar: ' + error.message, 'error');
-    }
-  }
+        <video id="embyVideo" class="video-js vjs-theme-emby" controls preload="auto" playsinline>
+            <p class="vjs-no-js">Necesitas habilitar JavaScript.</p>
+        </video>
+    </div>
 
-  function borrarCanal(id) {
-    Swal.fire({ 
-      title: '¿Eliminar canal?', 
-      text: 'Esta acción no se puede deshacer',
-      icon: 'warning', 
-      showCancelButton: true, 
-      confirmButtonText: 'Sí, eliminar',
-      cancelButtonText: 'Cancelar'
-    }).then((r) => {
-      if (r.isConfirmed) {
-        db.collection("canales").doc(id).delete();
-        Swal.fire('Eliminado', 'El canal ha sido eliminado', 'success');
-      }
-    });
-  }
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script>
+        const savedUser = localStorage.getItem('nubaraPlayUser');
+        if (!savedUser) { window.location.href = 'index.html'; } 
+        else { document.getElementById('userInfo').textContent = JSON.parse(savedUser).tipo === 'demo' ? 'DEMO' : 'PREMIUM'; }
 
-  function limpiarForm() {
-    document.getElementById('canalId').value = '';
-    document.getElementById('canalNombre').value = '';
-    document.getElementById('canalCategoria').value = 'Deportes';
-    document.getElementById('canalUrl').value = '';
-    document.getElementById('canalTipo').value = 'hls';
-    document.getElementById('canalCalidad').value = 'HD';
-    document.getElementById('canalLogo').value = '';
-    document.getElementById('formTitle').innerHTML = '➕ Agregar Canal';
-    document.getElementById('btnText').textContent = 'Guardar';
-    document.getElementById('btnIcon').className = 'fas fa-save';
-    document.getElementById('tipoDetectado').textContent = 'Tipo detectado: -';
-    actualizarPreviewLogo();
-  }
+        function cerrarSesion() { localStorage.removeItem('nubaraPlayUser'); window.location.href = 'index.html'; }
 
-  // ✅ EXPORTAR JSON
-  function exportarJSON() {
-    if (canalesLocales.length === 0) {
-      return Swal.fire('Sin datos', 'No hay canales para exportar', 'info');
-    }
-    
-    const dataStr = JSON.stringify(canalesLocales, null, 2);
-    const blob = new Blob([dataStr], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `canales-nubaraplay-${Date.now()}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    
-    Swal.fire('Exportado', `${canalesLocales.length} canales exportados`, 'success');
-  }
+        const firebaseConfig = {
+            apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
+            authDomain: "nubaraplay.firebaseapp.com",
+            projectId: "nubaraplay",
+            storageBucket: "nubaraplay.firebasestorage.app",
+            messagingSenderId: "873822057409",
+            appId: "1:873822057409:web:f854a974f457eedd0c7540"
+        };
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
 
-  // ✅ IMPORTAR JSON
-  function importarJSON(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    
-    const reader = new FileReader();
-    reader.onload = async (e) => {
-      try {
-        const canales = JSON.parse(e.target.result);
+        window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50));
+
+        const iconosCat = { 'Deportes': '⚽', 'Noticias': '📰', 'Entretenimiento': '🎭', 'Musica': '🎵', 'Infantil': '🧸', 'Cine': '🎬', 'Variedades': '🎪', 'HBO': '🎬', 'Series': '📺', 'Documentales': '🌍', 'TV Mexico': '🇲🇽', 'TV Centroamerica': '🌎', 'TV RD': '🇩🇴', 'TV Religiosa': '⛪', 'Adulto': '🔞', 'Otros': '📡' };
         
-        if (!Array.isArray(canales)) {
-          return Swal.fire('Error', 'El archivo no contiene un array válido', 'error');
+        let player = null;
+        let todosLosCanales = [];
+        let categoriaFiltro = 'todas';
+        let ambientAnimFrame = null;
+
+        function startAmbientMode() {
+            const video = document.getElementById('embyVideo');
+            const bg = document.getElementById('ambientBg');
+            const canvas = document.getElementById('ambientCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            bg.classList.add('visible');
+            function draw() {
+                if (video.readyState >= 2 && !video.paused) ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                ambientAnimFrame = requestAnimationFrame(draw);
+            }
+            draw();
         }
-        
-        const result = await Swal.fire({
-          title: `¿Importar ${canales.length} canales?`,
-          text: 'Se agregarán a tu base de datos',
-          icon: 'question',
-          showCancelButton: true,
-          confirmButtonText: 'Sí, importar',
-          cancelButtonText: 'Cancelar'
+
+        function stopAmbientMode() {
+            document.getElementById('ambientBg').classList.remove('visible');
+            if (ambientAnimFrame) cancelAnimationFrame(ambientAnimFrame);
+        }
+
+        function toggleTheaterMode() {
+            const p = document.getElementById('embyPlayer');
+            const icon = document.getElementById('theaterIcon');
+            p.classList.toggle('theater-mode');
+            if (p.classList.contains('theater-mode')) {
+                icon.className = 'fas fa-compress';
+                startAmbientMode();
+                showToast('🎭 Theater mode activado');
+            } else {
+                icon.className = 'fas fa-tv';
+                stopAmbientMode();
+                showToast('Theater mode desactivado');
+            }
+        }
+
+        function toggleMiniPlayer() {
+            const p = document.getElementById('embyPlayer');
+            const icon = document.getElementById('miniIcon');
+            p.classList.toggle('mini-mode');
+            if (p.classList.contains('mini-mode')) {
+                icon.className = 'fas fa-expand-alt';
+                stopAmbientMode();
+                showToast('📺 Mini player - Arrástralo');
+            } else {
+                icon.className = 'fas fa-compress-alt';
+                showToast('Mini player desactivado');
+            }
+        }
+
+        (function() {
+            let isDragging = false, startX, startY, initialX, initialY;
+            document.addEventListener('mousedown', (e) => {
+                const p = document.getElementById('embyPlayer');
+                if (p.classList.contains('mini-mode') && e.target.closest('#embyPlayer') && !e.target.closest('.top-btn, .emby-back-btn, .video-js')) {
+                    isDragging = true;
+                    startX = e.clientX; startY = e.clientY;
+                    const rect = p.getBoundingClientRect();
+                    initialX = rect.left; initialY = rect.top;
+                    p.style.transition = 'none';
+                    e.preventDefault();
+                }
+            });
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const p = document.getElementById('embyPlayer');
+                p.style.left = (initialX + e.clientX - startX) + 'px';
+                p.style.top = (initialY + e.clientY - startY) + 'px';
+                p.style.right = 'auto';
+                p.style.bottom = 'auto';
+            });
+            document.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    document.getElementById('embyPlayer').style.transition = '';
+                }
+            });
+        })();
+
+        function toggleShortcuts() {
+            const overlay = document.getElementById('shortcutsOverlay');
+            overlay.classList.toggle('visible');
+            if (overlay.classList.contains('visible')) setTimeout(() => overlay.classList.remove('visible'), 5000);
+        }
+
+        function showChannelTransition(canal) {
+            const transition = document.getElementById('channelTransition');
+            document.getElementById('transitionLogo').src = canal.logo || 'https://via.placeholder.com/200x120/181818/808080?text=TV';
+            document.getElementById('transitionName').textContent = canal.nombre;
+            document.getElementById('transitionCategory').textContent = canal.categoria || 'TV en Vivo';
+            transition.classList.add('visible');
+            setTimeout(() => transition.classList.remove('visible'), 1500);
+        }
+
+        function showQualityBadge(quality) {
+            const badge = document.getElementById('qualityFloat');
+            badge.textContent = quality;
+            badge.classList.add('visible');
+            setTimeout(() => badge.classList.remove('visible'), 2500);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('visible');
+            setTimeout(() => toast.classList.remove('visible'), 2000);
+        }
+
+        function esYouTube(url) {
+            const lower = url.toLowerCase();
+            return lower.includes('youtube.com') || lower.includes('youtu.be') || lower.includes('youtube-nocookie.com');
+        }
+
+        function construirYouTubeUrl(url) {
+            if (url.includes('/embed/')) return url;
+            const channelMatch = url.match(/channel=([a-zA-Z0-9_-]+)/);
+            if (channelMatch) return `https://www.youtube.com/embed/live_stream?channel=${channelMatch[1]}`;
+            const videoMatch = url.match(/(?:v=|youtu\.be\/|\/shorts\/|\/live\/)([a-zA-Z0-9_-]{11})/);
+            if (videoMatch) return `https://www.youtube.com/embed/${videoMatch[1]}?autoplay=1`;
+            if (/^[a-zA-Z0-9_-]{11}$/.test(url.trim())) return `https://www.youtube.com/embed/${url.trim()}?autoplay=1`;
+            if (/^UC[a-zA-Z0-9_-]{22}$/.test(url.trim())) return `https://www.youtube.com/embed/live_stream?channel=${url.trim()}`;
+            return url;
+        }
+
+        function detectarTipoStream(url) {
+            const lower = url.toLowerCase();
+            if (lower.includes('.m3u8')) return 'hls';
+            if (lower.includes('.mpd') || lower.includes('dash')) return 'dash';
+            if (lower.includes('.mp4')) return 'mp4';
+            if (lower.includes('.webm')) return 'webm';
+            if (lower.includes('.ogg') || lower.includes('.ogv')) return 'ogg';
+            return 'hls';
+        }
+
+        function reproducirDirecto(streamUrl) {
+            const loading = document.getElementById('embyLoading');
+            const buffer = document.getElementById('bufferIndicator');
+            const tipo = detectarTipoStream(streamUrl);
+            
+            console.log('🎬 Reproduciendo:', streamUrl, '| Tipo:', tipo);
+            
+            let mimeType = 'application/x-mpegURL';
+            if (tipo === 'dash') mimeType = 'application/dash+xml';
+            else if (tipo === 'mp4') mimeType = 'video/mp4';
+            else if (tipo === 'webm') mimeType = 'video/webm';
+            else if (tipo === 'ogg') mimeType = 'video/ogg';
+            
+            player.src({ src: streamUrl, type: mimeType });
+            
+            player.ready(() => {
+                player.play().catch(e => {
+                    console.log('⚠️ Autoplay bloqueado:', e);
+                    showToast('👆 Presiona play para iniciar');
+                });
+            });
+            
+            player.on('loadedmetadata', () => { console.log('✅ Metadata cargada'); loading.classList.remove('visible'); });
+            player.on('error', () => {
+                console.error('❌ Error:', player.error());
+                loading.classList.remove('visible');
+                const error = player.error();
+                if (error) {
+                    const msgs = { 1: '⏳ Video abortado', 2: '🌐 Error de red', 3: '🎬 Error al decodificar', 4: '❌ Formato no soportado' };
+                    showToast(msgs[error.code] || '❌ Error al cargar');
+                }
+            });
+            player.on('waiting', () => buffer.classList.add('visible'));
+            player.on('playing', () => { buffer.classList.remove('visible'); loading.classList.remove('visible'); });
+            player.on('canplay', () => loading.classList.remove('visible'));
+        }
+
+        function initPlayer() {
+            player = videojs('embyVideo', {
+                controls: true,
+                autoplay: true,
+                preload: 'auto',
+                fluid: false,
+                width: '100%',
+                height: '100vh',
+                playbackRates: [0.5, 1, 1.25, 1.5, 2],
+                html5: { vhs: { overrideNative: true, limitRenditionByPlayerDimensions: true, useDevicePixelRatio: true } }
+            });
+        }
+
+        function abrirReproductor(canal) {
+            const embyPlayer = document.getElementById('embyPlayer');
+            const loading = document.getElementById('embyLoading');
+            const buffer = document.getElementById('bufferIndicator');
+            
+            document.getElementById('embyTitle').textContent = canal.nombre;
+            embyPlayer.classList.add('activo');
+            document.body.style.overflow = 'hidden';
+            loading.classList.add('visible');
+            buffer.classList.remove('visible');
+            
+            showChannelTransition(canal);
+            if (!player) initPlayer();
+            
+            const url = canal.url;
+            const urlLower = url.toLowerCase();
+            
+            const esYT = esYouTube(url);
+            const esEmbed = canal.tipo === 'iframe' || urlLower.includes('.php') || urlLower.includes('embed') || urlLower.includes('dailymotion') || urlLower.includes('vimeo') || urlLower.includes('twitch');
+            
+            if (esYT) {
+                loading.classList.remove('visible');
+                player.pause();
+                document.getElementById('embyVideo').style.display = 'none';
+                let iframe = document.getElementById('embyIframe');
+                if (!iframe) {
+                    iframe = document.createElement('iframe');
+                    iframe.id = 'embyIframe';
+                    iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100vh;border:none;z-index:1;';
+                    iframe.allowFullscreen = true;
+                    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+                    embyPlayer.appendChild(iframe);
+                }
+                iframe.src = construirYouTubeUrl(url);
+                iframe.style.display = 'block';
+            } else if (esEmbed) {
+                loading.classList.remove('visible');
+                player.pause();
+                document.getElementById('embyVideo').style.display = 'none';
+                let iframe = document.getElementById('embyIframe');
+                if (!iframe) {
+                    iframe = document.createElement('iframe');
+                    iframe.id = 'embyIframe';
+                    iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100vh;border:none;z-index:1;';
+                    iframe.allowFullscreen = true;
+                    iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+                    embyPlayer.appendChild(iframe);
+                }
+                iframe.src = url;
+                iframe.style.display = 'block';
+            } else {
+                document.getElementById('embyVideo').style.display = 'block';
+                const existingIframe = document.getElementById('embyIframe');
+                if (existingIframe) existingIframe.style.display = 'none';
+                reproducirDirecto(url);
+            }
+            
+            if (canal.id) {
+                db.collection("canales").doc(canal.id).update({ visitas: (canal.visitas || 0) + 1 }).catch(() => {});
+                const historial = JSON.parse(localStorage.getItem('nubaraPlayHistorial') || '[]');
+                const index = historial.findIndex(h => h.id === canal.id);
+                if (index > -1) historial.splice(index, 1);
+                historial.unshift({ id: canal.id, nombre: canal.nombre, fecha: new Date() });
+                localStorage.setItem('nubaraPlayHistorial', JSON.stringify(historial.slice(0, 20)));
+            }
+        }
+
+        function cerrarReproductor() {
+            const embyPlayer = document.getElementById('embyPlayer');
+            embyPlayer.classList.remove('activo', 'mini-mode', 'theater-mode');
+            document.body.style.overflow = 'auto';
+            stopAmbientMode();
+            if (player) player.pause();
+            const iframe = document.getElementById('embyIframe');
+            if (iframe) iframe.src = '';
+            if (document.fullscreenElement) document.exitFullscreen();
+            document.getElementById('theaterIcon').className = 'fas fa-tv';
+            document.getElementById('miniIcon').className = 'fas fa-compress-alt';
+        }
+
+        function togglePiP() {
+            const video = document.getElementById('embyVideo');
+            if (document.pictureInPictureElement) document.exitPictureInPicture();
+            else if (document.pictureInPictureEnabled) video.requestPictureInPicture();
+        }
+
+        function saltarTiempo(segundos) {
+            if (player) {
+                const t = player.currentTime();
+                if (!isNaN(t)) player.currentTime(t + segundos);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('embyPlayer').classList.contains('activo')) return;
+            switch(e.key) {
+                case ' ': case 'k': case 'K': e.preventDefault(); if (player) player.paused() ? player.play() : player.pause(); break;
+                case 'ArrowLeft': e.preventDefault(); saltarTiempo(-10); showToast('⏪ -10s'); break;
+                case 'ArrowRight': e.preventDefault(); saltarTiempo(10); showToast('⏩ +10s'); break;
+                case 'ArrowUp': e.preventDefault(); if (player) player.volume(Math.min(1, player.volume() + 0.1)); showToast('🔊 ' + Math.round((player?.volume() || 0) * 100) + '%'); break;
+                case 'ArrowDown': e.preventDefault(); if (player) player.volume(Math.max(0, player.volume() - 0.1)); showToast('🔉 ' + Math.round((player?.volume() || 0) * 100) + '%'); break;
+                case 'f': case 'F': if (player) player.isFullscreen() ? player.exitFullscreen() : player.requestFullscreen(); break;
+                case 'm': case 'M': if (player) { player.muted(!player.muted()); showToast(player.muted() ? '🔇 Mute' : '🔊 Unmute'); } break;
+                case 't': case 'T': toggleTheaterMode(); break;
+                case 'i': case 'I': toggleMiniPlayer(); break;
+                case '?': toggleShortcuts(); break;
+                case 'Escape':
+                    const shortcuts = document.getElementById('shortcutsOverlay');
+                    if (shortcuts.classList.contains('visible')) shortcuts.classList.remove('visible');
+                    else if (document.getElementById('embyPlayer').classList.contains('mini-mode')) toggleMiniPlayer();
+                    else if (document.getElementById('embyPlayer').classList.contains('theater-mode')) toggleTheaterMode();
+                    else cerrarReproductor();
+                    break;
+            }
         });
-        
-        if (!result.isConfirmed) return;
-        
-        let importados = 0;
-        for (const canal of canales) {
-          if (canal.nombre && canal.url) {
-            canal.fechaAgregado = canal.fechaAgregado || new Date();
-            canal.visitas = canal.visitas || 0;
-            await db.collection("canales").add(canal);
-            importados++;
-          }
-        }
-        
-        Swal.fire('¡Importado!', `${importados} canales agregados`, 'success');
-      } catch (error) {
-        Swal.fire('Error', 'Archivo JSON inválido: ' + error.message, 'error');
-      }
-    };
-    reader.readAsText(file);
-  }
 
-  // Inicializar
-  cargarCanales();
-</script>
+        function esCanalNuevo(canal) {
+            if (!canal.fechaAgregado) return false;
+            const fecha = canal.fechaAgregado.toDate ? canal.fechaAgregado.toDate() : new Date(canal.fechaAgregado);
+            const diasDiferencia = (new Date() - fecha) / (1000 * 60 * 60 * 24);
+            return diasDiferencia <= 7;
+        }
+
+        db.collection("canales").onSnapshot((snapshot) => {
+            todosLosCanales = [];
+            snapshot.forEach((doc) => {
+                const canal = doc.data();
+                if (canal.categoria === 'Peliculas') return;
+                todosLosCanales.push({ id: doc.id, ...canal });
+            });
+            renderizarFiltros();
+            renderizarFavoritos();
+            renderizarHistorial();
+            renderizarCategorias();
+        });
+
+        function renderizarFiltros() {
+            const categorias = [...new Set(todosLosCanales.map(c => c.categoria || 'General'))].sort();
+            const container = document.getElementById('filtrosContainer');
+            container.innerHTML = '<button class="filtro-chip ' + (categoriaFiltro === 'todas' ? 'active' : '') + '" data-categoria="todas">📺 Todos</button>';
+            categorias.forEach(cat => {
+                const icono = iconosCat[cat] || '📡';
+                container.innerHTML += `<button class="filtro-chip ${categoriaFiltro === cat ? 'active' : ''}" data-categoria="${cat}">${icono} ${cat}</button>`;
+            });
+            container.querySelectorAll('.filtro-chip').forEach(btn => {
+                btn.onclick = function() {
+                    categoriaFiltro = this.dataset.categoria;
+                    renderizarFiltros();
+                    renderizarCategorias();
+                };
+            });
+        }
+
+        document.getElementById('buscadorInput').addEventListener('input', renderizarCategorias);
+
+        function renderizarFavoritos() {
+            const favoritos = JSON.parse(localStorage.getItem('nubaraPlayFavoritos') || '[]');
+            const section = document.getElementById('favoritosSection');
+            const container = document.getElementById('favoritosContainer');
+            if (favoritos.length === 0) { section.style.display = 'none'; return; }
+            const canalesFavoritos = todosLosCanales.filter(c => favoritos.includes(c.id));
+            if (canalesFavoritos.length === 0) { section.style.display = 'none'; return; }
+            section.style.display = 'block';
+            container.innerHTML = '';
+            canalesFavoritos.forEach(canal => {
+                const card = document.createElement('div');
+                card.className = 'favorito-card';
+                card.innerHTML = `<div class="favorito-star">★</div><div class="favorito-img"><img src="${canal.logo}" alt="${canal.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x120/181818/808080?text=TV'"></div><div class="favorito-name">${canal.nombre}</div>`;
+                card.onclick = () => abrirReproductor(canal);
+                container.appendChild(card);
+            });
+        }
+
+        function renderizarHistorial() {
+            const historial = JSON.parse(localStorage.getItem('nubaraPlayHistorial') || '[]');
+            const section = document.getElementById('historialSection');
+            const container = document.getElementById('historialContainer');
+            if (historial.length === 0) { section.style.display = 'none'; return; }
+            section.style.display = 'block';
+            container.innerHTML = '';
+            historial.slice(0, 10).forEach(item => {
+                const canal = todosLosCanales.find(c => c.id === item.id);
+                if (!canal) return;
+                const card = document.createElement('div');
+                card.className = 'historial-card';
+                const tiempo = getTiempoTranscurrido(item.fecha);
+                card.innerHTML = `<div class="historial-time">${tiempo}</div><div class="historial-img"><img src="${canal.logo}" alt="${canal.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x120/181818/808080?text=TV'"></div><div class="historial-name">${canal.nombre}</div>`;
+                card.onclick = () => abrirReproductor(canal);
+                container.appendChild(card);
+            });
+        }
+
+        function getTiempoTranscurrido(fecha) {
+            if (!fecha) return 'Reciente';
+            const diff = Math.floor((new Date() - new Date(fecha)) / 1000);
+            if (diff < 60) return 'Ahora';
+            if (diff < 3600) return `Hace ${Math.floor(diff/60)}m`;
+            if (diff < 86400) return `Hace ${Math.floor(diff/3600)}h`;
+            return `Hace ${Math.floor(diff/86400)}d`;
+        }
+
+        function renderizarCategorias() {
+            const container = document.getElementById('categoriasContainer');
+            const busqueda = document.getElementById('buscadorInput').value.toLowerCase();
+            let canalesFiltrados = todosLosCanales;
+            if (categoriaFiltro !== 'todas') canalesFiltrados = canalesFiltrados.filter(c => c.categoria === categoriaFiltro);
+            if (busqueda) canalesFiltrados = canalesFiltrados.filter(c => c.nombre.toLowerCase().includes(busqueda) || (c.categoria || '').toLowerCase().includes(busqueda));
+            if (canalesFiltrados.length === 0) { container.innerHTML = '<div class="no-results">No se encontraron canales</div>'; return; }
+            
+            const categoriasMap = {};
+            canalesFiltrados.forEach(canal => {
+                const cat = canal.categoria || 'General';
+                if (!categoriasMap[cat]) categoriasMap[cat] = [];
+                categoriasMap[cat].push(canal);
+            });
+            
+            container.innerHTML = '';
+            
+            Object.keys(categoriasMap).sort().forEach(categoria => {
+                const canales = categoriasMap[categoria];
+                canales.sort((a, b) => (a.nombre || '').toLowerCase().localeCompare((b.nombre || '').toLowerCase(), 'es', { sensitivity: 'base' }));
+                
+                const icono = iconosCat[categoria] || '📡';
+                const section = document.createElement('div');
+                section.className = 'categoria-section';
+                section.innerHTML = `<div class="categoria-header"><span class="categoria-icon">${icono}</span><h2 class="categoria-title">${categoria}</h2><span class="categoria-count">${canales.length} canales</span></div><div class="grid-canales"></div>`;
+                container.appendChild(section);
+                const grid = section.querySelector('.grid-canales');
+                
+                canales.forEach(canal => {
+                    const favoritos = JSON.parse(localStorage.getItem('nubaraPlayFavoritos') || '[]');
+                    const esFav = favoritos.includes(canal.id);
+                    const esEnVivo = (categoria === 'Deportes' || categoria === 'Noticias');
+                    const esNuevo = esCanalNuevo(canal);
+                    const calidad = canal.calidad || 'HD';
+                    
+                    const liveHTML = esEnVivo ? '<div class="live-indicator">EN VIVO</div>' : '';
+                    const nuevoHTML = esNuevo ? '<div class="nuevo-badge">NUEVO</div>' : '';
+                    
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `<div class="card-img-container">${liveHTML}${nuevoHTML}<div class="quality-badge">${calidad}</div><img src="${canal.logo}" alt="${canal.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x120/181818/808080?text=TV'"></div><button class="fav-btn ${esFav ? 'active' : ''}" onclick="toggleFavorito('${canal.id}', event)">${esFav ? '★' : '☆'}</button>`;
+                    card.onclick = function(e) { if (!e.target.classList.contains('fav-btn')) abrirReproductor(canal); };
+                    grid.appendChild(card);
+                });
+            });
+        }
+
+        function toggleFavorito(id, event) {
+            event.stopPropagation();
+            let favoritos = JSON.parse(localStorage.getItem('nubaraPlayFavoritos') || '[]');
+            const index = favoritos.indexOf(id);
+            if (index > -1) favoritos.splice(index, 1); else favoritos.push(id);
+            localStorage.setItem('nubaraPlayFavoritos', JSON.stringify(favoritos));
+            renderizarFavoritos();
+            renderizarCategorias();
+        }
+    </script>
 </body>
 </html>
