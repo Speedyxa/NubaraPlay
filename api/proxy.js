@@ -1,8 +1,7 @@
-// 🔐 PROXY SEGURO - Vercel Functions
 import crypto from 'crypto';
 
 const SECRET_KEY = process.env.SECRET_KEY || 'nubaraplay-2026-secret-key-change-this';
-const TOKEN_EXPIRY = 5 * 60 * 1000; // 5 minutos
+const TOKEN_EXPIRY = 5 * 60 * 1000;
 
 const DOMINIOS_AUTORIZADOS = [
   'nubaraplay.vercel.app',
@@ -19,13 +18,11 @@ export default function handler(req, res) {
     return res.status(400).json({ error: 'Falta ?url=' });
   }
 
-  // ✅ VALIDAR TOKEN
   if (!token || !validarToken(targetUrl, token)) {
     console.log(`🚫 Token inválido desde: ${req.headers.referer || 'desconocido'}`);
     return res.status(403).json({ error: 'Token inválido o expirado' });
   }
 
-  // ✅ VALIDAR REFERER
   const referer = req.headers.referer || '';
   const esValido = DOMINIOS_AUTORIZADOS.some(d => referer.includes(d));
   
@@ -34,7 +31,6 @@ export default function handler(req, res) {
     return res.status(403).json({ error: 'Origen no autorizado' });
   }
 
-  // ✅ HACER PROXY
   fetch(targetUrl, {
     headers: {
       'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
@@ -67,7 +63,6 @@ export default function handler(req, res) {
           else if (t.startsWith('/')) abs = baseUrl.origin + t;
           else abs = baseUrl.origin + baseUrl.pathname.replace(/[^/]*$/, '') + t;
 
-          // ✅ Token para URLs internas
           const timestamp = Date.now();
           const data = `${abs}|${timestamp}`;
           const signature = crypto.createHmac('sha256', SECRET_KEY).update(data).digest('hex');
