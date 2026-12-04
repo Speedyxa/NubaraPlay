@@ -3,84 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agenda Deportiva - NubaraPlay Admin</title>
+  <title>Gestión de Agenda Deportiva - NubaraPlay Admin</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
   <style>
-    /* Preview de imagen */
-    .img-preview-container {
-      width: 100%;
-      height: 140px;
-      border-radius: 8px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #1a1a2e, #16213e);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px dashed #6c757d;
-      margin-top: 8px;
-      position: relative;
+    :root {
+      --sidebar-bg: #1a1a2e; --sidebar-text: #c2c7d0; --sidebar-hover: #16213e;
+      --sidebar-active: #0f3460; --main-bg: #0a0a0a; --card-bg: #1a1a1a;
+      --card-header-bg: #161616; --text-primary: #ffffff; --text-muted: #8a8a8a;
+      --border-color: #2a2a2a; --input-bg: #1f1f1f; --input-border: #333;
+      --table-stripe: #1e1e1e; --table-hover: #252525;
     }
-    .img-preview-container.has-image {
-      border-style: solid;
-      border-color: #28a745;
+    [data-theme="light"] {
+      --sidebar-bg: #343a40; --sidebar-text: #c2c7d0; --sidebar-hover: #494e53;
+      --sidebar-active: #007bff; --main-bg: #f4f6f9; --card-bg: #ffffff;
+      --card-header-bg: #f8f9fa; --text-primary: #212529; --text-muted: #6c757d;
+      --border-color: #dee2e6; --input-bg: #ffffff; --input-border: #ced4da;
+      --table-stripe: #f8f9fa; --table-hover: #e9ecef;
     }
-    .img-preview-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .img-preview-placeholder {
-      color: #6c757d;
-      text-align: center;
-      font-size: 13px;
-    }
-    .img-preview-placeholder i {
-      font-size: 32px;
-      display: block;
-      margin-bottom: 5px;
-    }
-    .btn-buscar-img {
-      margin-top: 5px;
-      font-size: 12px;
-    }
-    .poster-mini {
-      width: 60px;
-      height: 35px;
-      object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid #495057;
-    }
-    .poster-mini-placeholder {
-      width: 60px;
-      height: 35px;
-      background: #343a40;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #6c757d;
-      font-size: 11px;
-    }
-    .canal-logo-mini {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
-      border-radius: 3px;
-      background: #fff;
-      padding: 2px;
-      margin-right: 6px;
-      vertical-align: middle;
-    }
+    body { background: var(--main-bg); color: var(--text-primary); transition: background 0.3s; }
+    .main-sidebar { background: var(--sidebar-bg) !important; }
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link { color: var(--sidebar-text); }
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover { background: var(--sidebar-hover); }
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active { background: var(--sidebar-active); color: #fff; }
+    .card { background: var(--card-bg); border-color: var(--border-color); color: var(--text-primary); }
+    .card-header { background: var(--card-header-bg); border-color: var(--border-color); color: var(--text-primary); }
+    .form-control, .custom-select { background: var(--input-bg); border-color: var(--input-border); color: var(--text-primary); }
+    .form-control:focus { background: var(--input-bg); color: var(--text-primary); }
+    .form-control::placeholder { color: var(--text-muted); }
+    .table { color: var(--text-primary); }
+    .table-striped tbody tr:nth-of-type(odd) { background: var(--table-stripe); }
+    .table-hover tbody tr:hover { background: var(--table-hover); }
+    .content-header h1 { color: var(--text-primary); }
+    .navbar-brand { color: var(--text-primary) !important; }
+    .main-header { background: var(--card-bg); border-bottom: 1px solid var(--border-color); }
+    .content-wrapper { background: var(--main-bg); }
+    .text-muted { color: var(--text-muted) !important; }
+
+    .theme-toggle { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.3s; }
+    .theme-toggle:hover { background: var(--sidebar-hover); transform: rotate(180deg); }
+
+    .estado-conexion { padding: 10px 15px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; font-weight: 600; }
+    .estado-ok { background: rgba(82, 181, 75, 0.15); border: 1px solid #52b54b; color: #52b54b; }
+    .estado-error { background: rgba(229, 9, 20, 0.15); border: 1px solid #e50914; color: #ff6b7a; }
+    .estado-cargando { background: rgba(255, 193, 7, 0.15); border: 1px solid #ffc107; color: #ffc107; }
+
+    .badge-en-vivo { background: #e50914; color: #fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; animation: pulse 1.5s infinite; }
+    .badge-proximo { background: #ffc107; color: #000; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+    .badge-finalizado { background: #6c757d; color: #fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .poster-mini { width: 40px; height: 60px; object-fit: cover; border-radius: 4px; background: var(--card-header-bg); }
   </style>
 </head>
-<body class="hold-transition sidebar-mini layout-fixed">
+<body class="hold-transition sidebar-mini layout-fixed" data-theme="dark">
 <div class="wrapper">
   <nav class="main-header navbar navbar-expand navbar-white navbar-light">
-    <a href="#" class="navbar-brand"><span class="brand-text font-weight-bold">📺 NubaraPlay</span></a>
-    <ul class="navbar-nav">
+    <a href="#" class="navbar-brand"><i class="fas fa-tv mr-2"></i><span class="brand-text font-weight-bold">NubaraPlay</span></a>
+    <ul class="navbar-nav ml-auto">
       <li class="nav-item"><a class="nav-link" href="index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Web</a></li>
+      <li class="nav-item"><button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-sun" id="themeIcon"></i></button></li>
       <li class="nav-item"><a class="nav-link" href="#" onclick="cerrarSesionAdmin()"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
     </ul>
   </nav>
@@ -105,42 +88,42 @@
     <div class="content-header">
       <div class="container-fluid">
         <h1 class="m-0">📅 Gestión de Agenda Deportiva</h1>
+        <p class="text-muted mt-1">Programa eventos y partidos en vivo</p>
       </div>
     </div>
 
     <section class="content">
       <div class="container-fluid">
+
+        <div class="estado-conexion estado-cargando" id="estadoConexion">
+          <i class="fas fa-spinner fa-spin"></i> Conectando a Firebase...
+        </div>
+
         <div class="row">
           <!-- Formulario -->
-          <div class="col-md-4">
+          <div class="col-md-5">
             <div class="card card-danger">
               <div class="card-header"><h3 class="card-title" id="formTitle">➕ Agregar Evento</h3></div>
               <div class="card-body">
                 <input type="hidden" id="eventoId">
-                
+
                 <div class="form-group">
-                  <label><i class="fas fa-calendar-day"></i> Día</label>
-                  <select id="eventoDia" class="form-control">
+                  <label><i class="fas fa-calendar-day"></i> Día *</label>
+                  <select id="eventoDia" class="form-control custom-select">
                     <option value="HOY">HOY</option>
                     <option value="MAÑANA">MAÑANA</option>
-                    <option value="LUNES">LUNES</option>
-                    <option value="MARTES">MARTES</option>
-                    <option value="MIÉRCOLES">MIÉRCOLES</option>
-                    <option value="JUEVES">JUEVES</option>
-                    <option value="VIERNES">VIERNES</option>
-                    <option value="SÁBADO">SÁBADO</option>
-                    <option value="DOMINGO">DOMINGO</option>
+                    <option value="AYER">AYER</option>
                   </select>
                 </div>
 
                 <div class="row">
-                  <div class="col-md-6">
+                  <div class="col-6">
                     <div class="form-group">
-                      <label><i class="fas fa-play"></i> Hora Inicio</label>
-                      <input type="time" id="eventoHoraInicio" class="form-control">
+                      <label><i class="fas fa-play"></i> Hora Inicio *</label>
+                      <input type="time" id="eventoHoraInicio" class="form-control" required>
                     </div>
                   </div>
-                  <div class="col-md-6">
+                  <div class="col-6">
                     <div class="form-group">
                       <label><i class="fas fa-stop"></i> Hora Fin</label>
                       <input type="time" id="eventoHoraFin" class="form-control">
@@ -153,34 +136,27 @@
                   <input type="text" id="eventoNombre" class="form-control" placeholder="Ej: Real Madrid vs Barcelona">
                 </div>
 
-                <!-- ✅ NUEVO: Selector de canal desde Firebase -->
                 <div class="form-group">
                   <label><i class="fas fa-tv"></i> Canal *</label>
-                  <select id="eventoCanal" class="form-control">
+                  <select id="eventoCanal" class="form-control custom-select">
                     <option value="">-- Selecciona un canal --</option>
                   </select>
-                  <small class="text-muted">Los canales se cargan desde tu base de datos</small>
+                  <small class="form-hint">Los canales se cargan desde tu base de datos</small>
                 </div>
 
                 <div class="form-group">
-                  <label><i class="fas fa-link"></i> URL del Stream *</label>
-                  <input type="text" id="eventoUrl" class="form-control" placeholder="https://streaming.onnethn.com/...">
+                  <label><i class="fas fa-link"></i> URL del Stream</label>
+                  <input type="text" id="eventoUrl" class="form-control" placeholder="https://...">
                 </div>
 
-                <!-- ✅ NUEVO: Campo de imagen con preview -->
                 <div class="form-group">
-                  <label><i class="fas fa-image"></i> Imagen / Poster del Evento</label>
-                  <input type="text" id="eventoImagen" class="form-control" placeholder="URL de la imagen (1920x1080 recomendado)" oninput="actualizarPreview()">
-                  <small class="text-muted">Se usará como fondo en el carrusel del index</small>
-                  <button type="button" class="btn btn-outline-info btn-sm btn-buscar-img" onclick="buscarImagen()">
-                    <i class="fas fa-search"></i> Buscar imagen en Google
-                  </button>
-                  <div class="img-preview-container" id="imgPreviewContainer">
-                    <div class="img-preview-placeholder">
-                      <i class="fas fa-image"></i>
-                      Vista previa de la imagen
-                    </div>
-                  </div>
+                  <label><i class="fas fa-image"></i> URL del Poster (opcional)</label>
+                  <input type="text" id="eventoPoster" class="form-control" placeholder="https://...poster.jpg">
+                </div>
+
+                <div class="form-group">
+                  <label><i class="fas fa-tag"></i> Liga / Competencia</label>
+                  <input type="text" id="eventoLiga" class="form-control" placeholder="Ej: Premier League, NBA, Champions">
                 </div>
 
                 <button onclick="guardarEvento()" class="btn btn-success btn-block">
@@ -194,12 +170,17 @@
           </div>
 
           <!-- Tabla -->
-          <div class="col-md-8">
+          <div class="col-md-7">
             <div class="card card-primary">
-              <div class="card-header"><h3 class="card-title">Eventos Programados (Ordenados por Hora)</h3></div>
+              <div class="card-header">
+                <h3 class="card-title">Eventos Programados (<span id="totalEventos">0</span>)</h3>
+                <div class="card-tools">
+                  <input type="text" id="buscarEvento" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px;" oninput="filtrarTabla()">
+                </div>
+              </div>
               <div class="card-body">
                 <div class="table-responsive">
-                  <table class="table table-striped table-hover">
+                  <table class="table table-striped table-hover table-sm">
                     <thead>
                       <tr>
                         <th>Poster</th>
@@ -208,10 +189,10 @@
                         <th>Evento</th>
                         <th>Canal</th>
                         <th>Estado</th>
-                        <th style="width: 100px">Acciones</th>
+                        <th style="width:100px">Acciones</th>
                       </tr>
                     </thead>
-                    <tbody id="tablaAgenda">
+                    <tbody id="tablaEventos">
                       <tr><td colspan="7" class="text-center">Cargando...</td></tr>
                     </tbody>
                   </table>
@@ -231,177 +212,216 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-<script src="config.js"></script>
 
 <script>
-  verificarAdmin();
+  // =====================================================
+  // 🔥 FIREBASE INLINE (sin config.js)
+  // =====================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
+    authDomain: "nubaraplay.firebaseapp.com",
+    projectId: "nubaraplay",
+    storageBucket: "nubaraplay.firebasestorage.app",
+    messagingSenderId: "873822057409",
+    appId: "1:873822057409:web:f854a974f457eedd0c7540"
+  };
+
+  let db = null;
   let eventosLocales = [];
   let canalesLocales = [];
 
+  const admin = localStorage.getItem('nubaraPlayAdmin');
+  if (!admin || admin === 'null' || admin === 'false') {
+    window.location.href = 'login.html';
+  }
+
   function cerrarSesionAdmin() { localStorage.removeItem('nubaraPlayAdmin'); window.location.href = 'login.html'; }
 
-  // ✅ Cargar canales para el selector
-  function cargarCanales() {
-    db.collection("canales").onSnapshot((snapshot) => {
+  try {
+    if (typeof firebase === 'undefined') throw new Error('Firebase SDK no cargó');
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    document.getElementById('estadoConexion').className = 'estado-conexion estado-ok';
+    document.getElementById('estadoConexion').innerHTML = '<i class="fas fa-check-circle"></i> Conectado - Cargando datos...';
+  } catch (e) {
+    document.getElementById('estadoConexion').className = 'estado-conexion estado-error';
+    document.getElementById('estadoConexion').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error: ' + e.message;
+  }
+
+  function toggleTheme() {
+    const body = document.body;
+    const icon = document.getElementById('themeIcon');
+    const current = body.getAttribute('data-theme');
+    const nuevo = current === 'dark' ? 'light' : 'dark';
+    body.setAttribute('data-theme', nuevo);
+    localStorage.setItem('nubaraPlayAdminTheme', nuevo);
+    icon.className = nuevo === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  }
+  (function() {
+    const saved = localStorage.getItem('nubaraPlayAdminTheme') || 'dark';
+    document.body.setAttribute('data-theme', saved);
+    document.getElementById('themeIcon').className = saved === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  })();
+
+  // 📥 CARGAR CANALES (para el select)
+  async function cargarCanales() {
+    if (!db) return;
+    try {
+      const snap = await db.collection("canales").get();
       canalesLocales = [];
-      const select = document.getElementById('eventoCanal');
-      select.innerHTML = '<option value="">-- Selecciona un canal --</option>';
-      
-      snapshot.forEach((doc) => {
-        const canal = { id: doc.id, ...doc.data() };
-        canalesLocales.push(canal);
-      });
-      
-      // Ordenar alfabéticamente
+      snap.forEach(doc => canalesLocales.push({ id: doc.id, ...doc.data() }));
       canalesLocales.sort((a, b) => (a.nombre || '').localeCompare(b.nombre || ''));
       
-      canalesLocales.forEach(canal => {
-        const opt = document.createElement('option');
-        opt.value = canal.nombre;
-        opt.textContent = canal.nombre;
-        if (canal.categoria) opt.textContent += ` (${canal.categoria})`;
-        select.appendChild(opt);
+      const select = document.getElementById('eventoCanal');
+      select.innerHTML = '<option value="">-- Selecciona un canal --</option>';
+      canalesLocales.forEach(c => {
+        select.innerHTML += `<option value="${c.nombre || ''}">${c.nombre || 'Sin nombre'} (${c.categoria || '-'})</option>`;
       });
-    });
+    } catch (e) {
+      console.error('Error cargando canales:', e);
+    }
   }
 
-  // ✅ CARGAR EVENTOS Y ORDENARLOS
-  function cargarEventos() {
-    db.collection("agenda").onSnapshot((snapshot) => {
+  // 📥 CARGAR EVENTOS
+  async function cargarEventos() {
+    if (!db) return;
+    try {
+      const snap = await db.collection("agenda").get();
       eventosLocales = [];
+      snap.forEach(doc => eventosLocales.push({ id: doc.id, ...doc.data() }));
       
-      snapshot.forEach((doc) => {
-        eventosLocales.push({ id: doc.id, ...doc.data() });
-      });
-      
-      const ordenDias = { 'HOY': 0, 'MAÑANA': 1, 'LUNES': 2, 'MARTES': 3, 'MIÉRCOLES': 4, 'JUEVES': 5, 'VIERNES': 6, 'SÁBADO': 7, 'DOMINGO': 8 };
-      
-      eventosLocales.sort((a, b) => {
-        const diaA = ordenDias[a.dia?.toUpperCase()] ?? 99;
-        const diaB = ordenDias[b.dia?.toUpperCase()] ?? 99;
-        if (diaA !== diaB) return diaA - diaB;
-        return (a.horaInicio || '').localeCompare(b.horaInicio || '');
-      });
+      document.getElementById('estadoConexion').className = 'estado-conexion estado-ok';
+      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-check-circle"></i> Conectado - ${eventosLocales.length} eventos cargados`;
       
       renderizarTabla();
-    });
-  }
-
-  function eventoYaTermino(evento) {
-    if (!evento.horaFin || evento.dia?.toUpperCase() !== 'HOY') return false;
-    const ahora = new Date();
-    const horaActual = ahora.getHours().toString().padStart(2, '0') + ':' + ahora.getMinutes().toString().padStart(2, '0');
-    return horaActual > evento.horaFin;
+    } catch (error) {
+      document.getElementById('estadoConexion').className = 'estado-conexion estado-error';
+      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-exclamation-triangle"></i> Error: ${error.message}`;
+    }
   }
 
   function getEstadoEvento(evento) {
-    if (evento.dia?.toUpperCase() !== 'HOY') return '<span class="badge badge-secondary">Pendiente</span>';
+    if (!evento.horaInicio) return 'proximo';
     const ahora = new Date();
-    const horaActual = ahora.getHours().toString().padStart(2, '0') + ':' + ahora.getMinutes().toString().padStart(2, '0');
-    if (horaActual < evento.horaInicio) {
-      return '<span class="badge badge-info">Próximo</span>';
-    } else if (horaActual >= evento.horaInicio && horaActual <= evento.horaFin) {
-      return '<span class="badge badge-success">🔴 EN VIVO</span>';
-    } else {
-      return '<span class="badge badge-danger">Finalizado</span>';
+    const hoy = ahora.toISOString().split('T')[0];
+    const [h, m] = evento.horaInicio.split(':').map(Number);
+    const inicio = new Date();
+    inicio.setHours(h, m, 0, 0);
+    const fin = evento.horaFin ? new Date() : null;
+    if (fin) {
+      const [hf, mf] = evento.horaFin.split(':').map(Number);
+      fin.setHours(hf, mf, 0, 0);
     }
+    
+    if (evento.dia === 'HOY') {
+      if (ahora >= inicio && (!fin || ahora <= fin)) return 'en-vivo';
+      if (ahora > inicio) return 'finalizado';
+    }
+    return 'proximo';
   }
 
   function renderizarTabla() {
-    const tbody = document.getElementById('tablaAgenda');
-    tbody.innerHTML = '';
-    
-    if (eventosLocales.length === 0) { 
-      tbody.innerHTML = '<tr><td colspan="7" class="text-center">No hay eventos en la agenda</td></tr>'; 
-      return; 
+    const tbody = document.getElementById('tablaEventos');
+    const busqueda = document.getElementById('buscarEvento').value.toLowerCase();
+    let filtrados = eventosLocales;
+    if (busqueda) {
+      filtrados = filtrados.filter(e => (e.nombre || '').toLowerCase().includes(busqueda) || (e.canal || '').toLowerCase().includes(busqueda));
     }
     
-    eventosLocales.forEach((ev) => {
-      const estado = getEstadoEvento(ev);
+    // Ordenar por día y hora
+    const ordenDia = { 'AYER': 0, 'HOY': 1, 'MAÑANA': 2 };
+    filtrados.sort((a, b) => {
+      if (ordenDia[a.dia] !== ordenDia[b.dia]) return ordenDia[a.dia] - ordenDia[b.dia];
+      return (a.horaInicio || '').localeCompare(b.horaInicio || '');
+    });
+    
+    document.getElementById('totalEventos').textContent = eventosLocales.length;
+    
+    if (filtrados.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="text-center">No hay eventos</td></tr>';
+      return;
+    }
+    
+    tbody.innerHTML = '';
+    filtrados.forEach(e => {
+      const estado = getEstadoEvento(e);
+      const estadoBadge = estado === 'en-vivo' ? '<span class="badge-en-vivo">🔴 EN VIVO</span>' : 
+                          estado === 'finalizado' ? '<span class="badge-finalizado">FINALIZADO</span>' : 
+                          '<span class="badge-proximo">PRÓXIMO</span>';
+      
+      const posterHTML = e.poster ? `<img src="${e.poster}" class="poster-mini" onerror="this.style.display='none'">` : '';
+      
       const tr = document.createElement('tr');
-      
-      // ✅ Miniatura del poster
-      const posterHTML = ev.imagen 
-        ? `<img src="${ev.imagen}" class="poster-mini" onerror="this.outerHTML='<div class=\\'poster-mini-placeholder\\'><i class=\\'fas fa-image\\'></i></div>'">`
-        : `<div class="poster-mini-placeholder"><i class="fas fa-image"></i></div>`;
-      
-      // ✅ Canal con logo
-      const canalEncontrado = canalesLocales.find(c => c.nombre === ev.canal);
-      const canalHTML = canalEncontrado?.logo 
-        ? `<img src="${canalEncontrado.logo}" class="canal-logo-mini" onerror="this.style.display='none'">${ev.canal || '-'}`
-        : (ev.canal || '-');
-      
       tr.innerHTML = `
         <td>${posterHTML}</td>
-        <td><span class="badge badge-warning">${ev.dia || '-'}</span></td>
-        <td><strong>${ev.horaInicio || '-'} - ${ev.horaFin || '-'}</strong></td>
-        <td><strong>${ev.nombre}</strong></td>
-        <td>${canalHTML}</td>
-        <td>${estado}</td>
+        <td><strong>${e.dia || '-'}</strong></td>
+        <td>${e.horaInicio || '-'}${e.horaFin ? ' - ' + e.horaFin : ''}</td>
+        <td><strong>${e.nombre || '-'}</strong><br><small class="text-muted">${e.liga || ''}</small></td>
+        <td>${e.canal || '-'}</td>
+        <td>${estadoBadge}</td>
         <td>
-          <button class="btn btn-sm btn-primary" onclick="editarEvento('${ev.id}')"><i class="fas fa-edit"></i></button>
-          <button class="btn btn-sm btn-danger" onclick="borrarEvento('${ev.id}')"><i class="fas fa-trash"></i></button>
+          <button class="btn btn-sm btn-primary" onclick="editarEvento('${e.id}')"><i class="fas fa-edit"></i></button>
+          <button class="btn btn-sm btn-danger" onclick="borrarEvento('${e.id}')"><i class="fas fa-trash"></i></button>
         </td>`;
       tbody.appendChild(tr);
     });
   }
 
+  function filtrarTabla() { renderizarTabla(); }
+
+  async function guardarEvento() {
+    const id = document.getElementById('eventoId').value;
+    const data = {
+      dia: document.getElementById('eventoDia').value,
+      horaInicio: document.getElementById('eventoHoraInicio').value,
+      horaFin: document.getElementById('eventoHoraFin').value,
+      nombre: document.getElementById('eventoNombre').value.trim(),
+      canal: document.getElementById('eventoCanal').value,
+      url: document.getElementById('eventoUrl').value.trim(),
+      poster: document.getElementById('eventoPoster').value.trim(),
+      liga: document.getElementById('eventoLiga').value.trim()
+    };
+    
+    if (!data.nombre || !data.horaInicio) {
+      return Swal.fire('Error', 'El nombre y la hora de inicio son obligatorios', 'error');
+    }
+    
+    try {
+      if (id) {
+        await db.collection("agenda").doc(id).update(data);
+        Swal.fire('¡Actualizado!', 'Evento actualizado', 'success');
+      } else {
+        await db.collection("agenda").add(data);
+        Swal.fire('¡Éxito!', 'Evento agregado', 'success');
+      }
+      limpiarForm();
+      cargarEventos();
+    } catch (error) {
+      Swal.fire('Error', 'No se pudo guardar: ' + error.message, 'error');
+    }
+  }
+
   function editarEvento(id) {
-    const ev = eventosLocales.find(e => e.id === id);
-    if (!ev) return;
-    document.getElementById('eventoId').value = ev.id;
-    document.getElementById('eventoDia').value = ev.dia || 'HOY';
-    document.getElementById('eventoHoraInicio').value = ev.horaInicio || '';
-    document.getElementById('eventoHoraFin').value = ev.horaFin || '';
-    document.getElementById('eventoNombre').value = ev.nombre;
-    document.getElementById('eventoCanal').value = ev.canal || '';
-    document.getElementById('eventoUrl').value = ev.url || '';
-    document.getElementById('eventoImagen').value = ev.imagen || '';
-    
-    actualizarPreview();
-    
+    const evento = eventosLocales.find(e => e.id === id);
+    if (!evento) return;
+    document.getElementById('eventoId').value = evento.id;
+    document.getElementById('eventoDia').value = evento.dia || 'HOY';
+    document.getElementById('eventoHoraInicio').value = evento.horaInicio || '';
+    document.getElementById('eventoHoraFin').value = evento.horaFin || '';
+    document.getElementById('eventoNombre').value = evento.nombre || '';
+    document.getElementById('eventoCanal').value = evento.canal || '';
+    document.getElementById('eventoUrl').value = evento.url || '';
+    document.getElementById('eventoPoster').value = evento.poster || '';
+    document.getElementById('eventoLiga').value = evento.liga || '';
     document.getElementById('formTitle').innerHTML = '✏️ Editar Evento';
     document.getElementById('btnText').textContent = 'Actualizar';
     document.getElementById('btnIcon').className = 'fas fa-sync';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  async function guardarEvento() {
-    const id = document.getElementById('eventoId').value;
-    const data = {
-      dia: document.getElementById('eventoDia').value.trim(),
-      horaInicio: document.getElementById('eventoHoraInicio').value.trim(),
-      horaFin: document.getElementById('eventoHoraFin').value.trim(),
-      nombre: document.getElementById('eventoNombre').value.trim(),
-      canal: document.getElementById('eventoCanal').value.trim(),
-      url: document.getElementById('eventoUrl').value.trim(),
-      imagen: document.getElementById('eventoImagen').value.trim()  // ✅ NUEVO
-    };
-    
-    if (!data.nombre || !data.url || !data.horaInicio || !data.horaFin) {
-      return Swal.fire('Error', 'El nombre, horario y URL son obligatorios', 'error');
-    }
-    
-    try {
-      if (id) {
-        await db.collection("agenda").doc(id).update(data);
-        Swal.fire('¡Actualizado!', 'Evento actualizado correctamente', 'success');
-      } else {
-        await db.collection("agenda").add(data);
-        Swal.fire('¡Éxito!', 'Evento agregado a la agenda', 'success');
-      }
-      limpiarForm();
-    } catch (error) {
-      Swal.fire('Error', 'No se pudo guardar: ' + error.message, 'error');
-    }
-  }
-
   function borrarEvento(id) {
-    Swal.fire({ title: '¿Eliminar evento?', icon: 'warning', showCancelButton: true, confirmButtonText: 'Sí, eliminar' }).then((r) => {
-      if (r.isConfirmed) {
-        db.collection("agenda").doc(id).delete();
-        Swal.fire('Eliminado', 'El evento ha sido eliminado', 'success');
-      }
+    Swal.fire({ title: '¿Eliminar evento?', icon: 'warning', showCancelButton: true, confirmButtonText: 'Sí, eliminar' }).then(async (r) => {
+      if (r.isConfirmed) { await db.collection("agenda").doc(id).delete(); Swal.fire('Eliminado', 'Evento eliminado', 'success'); cargarEventos(); }
     });
   }
 
@@ -413,46 +433,18 @@
     document.getElementById('eventoNombre').value = '';
     document.getElementById('eventoCanal').value = '';
     document.getElementById('eventoUrl').value = '';
-    document.getElementById('eventoImagen').value = '';
+    document.getElementById('eventoPoster').value = '';
+    document.getElementById('eventoLiga').value = '';
     document.getElementById('formTitle').innerHTML = '➕ Agregar Evento';
     document.getElementById('btnText').textContent = 'Guardar';
     document.getElementById('btnIcon').className = 'fas fa-save';
-    actualizarPreview();
   }
 
-  // ✅ Preview de imagen en vivo
-  function actualizarPreview() {
-    const url = document.getElementById('eventoImagen').value.trim();
-    const container = document.getElementById('imgPreviewContainer');
-    
-    if (!url) {
-      container.innerHTML = '<div class="img-preview-placeholder"><i class="fas fa-image"></i>Vista previa de la imagen</div>';
-      container.classList.remove('has-image');
-      return;
-    }
-    
-    container.classList.add('has-image');
-    container.innerHTML = `<img src="${url}" onerror="this.parentElement.innerHTML='<div class=\\'img-preview-placeholder\\'><i class=\\'fas fa-exclamation-triangle\\'></i>Error al cargar imagen</div>'; this.parentElement.classList.remove('has-image');">`;
+  // Iniciar
+  if (db) {
+    cargarCanales();
+    cargarEventos();
   }
-
-  // ✅ Abrir búsqueda de imagen en Google
-  function buscarImagen() {
-    const nombre = document.getElementById('eventoNombre').value.trim();
-    if (!nombre) {
-      return Swal.fire('Primero escribe el nombre del evento', 'Escribe el nombre del partido para buscar su poster', 'info');
-    }
-    const query = encodeURIComponent(nombre + ' poster HD');
-    window.open(`https://www.google.com/search?tbm=isch&q=${query}`, '_blank');
-  }
-
-  // Inicializar
-  cargarCanales();
-  cargarEventos();
-  
-  // Actualizar estado cada minuto
-  setInterval(() => {
-    renderizarTabla();
-  }, 60000);
 </script>
 </body>
 </html>
