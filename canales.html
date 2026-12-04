@@ -9,44 +9,24 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
   <style>
     :root {
-      --sidebar-bg: #343a40;
-      --sidebar-text: #c2c7d0;
-      --sidebar-hover: #494e53;
-      --sidebar-active: #007bff;
-      --main-bg: #f4f6f9;
-      --card-bg: #ffffff;
-      --card-header-bg: #f8f9fa;
-      --text-primary: #212529;
-      --text-muted: #6c757d;
-      --border-color: #dee2e6;
-      --input-bg: #ffffff;
-      --input-border: #ced4da;
-      --table-stripe: #f8f9fa;
-      --table-hover: #e9ecef;
+      --sidebar-bg: #1a1a2e; --sidebar-text: #c2c7d0; --sidebar-hover: #16213e;
+      --sidebar-active: #0f3460; --main-bg: #0a0a0a; --card-bg: #1a1a1a;
+      --card-header-bg: #161616; --text-primary: #ffffff; --text-muted: #8a8a8a;
+      --border-color: #2a2a2a; --input-bg: #1f1f1f; --input-border: #333;
+      --table-stripe: #1e1e1e; --table-hover: #252525;
     }
-
-    [data-theme="dark"] {
-      --sidebar-bg: #1a1a2e;
-      --sidebar-text: #c2c7d0;
-      --sidebar-hover: #16213e;
-      --sidebar-active: #0f3460;
-      --main-bg: #0a0a0a;
-      --card-bg: #1a1a1a;
-      --card-header-bg: #161616;
-      --text-primary: #ffffff;
-      --text-muted: #8a8a8a;
-      --border-color: #2a2a2a;
-      --input-bg: #1f1f1f;
-      --input-border: #333;
-      --table-stripe: #1e1e1e;
-      --table-hover: #252525;
+    [data-theme="light"] {
+      --sidebar-bg: #343a40; --sidebar-text: #c2c7d0; --sidebar-hover: #494e53;
+      --sidebar-active: #007bff; --main-bg: #f4f6f9; --card-bg: #ffffff;
+      --card-header-bg: #f8f9fa; --text-primary: #212529; --text-muted: #6c757d;
+      --border-color: #dee2e6; --input-bg: #ffffff; --input-border: #ced4da;
+      --table-stripe: #f8f9fa; --table-hover: #e9ecef;
     }
-
-    body { background: var(--main-bg); color: var(--text-primary); transition: background 0.3s, color 0.3s; }
+    body { background: var(--main-bg); color: var(--text-primary); transition: background 0.3s; }
     .main-sidebar { background: var(--sidebar-bg) !important; }
     .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link { color: var(--sidebar-text); }
     .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover { background: var(--sidebar-hover); }
-    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active { background: var(--sidebar-active); }
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active { background: var(--sidebar-active); color: #fff; }
     .card { background: var(--card-bg); border-color: var(--border-color); color: var(--text-primary); }
     .card-header { background: var(--card-header-bg); border-color: var(--border-color); color: var(--text-primary); }
     .form-control, .custom-select { background: var(--input-bg); border-color: var(--input-border); color: var(--text-primary); }
@@ -56,13 +36,13 @@
     .table-striped tbody tr:nth-of-type(odd) { background: var(--table-stripe); }
     .table-hover tbody tr:hover { background: var(--table-hover); }
     .content-header h1 { color: var(--text-primary); }
-    .content-header .text-muted { color: var(--text-muted); }
     .navbar-brand { color: var(--text-primary) !important; }
     .main-header { background: var(--card-bg); border-bottom: 1px solid var(--border-color); }
     .content-wrapper { background: var(--main-bg); }
-    .main-footer { background: var(--card-bg); color: var(--text-muted); border-top: 1px solid var(--border-color); }
+    .text-muted { color: var(--text-muted) !important; }
+    .list-group-item { background: var(--card-bg) !important; border-color: var(--border-color) !important; }
 
-    .theme-toggle { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.3s; margin-left: 10px; }
+    .theme-toggle { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.3s; }
     .theme-toggle:hover { background: var(--sidebar-hover); transform: rotate(180deg); }
 
     .preview-box { width: 100%; height: 120px; border-radius: 8px; overflow: hidden; background: linear-gradient(135deg, #1a1a2e, #16213e); display: flex; align-items: center; justify-content: center; border: 2px dashed var(--text-muted); margin-top: 8px; }
@@ -71,13 +51,10 @@
     .preview-placeholder { color: var(--text-muted); text-align: center; font-size: 12px; }
     .preview-placeholder i { font-size: 28px; display: block; margin-bottom: 5px; }
 
-    .tipo-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
-    .tipo-hls { background: #52b54b; color: #fff; }
-    .tipo-dash { background: #17a2b8; color: #fff; }
-    .tipo-mp4 { background: #ffc107; color: #000; }
-    .tipo-iframe { background: #6f42c1; color: #fff; }
-    .tipo-youtube { background: #e50914; color: #fff; }
-    .tipo-unknown { background: #6c757d; color: #fff; }
+    .tipo-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #fff; }
+    .tipo-hls { background: #52b54b; } .tipo-dash { background: #17a2b8; }
+    .tipo-mp4 { background: #ffc107; color: #000; } .tipo-iframe { background: #6f42c1; }
+    .tipo-youtube { background: #e50914; } .tipo-unknown { background: #6c757d; }
 
     .logo-mini { width: 60px; height: 35px; object-fit: contain; border-radius: 4px; background: #fff; padding: 3px; }
     .logo-placeholder { width: 60px; height: 35px; background: var(--card-header-bg); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 11px; }
@@ -87,40 +64,25 @@
     .form-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; display: block; }
 
     .btn-buscar-logo { font-size: 12px; padding: 5px 12px; margin-top: 6px; margin-right: 5px; }
-    .btn-buscar-logo i { margin-right: 4px; }
     .grupo-botones-logo { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 
-    /* ✅ SELECCIÓN MÚLTIPLE */
-    .bulk-actions {
-      display: none;
-      background: rgba(229, 9, 20, 0.1);
-      border: 1px solid #e50914;
-      border-radius: 8px;
-      padding: 10px 15px;
-      margin-bottom: 15px;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .bulk-actions { display: none; background: rgba(229, 9, 20, 0.1); border: 1px solid #e50914; border-radius: 8px; padding: 10px 15px; margin-bottom: 15px; align-items: center; gap: 10px; flex-wrap: wrap; }
     .bulk-actions.visible { display: flex; }
     .bulk-actions .count { font-weight: 700; color: #e50914; }
     .checkbox-cell { width: 30px; text-align: center; }
-    .checkbox-cell input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      cursor: pointer;
-      accent-color: #e50914;
-    }
+    .checkbox-cell input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: #e50914; }
     .row-selected { background: rgba(229, 9, 20, 0.08) !important; }
+
+    .estado-conexion { padding: 10px 15px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; font-weight: 600; }
+    .estado-ok { background: rgba(82, 181, 75, 0.15); border: 1px solid #52b54b; color: #52b54b; }
+    .estado-error { background: rgba(229, 9, 20, 0.15); border: 1px solid #e50914; color: #ff6b7a; }
+    .estado-cargando { background: rgba(255, 193, 7, 0.15); border: 1px solid #ffc107; color: #ffc107; }
   </style>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed" data-theme="dark">
 <div class="wrapper">
   <nav class="main-header navbar navbar-expand navbar-white navbar-light">
-    <a href="#" class="navbar-brand">
-      <i class="fas fa-tv mr-2"></i>
-      <span class="brand-text font-weight-bold">NubaraPlay</span>
-    </a>
+    <a href="#" class="navbar-brand"><i class="fas fa-tv mr-2"></i><span class="brand-text font-weight-bold">NubaraPlay</span></a>
     <ul class="navbar-nav ml-auto">
       <li class="nav-item"><a class="nav-link" href="index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Web</a></li>
       <li class="nav-item"><button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema"><i class="fas fa-sun" id="themeIcon"></i></button></li>
@@ -154,6 +116,11 @@
 
     <section class="content">
       <div class="container-fluid">
+        <!-- ✅ INDICADOR DE CONEXIÓN -->
+        <div class="estado-conexion estado-cargando" id="estadoConexion">
+          <i class="fas fa-spinner fa-spin"></i> Conectando a Firebase...
+        </div>
+
         <div class="row">
           <div class="col-md-5">
             <div class="card card-danger">
@@ -261,23 +228,16 @@
                 </div>
               </div>
               <div class="card-body">
-
-                <!-- ✅ BARRA DE ACCIONES MASIVAS -->
                 <div class="bulk-actions" id="bulkActions">
                   <span class="count"><i class="fas fa-check-circle"></i> <span id="selectedCount">0</span> seleccionados</span>
-                  <button class="btn btn-sm btn-danger" onclick="borrarSeleccionados()">
-                    <i class="fas fa-trash"></i> Eliminar seleccionados
-                  </button>
-                  <button class="btn btn-sm btn-outline-secondary" onclick="deseleccionarTodo()">
-                    <i class="fas fa-times"></i> Cancelar
-                  </button>
+                  <button class="btn btn-sm btn-danger" onclick="borrarSeleccionados()"><i class="fas fa-trash"></i> Eliminar seleccionados</button>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="deseleccionarTodo()"><i class="fas fa-times"></i> Cancelar</button>
                 </div>
-
                 <div class="table-responsive">
                   <table class="table table-striped table-hover table-sm">
                     <thead>
                       <tr>
-                        <th class="checkbox-cell"><input type="checkbox" id="selectAll" onchange="toggleSelectAll()" title="Seleccionar todos"></th>
+                        <th class="checkbox-cell"><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"></th>
                         <th>Logo</th>
                         <th>Nombre</th>
                         <th>Categoría</th>
@@ -306,50 +266,83 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-<script src="config.js"></script>
 
 <script>
-  verificarAdmin();
+  // =====================================================
+  // 🔥 FIREBASE INLINE (igual que admin.html que SÍ funciona)
+  // =====================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
+    authDomain: "nubaraplay.firebaseapp.com",
+    projectId: "nubaraplay",
+    storageBucket: "nubaraplay.firebasestorage.app",
+    messagingSenderId: "873822057409",
+    appId: "1:873822057409:web:f854a974f457eedd0c7540"
+  };
+
+  let db = null;
   let canalesLocales = [];
   let seleccionados = new Set();
 
+  // Verificar login
+  const admin = localStorage.getItem('nubaraPlayAdmin');
+  if (!admin || admin === 'null' || admin === 'false') {
+    window.location.href = 'login.html';
+  }
+
   function cerrarSesionAdmin() { localStorage.removeItem('nubaraPlayAdmin'); window.location.href = 'login.html'; }
 
+  // Inicializar Firebase con manejo de errores
+  try {
+    if (typeof firebase === 'undefined') {
+      throw new Error('Firebase SDK no cargó');
+    }
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    document.getElementById('estadoConexion').className = 'estado-conexion estado-ok';
+    document.getElementById('estadoConexion').innerHTML = '<i class="fas fa-check-circle"></i> Conectado a Firebase - Cargando canales...';
+    console.log('✅ Firebase inicializado');
+  } catch (e) {
+    document.getElementById('estadoConexion').className = 'estado-conexion estado-error';
+    document.getElementById('estadoConexion').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error: ' + e.message;
+    console.error('❌ Error Firebase:', e);
+  }
+
+  // Tema oscuro/claro
   function toggleTheme() {
     const body = document.body;
     const icon = document.getElementById('themeIcon');
-    const currentTheme = body.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    body.setAttribute('data-theme', newTheme);
-    localStorage.setItem('nubaraPlayAdminTheme', newTheme);
-    icon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    const current = body.getAttribute('data-theme');
+    const nuevo = current === 'dark' ? 'light' : 'dark';
+    body.setAttribute('data-theme', nuevo);
+    localStorage.setItem('nubaraPlayAdminTheme', nuevo);
+    icon.className = nuevo === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
   }
 
   (function() {
-    const savedTheme = localStorage.getItem('nubaraPlayAdminTheme') || 'dark';
-    document.body.setAttribute('data-theme', savedTheme);
-    const icon = document.getElementById('themeIcon');
-    icon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    const saved = localStorage.getItem('nubaraPlayAdminTheme') || 'dark';
+    document.body.setAttribute('data-theme', saved);
+    document.getElementById('themeIcon').className = saved === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
   })();
 
+  // Buscar logos
   function buscarLogoGoogle() {
     const nombre = document.getElementById('canalNombre').value.trim();
-    if (!nombre) return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal para buscar su logo', 'info');
+    if (!nombre) return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal', 'info');
     window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(nombre + ' logo')}`, '_blank');
   }
-
   function buscarLogoGooglePNG() {
     const nombre = document.getElementById('canalNombre').value.trim();
-    if (!nombre) return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal para buscar su logo', 'info');
+    if (!nombre) return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal', 'info');
     window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(nombre + ' logo png transparente')}`, '_blank');
   }
-
   function buscarLogoWikipedia() {
     const nombre = document.getElementById('canalNombre').value.trim();
-    if (!nombre) return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal para buscar su logo', 'info');
-    window.open(`https://es.wikipedia.org/w/index.php?search=${encodeURIComponent(nombre + ' logo')}&title=Especial:Búsqueda&fulltext=1`, '_blank');
+    if (!nombre) return Swal.fire('Primero escribe el nombre', 'Escribe el nombre del canal', 'info');
+    window.open(`https://es.wikipedia.org/w/index.php?search=${encodeURIComponent(nombre + ' logo')}&fulltext=1`, '_blank');
   }
 
+  // Detectar tipo
   function detectarTipo() {
     const url = document.getElementById('canalUrl').value.trim();
     const tipoSelect = document.getElementById('canalTipo');
@@ -361,7 +354,7 @@
     else if (lower.includes('.mpd') || lower.includes('dash')) { tipo = 'dash'; tipoTexto = 'DASH 📦'; }
     else if (lower.includes('.mp4')) { tipo = 'mp4'; tipoTexto = 'MP4 🎞️'; }
     else if (lower.includes('.php') || lower.includes('embed') || lower.includes('dailymotion') || lower.includes('vimeo') || lower.includes('twitch')) { tipo = 'iframe'; tipoTexto = 'Embed 🌐'; }
-    else if (lower.includes('.m3u8') || lower.includes('m3u8')) { tipo = 'hls'; tipoTexto = 'HLS 📡'; }
+    else if (lower.includes('.m3u8')) { tipo = 'hls'; tipoTexto = 'HLS 📡'; }
     tipoSelect.value = tipo;
     hint.innerHTML = `Tipo detectado: <strong>${tipoTexto}</strong>`;
   }
@@ -374,80 +367,23 @@
     box.innerHTML = `<img src="${url}" onerror="this.parentElement.innerHTML='<div class=\\'preview-placeholder\\'><i class=\\'fas fa-exclamation-triangle\\'></i>Error al cargar</div>'; this.parentElement.classList.remove('has-content');">`;
   }
 
-  function cargarCanales() {
-    db.collection("canales").onSnapshot((snapshot) => {
+  // ✅ CARGAR CANALES (con get() en vez de onSnapshot para menos reads)
+  async function cargarCanales() {
+    if (!db) return;
+    try {
+      document.getElementById('tablaCanales').innerHTML = '<tr><td colspan="7" class="text-center"><i class="fas fa-spinner fa-spin"></i> Cargando canales...</td></tr>';
+      const snapshot = await db.collection("canales").get();
       canalesLocales = [];
       snapshot.forEach((doc) => { canalesLocales.push({ id: doc.id, ...doc.data() }); });
+      document.getElementById('estadoConexion').className = 'estado-conexion estado-ok';
+      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-check-circle"></i> Conectado - ${canalesLocales.length} canales cargados`;
       renderizarTabla();
-    });
-  }
-
-  // ✅ SELECCIÓN MÚLTIPLE
-  function toggleSelectAll() {
-    const selectAll = document.getElementById('selectAll').checked;
-    const checkboxes = document.querySelectorAll('.canal-checkbox');
-    checkboxes.forEach(cb => {
-      cb.checked = selectAll;
-      const id = cb.dataset.id;
-      if (selectAll) seleccionados.add(id); else seleccionados.delete(id);
-      const row = cb.closest('tr');
-      if (row) row.classList.toggle('row-selected', selectAll);
-    });
-    actualizarBulkActions();
-  }
-
-  function toggleSeleccion(id, checkbox) {
-    if (checkbox.checked) {
-      seleccionados.add(id);
-      checkbox.closest('tr').classList.add('row-selected');
-    } else {
-      seleccionados.delete(id);
-      checkbox.closest('tr').classList.remove('row-selected');
-      document.getElementById('selectAll').checked = false;
+    } catch (error) {
+      console.error('❌ Error cargando canales:', error);
+      document.getElementById('estadoConexion').className = 'estado-conexion estado-error';
+      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-exclamation-triangle"></i> Error: ${error.message}`;
+      document.getElementById('tablaCanales').innerHTML = '<tr><td colspan="7" class="text-center text-danger">Error al cargar canales</td></tr>';
     }
-    actualizarBulkActions();
-  }
-
-  function actualizarBulkActions() {
-    const bulk = document.getElementById('bulkActions');
-    const count = document.getElementById('selectedCount');
-    count.textContent = seleccionados.size;
-    if (seleccionados.size > 0) bulk.classList.add('visible');
-    else bulk.classList.remove('visible');
-  }
-
-  function deseleccionarTodo() {
-    seleccionados.clear();
-    document.getElementById('selectAll').checked = false;
-    document.querySelectorAll('.canal-checkbox').forEach(cb => {
-      cb.checked = false;
-      cb.closest('tr').classList.remove('row-selected');
-    });
-    actualizarBulkActions();
-  }
-
-  async function borrarSeleccionados() {
-    if (seleccionados.size === 0) return;
-    const result = await Swal.fire({
-      title: `¿Eliminar ${seleccionados.size} canal(es)?`,
-      text: 'Esta acción no se puede deshacer',
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonText: 'Sí, eliminar',
-      cancelButtonText: 'Cancelar'
-    });
-    if (!result.isConfirmed) return;
-
-    const ids = [...seleccionados];
-    let eliminados = 0;
-    for (const id of ids) {
-      try {
-        await db.collection("canales").doc(id).delete();
-        eliminados++;
-      } catch (e) { console.error('Error al eliminar:', e); }
-    }
-    deseleccionarTodo();
-    Swal.fire('Eliminado', `${eliminados} canal(es) eliminado(s)`, 'success');
   }
 
   function renderizarTabla() {
@@ -463,7 +399,6 @@
     tbody.innerHTML = '';
     canalesFiltrados.forEach((canal) => {
       const tipo = canal.tipo || 'hls';
-      const tipoClass = `tipo-${tipo}`;
       const isSelected = seleccionados.has(canal.id);
       const logoHTML = canal.logo ? `<img src="${canal.logo}" class="logo-mini" onerror="this.outerHTML='<div class=\\'logo-placeholder\\'><i class=\\'fas fa-tv\\'></i></div>'">` : `<div class="logo-placeholder"><i class="fas fa-tv"></i></div>`;
       const tr = document.createElement('tr');
@@ -473,7 +408,7 @@
         <td>${logoHTML}</td>
         <td><strong>${canal.nombre || '-'}</strong></td>
         <td>${canal.categoria || '-'}</td>
-        <td><span class="tipo-badge ${tipoClass}">${tipo.toUpperCase()}</span></td>
+        <td><span class="tipo-badge tipo-${tipo}">${tipo.toUpperCase()}</span></td>
         <td>${canal.visitas || 0}</td>
         <td>
           <button class="btn btn-sm btn-primary" onclick="editarCanal('${canal.id}')"><i class="fas fa-edit"></i></button>
@@ -484,6 +419,48 @@
   }
 
   function filtrarTabla() { renderizarTabla(); }
+
+  // Selección múltiple
+  function toggleSelectAll() {
+    const selectAll = document.getElementById('selectAll').checked;
+    document.querySelectorAll('.canal-checkbox').forEach(cb => {
+      cb.checked = selectAll;
+      const id = cb.dataset.id;
+      if (selectAll) seleccionados.add(id); else seleccionados.delete(id);
+      const row = cb.closest('tr');
+      if (row) row.classList.toggle('row-selected', selectAll);
+    });
+    actualizarBulkActions();
+  }
+  function toggleSeleccion(id, checkbox) {
+    if (checkbox.checked) { seleccionados.add(id); checkbox.closest('tr').classList.add('row-selected'); }
+    else { seleccionados.delete(id); checkbox.closest('tr').classList.remove('row-selected'); document.getElementById('selectAll').checked = false; }
+    actualizarBulkActions();
+  }
+  function actualizarBulkActions() {
+    const bulk = document.getElementById('bulkActions');
+    document.getElementById('selectedCount').textContent = seleccionados.size;
+    if (seleccionados.size > 0) bulk.classList.add('visible'); else bulk.classList.remove('visible');
+  }
+  function deseleccionarTodo() {
+    seleccionados.clear();
+    document.getElementById('selectAll').checked = false;
+    document.querySelectorAll('.canal-checkbox').forEach(cb => { cb.checked = false; cb.closest('tr').classList.remove('row-selected'); });
+    actualizarBulkActions();
+  }
+  async function borrarSeleccionados() {
+    if (seleccionados.size === 0) return;
+    const result = await Swal.fire({ title: `¿Eliminar ${seleccionados.size} canal(es)?`, text: 'Esta acción no se puede deshacer', icon: 'warning', showCancelButton: true, confirmButtonText: 'Sí, eliminar', cancelButtonText: 'Cancelar' });
+    if (!result.isConfirmed) return;
+    const ids = [...seleccionados];
+    let eliminados = 0;
+    for (const id of ids) {
+      try { await db.collection("canales").doc(id).delete(); eliminados++; } catch (e) { console.error(e); }
+    }
+    deseleccionarTodo();
+    Swal.fire('Eliminado', `${eliminados} canal(es) eliminado(s)`, 'success');
+    cargarCanales();
+  }
 
   function editarCanal(id) {
     const canal = canalesLocales.find(c => c.id === id);
@@ -515,15 +492,16 @@
     };
     if (!data.nombre || !data.url) return Swal.fire('Error', 'El nombre y la URL son obligatorios', 'error');
     try {
-      if (id) { await db.collection("canales").doc(id).update(data); Swal.fire('¡Actualizado!', 'Canal actualizado correctamente', 'success'); }
-      else { data.fechaAgregado = new Date(); data.visitas = 0; await db.collection("canales").add(data); Swal.fire('¡Éxito!', 'Canal agregado correctamente', 'success'); }
+      if (id) { await db.collection("canales").doc(id).update(data); Swal.fire('¡Actualizado!', 'Canal actualizado', 'success'); }
+      else { data.fechaAgregado = new Date(); data.visitas = 0; await db.collection("canales").add(data); Swal.fire('¡Éxito!', 'Canal agregado', 'success'); }
       limpiarForm();
+      cargarCanales();
     } catch (error) { Swal.fire('Error', 'No se pudo guardar: ' + error.message, 'error'); }
   }
 
   function borrarCanal(id) {
-    Swal.fire({ title: '¿Eliminar canal?', text: 'Esta acción no se puede deshacer', icon: 'warning', showCancelButton: true, confirmButtonText: 'Sí, eliminar', cancelButtonText: 'Cancelar' }).then((r) => {
-      if (r.isConfirmed) { db.collection("canales").doc(id).delete(); Swal.fire('Eliminado', 'El canal ha sido eliminado', 'success'); }
+    Swal.fire({ title: '¿Eliminar canal?', text: 'Esta acción no se puede deshacer', icon: 'warning', showCancelButton: true, confirmButtonText: 'Sí, eliminar', cancelButtonText: 'Cancelar' }).then(async (r) => {
+      if (r.isConfirmed) { await db.collection("canales").doc(id).delete(); Swal.fire('Eliminado', 'Canal eliminado', 'success'); cargarCanales(); }
     });
   }
 
@@ -544,13 +522,10 @@
 
   function exportarJSON() {
     if (canalesLocales.length === 0) return Swal.fire('Sin datos', 'No hay canales para exportar', 'info');
-    const dataStr = JSON.stringify(canalesLocales, null, 2);
-    const blob = new Blob([dataStr], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify(canalesLocales, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
-    a.download = `canales-nubaraplay-${Date.now()}.json`;
-    a.click();
+    a.href = url; a.download = `canales-nubaraplay-${Date.now()}.json`; a.click();
     URL.revokeObjectURL(url);
     Swal.fire('Exportado', `${canalesLocales.length} canales exportados`, 'success');
   }
@@ -562,20 +537,22 @@
     reader.onload = async (e) => {
       try {
         const canales = JSON.parse(e.target.result);
-        if (!Array.isArray(canales)) return Swal.fire('Error', 'El archivo no contiene un array válido', 'error');
-        const result = await Swal.fire({ title: `¿Importar ${canales.length} canales?`, text: 'Se agregarán a tu base de datos', icon: 'question', showCancelButton: true, confirmButtonText: 'Sí, importar', cancelButtonText: 'Cancelar' });
+        if (!Array.isArray(canales)) return Swal.fire('Error', 'Archivo no válido', 'error');
+        const result = await Swal.fire({ title: `¿Importar ${canales.length} canales?`, icon: 'question', showCancelButton: true, confirmButtonText: 'Sí, importar', cancelButtonText: 'Cancelar' });
         if (!result.isConfirmed) return;
         let importados = 0;
         for (const canal of canales) {
           if (canal.nombre && canal.url) { canal.fechaAgregado = canal.fechaAgregado || new Date(); canal.visitas = canal.visitas || 0; await db.collection("canales").add(canal); importados++; }
         }
         Swal.fire('¡Importado!', `${importados} canales agregados`, 'success');
-      } catch (error) { Swal.fire('Error', 'Archivo JSON inválido: ' + error.message, 'error'); }
+        cargarCanales();
+      } catch (error) { Swal.fire('Error', 'Archivo inválido: ' + error.message, 'error'); }
     };
     reader.readAsText(file);
   }
 
-  cargarCanales();
+  // Iniciar carga
+  if (db) cargarCanales();
 </script>
 </body>
 </html>
