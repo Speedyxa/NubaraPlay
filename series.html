@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de Series - NubaraPlay Admin</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+  <style>
+    :root {
+      --sidebar-bg: #1a1a2e; --sidebar-text: #c2c7d0; --sidebar-hover: #16213e;
+      --sidebar-active: #0f3460; --main-bg: #0a0a0a; --card-bg: #1a1a1a;
+      --card-header-bg: #161616; --text-primary: #ffffff; --text-muted: #8a8a8a;
+      --border-color: #2a2a2a; --input-bg: #1f1f1f; --input-border: #333;
+    }
+    [data-theme="light"] {
+      --sidebar-bg: #343a40; --sidebar-hover: #494e53; --sidebar-active: #007bff;
+      --main-bg: #f4f6f9; --card-bg: #ffffff; --card-header-bg: #f8f9fa;
+      --text-primary: #212529; --text-muted: #6c757d; --border-color: #dee2e6;
+      --input-bg: #ffffff; --input-border: #ced4da;
+    }
+    body { background: var(--main-bg); color: var(--text-primary); }
+    .main-sidebar { background: var(--sidebar-bg) !important; }
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link { color: var(--sidebar-text); }
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover { background: var(--sidebar-hover); }
+    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active { background: var(--sidebar-active); color: #fff; }
+    .card { background: var(--card-bg); border-color: var(--border-color); color: var(--text-primary); border-radius: 12px; }
+    .card-header { background: var(--card-header-bg); border-color: var(--border-color); color: var(--text-primary); }
+    .form-control, .custom-select { background: var(--input-bg); border-color: var(--input-border); color: var(--text-primary); }
+    .form-control:focus { background: var(--input-bg); color: var(--text-primary); }
+    .form-control::placeholder { color: var(--text-muted); }
+    .table { color: var(--text-primary); }
+    .table-striped tbody tr:nth-of-type(odd) { background: var(--table-stripe); }
+    .table-hover tbody tr:hover { background: var(--table-hover); }
+    .content-header h1 { color: var(--text-primary); }
+    .navbar-brand { color: var(--text-primary) !important; }
+    .main-header { background: var(--card-bg); border-bottom: 1px solid var(--border-color); }
+    .content-wrapper { background: var(--main-bg); }
+    .text-muted { color: var(--text-muted) !important; }
+
+    .theme-toggle { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .theme-toggle:hover { background: var(--sidebar-hover); transform: rotate(180deg); }
+
+    .estado-conexion { padding: 10px 15px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; font-weight: 600; }
+    .estado-ok { background: rgba(82, 181, 75, 0.15); border: 1px solid #52b54b; color: #52b54b; }
+    .estado-error { background: rgba(229, 9, 20, 0.15); border: 1px solid #e50914; color: #ff6b7a; }
+    .estado-cargando { background: rgba(255, 193, 7, 0.15); border: 1px solid #ffc107; color: #ffc107; }
+
+    .poster-mini { width: 40px; height: 60px; object-fit: cover; border-radius: 4px; background: var(--card-header-bg); }
+    .badge-temporada { background: #6f42c1; color: #fff; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+    .badge-episodios { background: #17a2b8; color: #fff; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+  </style>
+</head>
+<body class="hold-transition sidebar-mini layout-fixed" data-theme="dark">
+<div class="wrapper">
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <a href="#" class="navbar-brand"><i class="fas fa-tv mr-2"></i><span class="brand-text font-weight-bold">NubaraPlay</span></a>
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a class="nav-link" href="index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Web</a></li>
+      <li class="nav-item"><button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-sun" id="themeIcon"></i></button></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="cerrarSesionAdmin()"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+    </ul>
+  </nav>
+
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <a href="admin.html" class="brand-link"><span class="brand-text font-weight-light">Panel Admin</span></a>
+    <div class="sidebar">
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+          <li class="nav-item"><a href="admin.html" class="nav-link"><i class="nav-icon fas fa-chart-line"></i><p>Dashboard</p></a></li>
+          <li class="nav-item"><a href="canales.html" class="nav-link"><i class="nav-icon fas fa-tv"></i><p>Canales TV</p></a></li>
+          <li class="nav-item"><a href="peliculas.html" class="nav-link"><i class="nav-icon fas fa-film"></i><p>Películas TMDB</p></a></li>
+          <li class="nav-item"><a href="series.html" class="nav-link active"><i class="nav-icon fas fa-tv"></i><p>Series</p></a></li>
+          <li class="nav-item"><a href="agenda.html" class="nav-link"><i class="nav-icon fas fa-calendar-alt"></i><p>Agenda Deportiva</p></a></li>
+          <li class="nav-item"><a href="estadisticas.html" class="nav-link"><i class="nav-icon fas fa-chart-bar"></i><p>Estadísticas</p></a></li>
+          <li class="nav-item"><a href="usuarios.html" class="nav-link"><i class="nav-icon fas fa-users"></i><p>Usuarios</p></a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="content-wrapper">
+    <div class="content-header">
+      <div class="container-fluid">
+        <h1 class="m-0">📺 Gestión de Series</h1>
+        <p class="text-muted mt-1">Agrega series con temporadas y episodios</p>
+      </div>
+    </div>
+
+    <section class="content">
+      <div class="container-fluid">
+
+        <div class="estado-conexion estado-cargando" id="estadoConexion">
+          <i class="fas fa-spinner fa-spin"></i> Conectando a Firebase...
+        </div>
+
+        <div class="row">
+          <!-- Formulario -->
+          <div class="col-md-5">
+            <div class="card card-danger">
+              <div class="card-header"><h3 class="card-title" id="formTitle">➕ Agregar Serie</h3></div>
+              <div class="card-body">
+                <input type="hidden" id="serieId">
+
+                <div class="form-group">
+                  <label><i class="fas fa-tv"></i> Nombre de la Serie *</label>
+                  <input type="text" id="serieNombre" class="form-control" placeholder="Ej: Breaking Bad">
+                </div>
+
+                <div class="form-group">
+                  <label><i class="fas fa-image"></i> URL del Póster</label>
+                  <input type="text" id="seriePoster" class="form-control" placeholder="https://...poster.jpg">
+                </div>
+
+                <div class="form-group">
+                  <label><i class="fas fa-tag"></i> Género / Categoría</label>
+                  <input type="text" id="serieGenero" class="form-control" placeholder="Ej: Drama, Acción, Crimen">
+                </div>
+
+                <div class="row">
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label><i class="fas fa-calendar"></i> Año</label>
+                      <input type="number" id="serieAnio" class="form-control" placeholder="2024" min="1900" max="2030">
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label><i class="fas fa-star"></i> Rating</label>
+                      <input type="number" id="serieRating" class="form-control" placeholder="8.5" min="0" max="10" step="0.1">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label><i class="fas fa-layer-group"></i> Temporadas</label>
+                  <input type="number" id="serieTemporadas" class="form-control" placeholder="5" min="1">
+                </div>
+
+                <div class="form-group">
+                  <label><i class="fas fa-list"></i> Total de Episodios</label>
+                  <input type="number" id="serieEpisodios" class="form-control" placeholder="62" min="1">
+                </div>
+
+                <div class="form-group">
+                  <label><i class="fas fa-align-left"></i> Sinopsis</label>
+                  <textarea id="serieSinopsis" class="form-control" rows="3" placeholder="Breve descripción de la serie..."></textarea>
+                </div>
+
+                <button onclick="guardarSerie()" class="btn btn-success btn-block">
+                  <i class="fas fa-save" id="btnIcon"></i> <span id="btnText">Guardar</span>
+                </button>
+                <button onclick="limpiarForm()" class="btn btn-secondary btn-block mt-2">
+                  <i class="fas fa-times"></i> Limpiar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabla -->
+          <div class="col-md-7">
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Series Registradas (<span id="totalSeries">0</span>)</h3>
+                <div class="card-tools">
+                  <input type="text" id="buscarSerie" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px;" oninput="filtrarTabla()">
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-striped table-hover table-sm">
+                    <thead>
+                      <tr>
+                        <th>Póster</th>
+                        <th>Nombre</th>
+                        <th>Género</th>
+                        <th>Año</th>
+                        <th>Temp</th>
+                        <th>Epis</th>
+                        <th style="width:100px">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tablaSeries">
+                      <tr><td colspan="7" class="text-center">Cargando...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+<script>
+  // 🔥 FIREBASE INLINE
+  const firebaseConfig = {
+    apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
+    authDomain: "nubaraplay.firebaseapp.com",
+    projectId: "nubaraplay",
+    storageBucket: "nubaraplay.firebasestorage.app",
+    messagingSenderId: "873822057409",
+    appId: "1:873822057409:web:f854a974f457eedd0c7540"
+  };
+
+  let db = null;
+  let seriesLocales = [];
+
+  const admin = localStorage.getItem('nubaraPlayAdmin');
+  if (!admin || admin === 'null' || admin === 'false') window.location.href = 'login.html';
+
+  function cerrarSesionAdmin() { localStorage.removeItem('nubaraPlayAdmin'); window.location.href = 'login.html'; }
+
+  try {
+    if (typeof firebase === 'undefined') throw new Error('Firebase SDK no cargó');
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    document.getElementById('estadoConexion').className = 'estado-conexion estado-ok';
+    document.getElementById('estadoConexion').innerHTML = '<i class="fas fa-check-circle"></i> Conectado - Cargando series...';
+  } catch (e) {
+    document.getElementById('estadoConexion').className = 'estado-conexion estado-error';
+    document.getElementById('estadoConexion').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error: ' + e.message;
+  }
+
+  function toggleTheme() {
+    const body = document.body;
+    const icon = document.getElementById('themeIcon');
+    const current = body.getAttribute('data-theme');
+    const nuevo = current === 'dark' ? 'light' : 'dark';
+    body.setAttribute('data-theme', nuevo);
+    localStorage.setItem('nubaraPlayAdminTheme', nuevo);
+    icon.className = nuevo === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  }
+  (function() {
+    const saved = localStorage.getItem('nubaraPlayAdminTheme') || 'dark';
+    document.body.setAttribute('data-theme', saved);
+    document.getElementById('themeIcon').className = saved === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  })();
+
+  async function cargarSeries() {
+    if (!db) return;
+    try {
+      const snap = await db.collection("series").get();
+      seriesLocales = [];
+      snap.forEach(doc => seriesLocales.push({ id: doc.id, ...doc.data() }));
+      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-check-circle"></i> ${seriesLocales.length} series cargadas`;
+      renderizarTabla();
+    } catch (error) {
+      document.getElementById('estadoConexion').className = 'estado-conexion estado-error';
+      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-exclamation-triangle"></i> Error: ${error.message}`;
+    }
+  }
+
+  function renderizarTabla() {
+    const tbody = document.getElementById('tablaSeries');
+    const busqueda = document.getElementById('buscarSerie').value.toLowerCase();
+    let filtradas = seriesLocales;
+    if (busqueda) {
+      filtradas = filtradas.filter(s => (s.nombre || '').toLowerCase().includes(busqueda) || (s.genero || '').toLowerCase().includes(busqueda));
+    }
+    document.getElementById('totalSeries').textContent = seriesLocales.length;
+
+    if (filtradas.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="text-center">No hay series</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = '';
+    filtradas.sort((a, b) => (a.nombre || '').localeCompare(b.nombre || '')).forEach(s => {
+      const poster = s.poster ? `<img src="${s.poster}" class="poster-mini" onerror="this.style.display='none'">` : '<i class="fas fa-tv text-muted"></i>';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${poster}</td>
+        <td><strong>${s.nombre || '-'}</strong></td>
+        <td>${s.genero || '-'}</td>
+        <td>${s.anio || '-'}</td>
+        <td><span class="badge-temporada">${s.temporadas || 0} temp</span></td>
+        <td><span class="badge-episodios">${s.episodios || 0} eps</span></td>
+        <td>
+          <button class="btn btn-sm btn-primary" onclick="editarSerie('${s.id}')"><i class="fas fa-edit"></i></button>
+          <button class="btn btn-sm btn-danger" onclick="borrarSerie('${s.id}')"><i class="fas fa-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function filtrarTabla() { renderizarTabla(); }
+
+  async function guardarSerie() {
+    const id = document.getElementById('serieId').value;
+    const data = {
+      nombre: document.getElementById('serieNombre').value.trim(),
+      poster: document.getElementById('seriePoster').value.trim(),
+      genero: document.getElementById('serieGenero').value.trim(),
+      anio: parseInt(document.getElementById('serieAnio').value) || null,
+      rating: parseFloat(document.getElementById('serieRating').value) || null,
+      temporadas: parseInt(document.getElementById('serieTemporadas').value) || 1,
+      episodios: parseInt(document.getElementById('serieEpisodios').value) || 0,
+      sinopsis: document.getElementById('serieSinopsis').value.trim(),
+      fechaAgregado: new Date()
+    };
+
+    if (!data.nombre) return Swal.fire('Error', 'El nombre es obligatorio', 'error');
+
+    try {
+      if (id) {
+        await db.collection("series").doc(id).update(data);
+        Swal.fire('¡Actualizado!', 'Serie actualizada', 'success');
+      } else {
+        await db.collection("series").add(data);
+        Swal.fire('¡Éxito!', 'Serie agregada', 'success');
+      }
+      limpiarForm();
+      cargarSeries();
+    } catch (error) {
+      Swal.fire('Error', 'No se pudo guardar: ' + error.message, 'error');
+    }
+  }
+
+  function editarSerie(id) {
+    const serie = seriesLocales.find(s => s.id === id);
+    if (!serie) return;
+    document.getElementById('serieId').value = serie.id;
+    document.getElementById('serieNombre').value = serie.nombre || '';
+    document.getElementById('seriePoster').value = serie.poster || '';
+    document.getElementById('serieGenero').value = serie.genero || '';
+    document.getElementById('serieAnio').value = serie.anio || '';
+    document.getElementById('serieRating').value = serie.rating || '';
+    document.getElementById('serieTemporadas').value = serie.temporadas || 1;
+    document.getElementById('serieEpisodios').value = serie.episodios || 0;
+    document.getElementById('serieSinopsis').value = serie.sinopsis || '';
+    document.getElementById('formTitle').innerHTML = '✏️ Editar Serie';
+    document.getElementById('btnText').textContent = 'Actualizar';
+    document.getElementById('btnIcon').className = 'fas fa-sync';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function borrarSerie(id) {
+    Swal.fire({ title: '¿Eliminar serie?', icon: 'warning', showCancelButton: true, confirmButtonText: 'Sí, eliminar' }).then(async (r) => {
+      if (r.isConfirmed) { await db.collection("series").doc(id).delete(); Swal.fire('Eliminado', 'Serie eliminada', 'success'); cargarSeries(); }
+    });
+  }
+
+  function limpiarForm() {
+    document.getElementById('serieId').value = '';
+    document.getElementById('serieNombre').value = '';
+    document.getElementById('seriePoster').value = '';
+    document.getElementById('serieGenero').value = '';
+    document.getElementById('serieAnio').value = '';
+    document.getElementById('serieRating').value = '';
+    document.getElementById('serieTemporadas').value = '';
+    document.getElementById('serieEpisodios').value = '';
+    document.getElementById('serieSinopsis').value = '';
+    document.getElementById('formTitle').innerHTML = '➕ Agregar Serie';
+    document.getElementById('btnText').textContent = 'Guardar';
+    document.getElementById('btnIcon').className = 'fas fa-save';
+  }
+
+  if (db) cargarSeries();
+</script>
+</body>
+</html>
