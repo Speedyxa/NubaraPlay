@@ -146,41 +146,32 @@
       letter-spacing: 3px; text-transform: uppercase;
     }
 
-    /* ✅ SELECTOR ADMIN/CLIENTE */
-    .mode-selector {
-      display: flex;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 14px;
-      padding: 5px;
-      margin-bottom: 25px;
-      border: 1px solid var(--border);
-    }
-    .mode-btn {
-      flex: 1;
-      padding: 12px;
-      background: transparent;
-      border: none;
-      border-radius: 10px;
-      color: var(--text-muted);
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s;
+    /* ✅ INDICADOR INTELIGENTE */
+    .smart-indicator {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-    }
-    .mode-btn.active {
-      background: linear-gradient(135deg, var(--primary), #ff416c);
-      color: #fff;
-      box-shadow: 0 5px 20px var(--primary-glow);
-    }
-    .mode-btn:hover:not(.active) {
-      color: var(--text);
+      gap: 10px;
+      padding: 12px 20px;
       background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 25px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.4s;
     }
+    .smart-indicator.admin-mode {
+      background: rgba(229, 9, 20, 0.1);
+      border-color: rgba(229, 9, 20, 0.3);
+      color: #ff6b7a;
+    }
+    .smart-indicator.client-mode {
+      background: rgba(82, 181, 75, 0.1);
+      border-color: rgba(82, 181, 75, 0.3);
+      color: #52b54b;
+    }
+    .smart-indicator i { font-size: 16px; }
 
     .form-group { margin-bottom: 20px; position: relative; }
     .form-label {
@@ -197,12 +188,25 @@
       color: var(--text); font-size: 15px;
       font-family: 'Inter', sans-serif; font-weight: 500;
       outline: none; transition: all 0.3s;
+      letter-spacing: 2px;
     }
-    .form-input::placeholder { color: rgba(255, 255, 255, 0.3); }
+    .form-input::placeholder { color: rgba(255, 255, 255, 0.3); letter-spacing: 0; }
     .form-input:focus {
       border-color: var(--primary);
       background: rgba(229, 9, 20, 0.05);
       box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.1), 0 0 20px rgba(229, 9, 20, 0.2);
+    }
+    .form-input.code-input {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 12px;
+      padding: 20px;
+      font-family: 'Space Grotesk', monospace;
+    }
+    .form-input.code-input::placeholder {
+      letter-spacing: 4px;
+      font-size: 14px;
     }
     .toggle-password {
       position: absolute; right: 18px; top: 50%;
@@ -273,14 +277,13 @@
     }
     .back-link:hover { color: var(--primary); }
 
-    .form-group, .btn-login, .login-footer, .mode-selector {
+    .form-group, .btn-login, .login-footer, .smart-indicator {
       opacity: 0; animation: fadeUp 0.6s forwards;
     }
-    .mode-selector { animation-delay: 0.1s; }
-    .form-group:nth-child(1) { animation-delay: 0.2s; }
-    .form-group:nth-child(2) { animation-delay: 0.3s; }
-    .btn-login { animation-delay: 0.4s; }
-    .login-footer { animation-delay: 0.5s; }
+    .smart-indicator { animation-delay: 0.1s; }
+    .form-group { animation-delay: 0.2s; }
+    .btn-login { animation-delay: 0.3s; }
+    .login-footer { animation-delay: 0.4s; }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
@@ -306,14 +309,10 @@
         <p class="logo-subtitle">Iniciar Sesión</p>
       </div>
 
-      <!-- ✅ SELECTOR DE MODO -->
-      <div class="mode-selector">
-        <button type="button" class="mode-btn active" data-mode="cliente" onclick="cambiarModo('cliente')">
-          <i class="fas fa-user"></i> Cliente
-        </button>
-        <button type="button" class="mode-btn" data-mode="admin" onclick="cambiarModo('admin')">
-          <i class="fas fa-shield-halved"></i> Admin
-        </button>
+      <!-- ✅ INDICADOR INTELIGENTE -->
+      <div class="smart-indicator" id="smartIndicator">
+        <i class="fas fa-keyboard" id="indicatorIcon"></i>
+        <span id="indicatorText">Escribe tu código o contraseña</span>
       </div>
 
       <div class="error-message" id="errorMsg">
@@ -322,21 +321,20 @@
       </div>
 
       <form id="loginForm" onsubmit="return handleLogin(event)">
-        <!-- Campo email (solo para cliente) -->
-        <div class="form-group" id="emailGroup">
-          <label class="form-label">Correo Electrónico</label>
-          <div class="input-wrapper">
-            <input type="email" id="email" class="form-input" placeholder="tu@email.com" autocomplete="email">
-            <i class="fas fa-envelope input-icon" style="position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--text-muted);"></i>
-          </div>
-        </div>
-
-        <!-- Campo contraseña -->
         <div class="form-group">
-          <label class="form-label" id="passwordLabel">Contraseña</label>
+          <label class="form-label" id="inputLabel">Código de Acceso</label>
           <div class="input-wrapper">
-            <input type="password" id="password" class="form-input" placeholder="Ingresa tu contraseña" autocomplete="current-password" required>
-            <button type="button" class="toggle-password" onclick="togglePassword()">
+            <input 
+              type="text" 
+              id="accessCode" 
+              class="form-input" 
+              placeholder="Escribe aquí..."
+              autocomplete="off"
+              maxlength="10"
+              oninput="detectarTipo()"
+              required
+            >
+            <button type="button" class="toggle-password" onclick="toggleVisibility()">
               <i class="fas fa-eye" id="eyeIcon"></i>
             </button>
           </div>
@@ -344,7 +342,7 @@
 
         <button type="submit" class="btn-login" id="btnLogin">
           <span class="btn-icon"><i class="fas fa-arrow-right-to-bracket"></i></span>
-          <span class="btn-text" id="btnText">Ingresar como Cliente</span>
+          <span class="btn-text" id="btnText">Ingresar</span>
           <div class="spinner"></div>
         </button>
       </form>
@@ -387,11 +385,11 @@
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
 
-    let modoActual = 'cliente';
+    let modoDetectado = null; // 'admin' o 'client'
 
-    // 👁️ Toggle password
-    function togglePassword() {
-      const input = document.getElementById('password');
+    // 👁️ Toggle visibilidad
+    function toggleVisibility() {
+      const input = document.getElementById('accessCode');
       const icon = document.getElementById('eyeIcon');
       if (input.type === 'password') {
         input.type = 'text';
@@ -402,45 +400,67 @@
       }
     }
 
-    // 🔄 Cambiar modo
-    function cambiarModo(modo) {
-      modoActual = modo;
-      
-      // Actualizar botones
-      document.querySelectorAll('.mode-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mode === modo);
-      });
-      
-      // Mostrar/ocultar email
-      const emailGroup = document.getElementById('emailGroup');
-      emailGroup.style.display = modo === 'cliente' ? 'block' : 'none';
-      
-      // Actualizar label y botón
-      document.getElementById('passwordLabel').textContent = 
-        modo === 'admin' ? 'Contraseña de Administrador' : 'Contraseña';
-      document.getElementById('btnText').textContent = 
-        modo === 'admin' ? 'Ingresar como Admin' : 'Ingresar como Cliente';
-      
-      // Limpiar errores
-      document.getElementById('errorMsg').classList.remove('visible');
-      document.getElementById('password').value = '';
-      document.getElementById('email').value = '';
+    // 🧠 DETECTAR INTELIGENTEMENTE el tipo de acceso
+    function detectarTipo() {
+      const input = document.getElementById('accessCode');
+      const value = input.value.trim();
+      const indicator = document.getElementById('smartIndicator');
+      const indicatorIcon = document.getElementById('indicatorIcon');
+      const indicatorText = document.getElementById('indicatorText');
+      const inputLabel = document.getElementById('inputLabel');
+      const btnText = document.getElementById('btnText');
+
+      // Limpiar clases
+      indicator.classList.remove('admin-mode', 'client-mode');
+
+      if (value.length === 0) {
+        modoDetectado = null;
+        indicatorIcon.className = 'fas fa-keyboard';
+        indicatorText.textContent = 'Escribe tu código o contraseña';
+        inputLabel.textContent = 'Código de Acceso';
+        btnText.textContent = 'Ingresar';
+        input.classList.remove('code-input');
+        input.type = 'password';
+        return;
+      }
+
+      // ✅ Si son exactamente 5 dígitos numéricos → CLIENTE
+      if (/^\d{5}$/.test(value)) {
+        modoDetectado = 'client';
+        indicator.classList.add('client-mode');
+        indicatorIcon.className = 'fas fa-user';
+        indicatorText.textContent = 'Modo Cliente detectado';
+        inputLabel.textContent = 'Código de 5 cifras';
+        btnText.textContent = 'Entrar como Cliente';
+        input.classList.add('code-input');
+        input.type = 'text';
+      } 
+      // ✅ Si es la contraseña admin → ADMIN
+      else if (value === '1971' || value.length > 0) {
+        modoDetectado = 'admin';
+        indicator.classList.add('admin-mode');
+        indicatorIcon.className = 'fas fa-shield-halved';
+        indicatorText.textContent = 'Modo Administrador detectado';
+        inputLabel.textContent = 'Contraseña Admin';
+        btnText.textContent = 'Entrar como Admin';
+        input.classList.remove('code-input');
+        input.type = 'password';
+      }
     }
 
-    // 🔐 Login
+    // 🔐 LOGIN INTELIGENTE
     async function handleLogin(e) {
       e.preventDefault();
       
-      const password = document.getElementById('password').value.trim();
-      const email = document.getElementById('email').value.trim();
+      const code = document.getElementById('accessCode').value.trim();
       const btn = document.getElementById('btnLogin');
       const errorMsg = document.getElementById('errorMsg');
       const errorText = document.getElementById('errorText');
       
       errorMsg.classList.remove('visible');
       
-      if (!password) {
-        errorText.textContent = 'Por favor ingresa la contraseña';
+      if (!code) {
+        errorText.textContent = 'Por favor ingresa tu código';
         errorMsg.classList.add('visible');
         return false;
       }
@@ -448,11 +468,11 @@
       btn.classList.add('loading');
 
       try {
-        if (modoActual === 'admin') {
-          // ✅ LOGIN ADMIN
+        // ✅ MODO ADMIN (cualquier cosa que no sea 5 dígitos)
+        if (modoDetectado === 'admin' || !/^\d{5}$/.test(code)) {
           await new Promise(r => setTimeout(r, 800));
           
-          if (password === '1971') {
+          if (code === '1971') {
             localStorage.setItem('nubaraPlayAdmin', JSON.stringify({
               logged: true,
               tipo: 'admin',
@@ -464,69 +484,46 @@
             errorMsg.classList.add('visible');
             btn.classList.remove('loading');
           }
-          
-        } else {
-          // ✅ LOGIN CLIENTE (Firebase)
-          if (!email) {
-            errorText.textContent = 'Por favor ingresa tu correo';
+        } 
+        // ✅ MODO CLIENTE (5 dígitos numéricos)
+        else {
+          // Buscar código en Firebase
+          const snapshot = await db.collection('usuarios')
+            .where('codigo', '==', code)
+            .get();
+
+          if (snapshot.empty) {
+            errorText.textContent = 'Código no válido o expirado';
             errorMsg.classList.add('visible');
             btn.classList.remove('loading');
             return false;
           }
 
-          // Buscar usuario en Firestore
-          const usuariosRef = db.collection('usuarios');
-          const snapshot = await usuariosRef
-            .where('email', '==', email.toLowerCase())
-            .where('password', '==', password)
-            .get();
-
-          if (snapshot.empty) {
-            // Intentar solo con email (sin password en DB)
-            const snapshot2 = await usuariosRef
-              .where('email', '==', email.toLowerCase())
-              .get();
-            
-            if (snapshot2.empty) {
-              errorText.textContent = 'Usuario no encontrado';
-              errorMsg.classList.add('visible');
-              btn.classList.remove('loading');
-              return false;
-            }
-
-            // Usuario existe, verificar password
-            const user = snapshot2.docs[0].data();
-            if (user.password && user.password !== password) {
-              errorText.textContent = 'Contraseña incorrecta';
-              errorMsg.classList.add('visible');
-              btn.classList.remove('loading');
-              return false;
-            }
-
-            // Login exitoso
-            localStorage.setItem('nubaraPlayUser', JSON.stringify({
-              logged: true,
-              tipo: user.tipo || 'demo',
-              email: user.email,
-              nombre: user.nombre || 'Usuario',
-              fecha: new Date().toISOString()
-            }));
-            window.location.href = 'index.html';
-          } else {
-            const user = snapshot.docs[0].data();
-            localStorage.setItem('nubaraPlayUser', JSON.stringify({
-              logged: true,
-              tipo: user.tipo || 'demo',
-              email: user.email,
-              nombre: user.nombre || 'Usuario',
-              fecha: new Date().toISOString()
-            }));
-            window.location.href = 'index.html';
+          const user = snapshot.docs[0].data();
+          
+          // Verificar si está activo
+          if (user.activo === false) {
+            errorText.textContent = 'Cuenta suspendida. Contacta al admin.';
+            errorMsg.classList.add('visible');
+            btn.classList.remove('loading');
+            return false;
           }
+
+          // Login exitoso
+          localStorage.setItem('nubaraPlayUser', JSON.stringify({
+            logged: true,
+            tipo: user.tipo || 'cliente',
+            codigo: user.codigo,
+            nombre: user.nombre || 'Usuario',
+            email: user.email || '',
+            fecha: new Date().toISOString()
+          }));
+
+          window.location.href = 'index.html';
         }
       } catch (error) {
         console.error('Error login:', error);
-        errorText.textContent = 'Error de conexión: ' + error.message;
+        errorText.textContent = 'Error de conexión';
         errorMsg.classList.add('visible');
         btn.classList.remove('loading');
       }
@@ -536,7 +533,7 @@
 
     // Focus automático
     window.addEventListener('load', () => {
-      document.getElementById('password').focus();
+      document.getElementById('accessCode').focus();
     });
   </script>
 </body>
