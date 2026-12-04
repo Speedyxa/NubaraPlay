@@ -346,29 +346,77 @@
 
         // 📝 REGISTRAR REPRODUCCIÓN EN FIREBASE
         function registrarReproduccion(contenidoId, contenidoNombre, tipo) {
-            if (!db) return; // Si Firebase no está disponible, no hace nada
-            
+            if (!db) return;
             const userData = savedUser ? JSON.parse(savedUser) : null;
             const userId = userData?.codigo || userData?.nombre || 'anonimo';
-            
             try {
                 db.collection('reproducciones').add({
                     contenidoId: contenidoId,
                     contenidoNombre: contenidoNombre || 'Sin nombre',
-                    tipo: tipo, // 'canal', 'pelicula', 'serie'
+                    tipo: tipo,
                     userId: userId,
-                    duracion: 0, // Se puede actualizar después
+                    duracion: 0,
                     fecha: new Date(),
-                    dispositivo: /Mobi|Android/i.test(navigator.userAgent) ? 'Móvil' : 'Escritorio',
-                    userAgent: navigator.userAgent.substring(0, 100)
-                }).then(() => {
-                    console.log('✅ Reproducción registrada:', contenidoNombre);
-                }).catch(err => {
-                    console.warn('No se pudo registrar reproducción:', err.message);
-                });
-            } catch (e) {
-                console.warn('Error registrando:', e);
+                    dispositivo: /Mobi|Android/i.test(navigator.userAgent) ? 'Móvil' : 'Escritorio'
+                }).then(() => { console.log('✅ Reproducción registrada:', contenidoNombre); })
+                .catch(err => { console.warn('No se pudo registrar:', err.message); });
+            } catch (e) { console.warn('Error registrando:', e); }
+        }
+
+        // ✅ FUNCIÓN MEJORADA CON PROXY CORS
+        function reproducirDirecto(streamUrl) {
+            const loading = document.getElementById('embyLoading');
+            const buffer = document.getElementById('bufferIndicator');
+            
+            console.log('🎬 URL original:', streamUrl);
+            
+            // ✅ Detectar si es URL con token de Akamai u otros dominios protegidos
+            const esProtegida = streamUrl.includes('akamaized.net') || 
+                                streamUrl.includes('hdntl=') || 
+                                streamUrl.includes('token=') ||
+                                streamUrl.includes('secure.');
+            
+            // Si es URL protegida, usar proxy CORS
+            let finalUrl = streamUrl;
+            if (esProtegida) {
+                // Proxy CORS para bypassear restricciones
+                finalUrl = `https://corsproxy.io/?${encodeURIComponent(streamUrl)}`;
+                console.log('🔄 URL protegida detectada - Usando proxy CORS');
+                console.log('🔄 URL final:', finalUrl);
             }
+            
+            const tipo = detectarTipoStream(finalUrl);
+            
+            let mimeType = 'application/x-mpegURL';
+            if (tipo === 'dash') mimeType = 'application/dash+xml';
+            else if (tipo === 'mp4') mimeType = 'video/mp4';
+            else if (tipo === 'webm') mimeType = 'video/webm';
+            else if (tipo === 'ogg') mimeType = 'video/ogg';
+            
+            console.log('🎬 Reproduciendo:', finalUrl, '| Tipo:', tipo);
+            
+            player.src({ src: finalUrl, type: mimeType });
+            
+            player.ready(() => {
+                player.play().catch(e => {
+                    console.log('⚠️ Autoplay bloqueado:', e);
+                    showToast('👆 Presiona play para iniciar');
+                });
+            });
+            
+            player.on('loadedmetadata', () => { console.log('✅ Metadata cargada'); loading.classList.remove('visible'); });
+            player.on('error', () => {
+                console.error('❌ Error:', player.error());
+                loading.classList.remove('visible');
+                const error = player.error();
+                if (error) {
+                    const msgs = { 1: '⏳ Video abortado', 2: '🌐 Error de red', 3: '🎬 Error al decodificar', 4: '❌ Formato no soportado' };
+                    showToast(msgs[error.code] || '❌ Error al cargar');
+                }
+            });
+            player.on('waiting', () => buffer.classList.add('visible'));
+            player.on('playing', () => { buffer.classList.remove('visible'); loading.classList.remove('visible'); });
+            player.on('canplay', () => loading.classList.remove('visible'));
         }
 
         function startAmbientMode() {
@@ -509,43 +557,6 @@
             if (lower.includes('.webm')) return 'webm';
             if (lower.includes('.ogg') || lower.includes('.ogv')) return 'ogg';
             return 'hls';
-        }
-
-        function reproducirDirecto(streamUrl) {
-            const loading = document.getElementById('embyLoading');
-            const buffer = document.getElementById('bufferIndicator');
-            const tipo = detectarTipoStream(streamUrl);
-            
-            console.log('🎬 Reproduciendo:', streamUrl, '| Tipo:', tipo);
-            
-            let mimeType = 'application/x-mpegURL';
-            if (tipo === 'dash') mimeType = 'application/dash+xml';
-            else if (tipo === 'mp4') mimeType = 'video/mp4';
-            else if (tipo === 'webm') mimeType = 'video/webm';
-            else if (tipo === 'ogg') mimeType = 'video/ogg';
-            
-            player.src({ src: streamUrl, type: mimeType });
-            
-            player.ready(() => {
-                player.play().catch(e => {
-                    console.log('⚠️ Autoplay bloqueado:', e);
-                    showToast('👆 Presiona play para iniciar');
-                });
-            });
-            
-            player.on('loadedmetadata', () => { console.log('✅ Metadata cargada'); loading.classList.remove('visible'); });
-            player.on('error', () => {
-                console.error('❌ Error:', player.error());
-                loading.classList.remove('visible');
-                const error = player.error();
-                if (error) {
-                    const msgs = { 1: '⏳ Video abortado', 2: '🌐 Error de red', 3: '🎬 Error al decodificar', 4: '❌ Formato no soportado' };
-                    showToast(msgs[error.code] || '❌ Error al cargar');
-                }
-            });
-            player.on('waiting', () => buffer.classList.add('visible'));
-            player.on('playing', () => { buffer.classList.remove('visible'); loading.classList.remove('visible'); });
-            player.on('canplay', () => loading.classList.remove('visible'));
         }
 
         function initPlayer() {
