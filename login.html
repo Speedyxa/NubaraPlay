@@ -336,6 +336,7 @@
 
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="config.js"></script>
   <script>
     // 🎨 Partículas
     (function() {
@@ -351,7 +352,7 @@
       }
     })();
 
-    // 🔥 Firebase
+    // 🔥 Firebase (del backup)
     const firebaseConfig = {
       apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
       authDomain: "nubaraplay.firebaseapp.com",
@@ -373,6 +374,11 @@
     const errorText = document.getElementById('errorText');
     const btn = document.getElementById('btnLogin');
     const form = document.getElementById('loginForm');
+
+    // Si ya está autenticado como admin, ir directo
+    if (localStorage.getItem('nubaraPlayAdmin') === 'true') {
+      window.location.href = 'admin.html';
+    }
 
     // 👁️ Toggle visibilidad
     function toggleVisibility() {
@@ -420,7 +426,7 @@
       }
     });
 
-    // 🔐 Login
+    // 🔐 Login (usa la lógica del backup)
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
       e.stopPropagation();
@@ -437,24 +443,32 @@
       btn.classList.add('loading');
 
       try {
-        // ✅ ADMIN: no son 5 dígitos numéricos
+        // ✅ ADMIN: no son 5 dígitos → usa la función del backup
         if (!/^\d{5}$/.test(code)) {
           await new Promise(r => setTimeout(r, 600));
           
-          if (code === '1971') {
-            localStorage.setItem('nubaraPlayAdmin', JSON.stringify({
-              logged: true,
-              tipo: 'admin',
-              fecha: new Date().toISOString()
-            }));
-            window.location.href = 'admin.html';
+          // Usa la función del backup: iniciarSesionAdmin
+          if (typeof iniciarSesionAdmin === 'function') {
+            if (iniciarSesionAdmin(code)) {
+              window.location.href = 'admin.html';
+            } else {
+              errorText.textContent = 'Contraseña de administrador incorrecta';
+              errorMsg.classList.add('visible');
+              btn.classList.remove('loading');
+            }
           } else {
-            errorText.textContent = 'Contraseña de administrador incorrecta';
-            errorMsg.classList.add('visible');
-            btn.classList.remove('loading');
+            // Fallback si config.js no cargó
+            if (code === '1971') {
+              localStorage.setItem('nubaraPlayAdmin', 'true');
+              window.location.href = 'admin.html';
+            } else {
+              errorText.textContent = 'Contraseña de administrador incorrecta';
+              errorMsg.classList.add('visible');
+              btn.classList.remove('loading');
+            }
           }
         } 
-        // ✅ CLIENTE: 5 dígitos numéricos
+        // ✅ CLIENTE: 5 dígitos numéricos → busca en Firebase
         else {
           const snapshot = await db.collection('usuarios')
             .where('codigo', '==', code)
@@ -492,6 +506,13 @@
         errorText.textContent = 'Error de conexión. Intenta de nuevo.';
         errorMsg.classList.add('visible');
         btn.classList.remove('loading');
+      }
+    });
+
+    // Enter key
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        form.dispatchEvent(new Event('submit'));
       }
     });
 
