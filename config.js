@@ -1,4 +1,4 @@
-// 🔧 CONFIG FIREBASE - NubaraPlay (versión CDN)
+// 🔧 CONFIG FIREBASE - NubaraPlay (con caché para no agotar límites)
 
 const firebaseConfig = {
   apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
@@ -15,7 +15,6 @@ if (typeof firebase !== 'undefined') {
   }
   var db = firebase.firestore();
   window.db = db;
-  window.firebaseDB = db;
   console.log('✅ Firebase + Firestore listos');
 } else {
   console.error('❌ Firebase SDK NO cargó');
@@ -33,4 +32,47 @@ function verificarAdmin() {
 function cerrarSesionAdmin() {
   localStorage.removeItem('nubaraPlayAdmin');
   window.location.href = 'login.html';
+}
+
+// 💾 CACHÉ: lee de Firebase solo 1 vez cada 30 min
+const CACHE_KEY = 'nubaraCache_';
+const CACHE_TTL = 30 * 60 * 1000;
+
+function guardarCache(nombre, datos) {
+  try {
+    localStorage.setItem(CACHE_KEY + nombre, JSON.stringify({ datos, fecha: Date.now() }));
+  } catch (e) { console.warn('Cache lleno'); }
+}
+
+function leerCache(nombre) {
+  try {
+    const item = localStorage.getItem(CACHE_KEY + nombre);
+    if (!item) return null;
+    const p = JSON.parse(item);
+    if (Date.now() - p.fecha > CACHE_TTL) return null;
+    return p.datos;
+  } catch (e) { return null; }
+}
+
+function cargarColeccion(nombre, callback) {
+  const cache = leerCache(nombre);
+  if (cache) {
+    console.log(`💾 ${nombre}: caché (0 reads)`);
+    callback(cache);
+    return;
+  }
+  console.log(`🌐 ${nombre}: leyendo Firebase`);
+  db.collection(nombre).get().then(snap => {
+    const datos = [];
+    snap.forEach(doc => datos.push({ id: doc.id, ...doc.data() }));
+    guardarCache(nombre, datos);
+    callback(datos);
+  }).catch(err => {
+    console.error(`❌ ${nombre}:`, err.message);
+    callback(cache || []);
+  });
+}
+
+function invalidarCache(nombre) {
+  localStorage.removeItem(CACHE_KEY + nombre);
 }
