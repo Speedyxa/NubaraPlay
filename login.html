@@ -296,36 +296,3 @@
   </script>
 </body>
 </html>
-```
-
----
-
-## 📄 `index.html` - Solo redirige al login
-
-```html
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NubaraPlay</title>
-  <style>
-    body { margin: 0; background: #0a0a0f; color: #fff; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; flex-direction: column; gap: 20px; }
-    .logo { font-size: 48px; font-weight: 900; background: linear-gradient(135deg, #fff, #e50914); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: pulse 2s infinite; }
-    .loading { display: flex; align-items: center; gap: 10px; color: #8a8a9a; font-size: 16px; }
-    .spinner { width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.1); border-top-color: #e50914; border-radius: 50%; animation: spin 0.8s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
-  </style>
-</head>
-<body>
-  <div class="logo">NubaraPlay</div>
-  <div class="loading">
-    <div class="spinner"></div>
-    Redirigiendo al login...
-  </div>
-  <script>
-    setTimeout(() => { window.location.href = 'login.html'; }, 1500);
-  </script>
-</body>
-</html>
