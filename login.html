@@ -1,3 +1,8 @@
+# 🎯 Tienes toda la razón. UN SOLO LOGIN. Aquí está.
+
+## 📄 `login.html` - DEFINITIVO
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -155,7 +160,6 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
   <script>
-    // 🎨 Partículas
     (function() {
       const container = document.getElementById('particles');
       for (let i = 0; i < 50; i++) {
@@ -169,7 +173,6 @@
       }
     })();
 
-    // 🔥 Firebase
     const firebaseConfig = {
       apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
       authDomain: "nubaraplay.firebaseapp.com",
@@ -192,7 +195,6 @@
     const btn = document.getElementById('btnLogin');
     const form = document.getElementById('loginForm');
 
-    // 👁️ Toggle visibilidad
     function toggleVisibility() {
       const icon = document.getElementById('eyeIcon');
       if (input.type === 'password') {
@@ -204,7 +206,6 @@
       }
     }
 
-    // 🧠 Detectar tipo mientras escribe
     input.addEventListener('input', function() {
       const value = this.value.trim();
       indicator.classList.remove('admin-mode', 'client-mode');
@@ -218,7 +219,6 @@
         return;
       }
 
-      // ✅ 5 dígitos numéricos = CLIENTE
       if (/^\d{5}$/.test(value)) {
         indicator.classList.add('client-mode');
         indicatorIcon.className = 'fas fa-user';
@@ -226,9 +226,7 @@
         inputLabel.textContent = 'Código de 5 cifras';
         btnText.textContent = 'Entrar como Cliente';
         input.classList.add('code-mode');
-      } 
-      // ✅ Cualquier otra cosa = ADMIN
-      else {
+      } else {
         indicator.classList.add('admin-mode');
         indicatorIcon.className = 'fas fa-shield-halved';
         indicatorText.textContent = '🛡️ Modo Administrador';
@@ -238,7 +236,6 @@
       }
     });
 
-    // 🔐 Login
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
       e.stopPropagation();
@@ -255,11 +252,8 @@
       btn.classList.add('loading');
 
       try {
-        // ✅ ADMIN: no son 5 dígitos
         if (!/^\d{5}$/.test(code)) {
           await new Promise(r => setTimeout(r, 600));
-          
-          // ✅ CONTRASEÑA ADMIN: 1971
           if (code === '1971') {
             localStorage.setItem('nubaraPlayAdmin', 'true');
             localStorage.removeItem('nubaraPlayUser');
@@ -269,27 +263,21 @@
             errorMsg.classList.add('visible');
             btn.classList.remove('loading');
           }
-        } 
-        // ✅ CLIENTE: 5 dígitos numéricos
-        else {
+        } else {
           const snapshot = await db.collection('usuarios').where('codigo', '==', code).get();
-
           if (snapshot.empty) {
             errorText.textContent = 'Código no válido o expirado';
             errorMsg.classList.add('visible');
             btn.classList.remove('loading');
             return;
           }
-
           const user = snapshot.docs[0].data();
-          
           if (user.activo === false) {
             errorText.textContent = 'Cuenta suspendida. Contacta al admin.';
             errorMsg.classList.add('visible');
             btn.classList.remove('loading');
             return;
           }
-
           localStorage.setItem('nubaraPlayUser', JSON.stringify({
             logged: true,
             tipo: user.tipo || 'cliente',
@@ -299,7 +287,6 @@
             fecha: new Date().toISOString()
           }));
           localStorage.removeItem('nubaraPlayAdmin');
-
           window.location.href = 'ver-canales.html';
         }
       } catch (error) {
@@ -310,8 +297,52 @@
       }
     });
 
-    // Focus automático
     window.addEventListener('load', () => { input.focus(); });
   </script>
 </body>
 </html>
+```
+
+---
+
+## 📄 `index.html` - Solo redirige al login
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NubaraPlay</title>
+  <style>
+    body { margin: 0; background: #0a0a0f; color: #fff; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; flex-direction: column; gap: 20px; }
+    .logo { font-size: 48px; font-weight: 900; background: linear-gradient(135deg, #fff, #e50914); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: pulse 2s infinite; }
+    .loading { display: flex; align-items: center; gap: 10px; color: #8a8a9a; font-size: 16px; }
+    .spinner { width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.1); border-top-color: #e50914; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+  </style>
+</head>
+<body>
+  <div class="logo">NubaraPlay</div>
+  <div class="loading">
+    <div class="spinner"></div>
+    Redirigiendo al login...
+  </div>
+  <script>
+    setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+  </script>
+</body>
+</html>
+```
+
+---
+
+## ✅ Cómo funciona
+
+| Escribes | Resultado |
+|----------|-----------|
+| `1971` | → Admin → `admin.html` |
+| `12345` (5 dígitos) | → Cliente → `ver-canales.html` |
+
+**UN SOLO LOGIN. Sin desmadre. Pega los 2 archivos y listo.** 🎯
