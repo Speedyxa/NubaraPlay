@@ -344,6 +344,14 @@
         let categoriaFiltro = 'todas';
         let ambientAnimFrame = null;
 
+        // ✅ PROXIES CORS (sin registro, gratuitos)
+        const CORS_PROXIES = [
+            url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
+            url => `https://cors.bridged.cc/${url}`,
+            url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+            url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
+        ];
+
         // 📝 REGISTRAR REPRODUCCIÓN EN FIREBASE
         function registrarReproduccion(contenidoId, contenidoNombre, tipo) {
             if (!db) return;
@@ -363,60 +371,87 @@
             } catch (e) { console.warn('Error registrando:', e); }
         }
 
-        // ✅ FUNCIÓN MEJORADA CON PROXY CORS
+        // ✅ FUNCIÓN MEJORADA CON MÚLTIPLES PROXIES
         function reproducirDirecto(streamUrl) {
             const loading = document.getElementById('embyLoading');
             const buffer = document.getElementById('bufferIndicator');
             
             console.log('🎬 URL original:', streamUrl);
             
-            // ✅ Detectar si es URL con token de Akamai u otros dominios protegidos
+            // ✅ Detectar si es URL protegida
             const esProtegida = streamUrl.includes('akamaized.net') || 
                                 streamUrl.includes('hdntl=') || 
                                 streamUrl.includes('token=') ||
                                 streamUrl.includes('secure.');
             
-            // Si es URL protegida, usar proxy CORS
-            let finalUrl = streamUrl;
-            if (esProtegida) {
-                // Proxy CORS para bypassear restricciones
-                finalUrl = `https://corsproxy.io/?${encodeURIComponent(streamUrl)}`;
-                console.log('🔄 URL protegida detectada - Usando proxy CORS');
-                console.log('🔄 URL final:', finalUrl);
+            if (!esProtegida) {
+                // ✅ Canales normales → directo (sin proxy)
+                const tipo = detectarTipoStream(streamUrl);
+                let mimeType = 'application/x-mpegURL';
+                if (tipo === 'dash') mimeType = 'application/dash+xml';
+                else if (tipo === 'mp4') mimeType = 'video/mp4';
+                else if (tipo === 'webm') mimeType = 'video/webm';
+                else if (tipo === 'ogg') mimeType = 'video/ogg';
+                
+                console.log('🎬 Stream directo:', streamUrl, '| Tipo:', tipo);
+                
+                player.src({ src: streamUrl, type: mimeType });
+                player.ready(() => player.play().catch(() => showToast('👆 Presiona play')));
+                player.on('loadedmetadata', () => { loading.classList.remove('visible'); });
+                player.on('error', () => { 
+                    loading.classList.remove('visible'); 
+                    showToast('❌ Error al cargar'); 
+                });
+                player.on('waiting', () => buffer.classList.add('visible'));
+                player.on('playing', () => { buffer.classList.remove('visible'); loading.classList.remove('visible'); });
+                return;
             }
             
-            const tipo = detectarTipoStream(finalUrl);
+            // ✅ Canales protegidos → probar proxies en orden
+            console.log('🔄 URL protegida detectada - probando proxies...');
+            let proxyIndex = 0;
             
-            let mimeType = 'application/x-mpegURL';
-            if (tipo === 'dash') mimeType = 'application/dash+xml';
-            else if (tipo === 'mp4') mimeType = 'video/mp4';
-            else if (tipo === 'webm') mimeType = 'video/webm';
-            else if (tipo === 'ogg') mimeType = 'video/ogg';
-            
-            console.log('🎬 Reproduciendo:', finalUrl, '| Tipo:', tipo);
-            
-            player.src({ src: finalUrl, type: mimeType });
-            
-            player.ready(() => {
-                player.play().catch(e => {
-                    console.log('⚠️ Autoplay bloqueado:', e);
-                    showToast('👆 Presiona play para iniciar');
-                });
-            });
-            
-            player.on('loadedmetadata', () => { console.log('✅ Metadata cargada'); loading.classList.remove('visible'); });
-            player.on('error', () => {
-                console.error('❌ Error:', player.error());
-                loading.classList.remove('visible');
-                const error = player.error();
-                if (error) {
-                    const msgs = { 1: '⏳ Video abortado', 2: '🌐 Error de red', 3: '🎬 Error al decodificar', 4: '❌ Formato no soportado' };
-                    showToast(msgs[error.code] || '❌ Error al cargar');
+            function intentarConProxy() {
+                if (proxyIndex >= CORS_PROXIES.length) {
+                    console.log('❌ Todos los proxies fallaron');
+                    loading.classList.remove('visible');
+                    showToast('❌ Stream no disponible. Intenta más tarde.');
+                    return;
                 }
-            });
-            player.on('waiting', () => buffer.classList.add('visible'));
-            player.on('playing', () => { buffer.classList.remove('visible'); loading.classList.remove('visible'); });
-            player.on('canplay', () => loading.classList.remove('visible'));
+                
+                const proxyUrl = CORS_PROXIES[proxyIndex](streamUrl);
+                console.log(`🔄 Probando proxy ${proxyIndex + 1}:`, proxyUrl);
+                
+                const tipo = detectarTipoStream(proxyUrl);
+                let mimeType = 'application/x-mpegURL';
+                if (tipo === 'dash') mimeType = 'application/dash+xml';
+                else if (tipo === 'mp4') mimeType = 'video/mp4';
+                
+                player.src({ src: proxyUrl, type: mimeType });
+                
+                player.ready(() => {
+                    player.play().catch(() => showToast('👆 Presiona play'));
+                });
+                
+                // Si falla, probar siguiente proxy
+                player.off('error');
+                player.on('error', () => {
+                    console.log(`❌ Proxy ${proxyIndex + 1} falló, probando siguiente...`);
+                    proxyIndex++;
+                    intentarConProxy();
+                });
+                
+                player.on('playing', () => {
+                    console.log(`✅ Proxy ${proxyIndex + 1} funcionó`);
+                    buffer.classList.remove('visible');
+                    loading.classList.remove('visible');
+                });
+                
+                player.on('waiting', () => buffer.classList.add('visible'));
+                player.on('loadedmetadata', () => { loading.classList.remove('visible'); });
+            }
+            
+            intentarConProxy();
         }
 
         function startAmbientMode() {
