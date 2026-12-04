@@ -308,29 +308,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script>
-        // 📝 REGISTRAR REPRODUCCIÓN EN FIREBASE
-async function registrarReproduccion(contenidoId, contenidoNombre, tipo, userId, duracion = 0) {
-  try {
-    await db.collection('reproducciones').add({
-      contenidoId: contenidoId,
-      contenidoNombre: contenidoNombre,
-      tipo: tipo, // 'canal', 'pelicula', 'serie'
-      userId: userId || 'anonimo',
-      duracion: duracion, // en minutos
-      fecha: new Date(),
-      dispositivo: navigator.userAgent.includes('Mobile') ? 'Móvil' : 'Escritorio'
-    });
-    console.log('✅ Reproducción registrada');
-  } catch (e) {
-    console.warn('No se pudo registrar:', e);
-  }
-}
-        const savedUser = localStorage.getItem('nubaraPlayUser');
-        if (!savedUser) { window.location.href = 'index.html'; } 
-        else { document.getElementById('userInfo').textContent = JSON.parse(savedUser).tipo === 'demo' ? 'DEMO' : 'PREMIUM'; }
-
-        function cerrarSesion() { localStorage.removeItem('nubaraPlayUser'); window.location.href = 'index.html'; }
-
+        // 🔥 FIREBASE INLINE
         const firebaseConfig = {
             apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
             authDomain: "nubaraplay.firebaseapp.com",
@@ -339,8 +317,23 @@ async function registrarReproduccion(contenidoId, contenidoNombre, tipo, userId,
             messagingSenderId: "873822057409",
             appId: "1:873822057409:web:f854a974f457eedd0c7540"
         };
-        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-        const db = firebase.firestore();
+        
+        let db = null;
+        try {
+            if (typeof firebase !== 'undefined') {
+                if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+                db = firebase.firestore();
+                console.log('✅ Firebase listo');
+            }
+        } catch (e) {
+            console.warn('Firebase no disponible:', e);
+        }
+
+        const savedUser = localStorage.getItem('nubaraPlayUser');
+        if (!savedUser) { window.location.href = 'index.html'; } 
+        else { document.getElementById('userInfo').textContent = JSON.parse(savedUser).tipo === 'demo' ? 'DEMO' : 'PREMIUM'; }
+
+        function cerrarSesion() { localStorage.removeItem('nubaraPlayUser'); window.location.href = 'index.html'; }
 
         window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50));
 
@@ -350,6 +343,33 @@ async function registrarReproduccion(contenidoId, contenidoNombre, tipo, userId,
         let todosLosCanales = [];
         let categoriaFiltro = 'todas';
         let ambientAnimFrame = null;
+
+        // 📝 REGISTRAR REPRODUCCIÓN EN FIREBASE
+        function registrarReproduccion(contenidoId, contenidoNombre, tipo) {
+            if (!db) return; // Si Firebase no está disponible, no hace nada
+            
+            const userData = savedUser ? JSON.parse(savedUser) : null;
+            const userId = userData?.codigo || userData?.nombre || 'anonimo';
+            
+            try {
+                db.collection('reproducciones').add({
+                    contenidoId: contenidoId,
+                    contenidoNombre: contenidoNombre || 'Sin nombre',
+                    tipo: tipo, // 'canal', 'pelicula', 'serie'
+                    userId: userId,
+                    duracion: 0, // Se puede actualizar después
+                    fecha: new Date(),
+                    dispositivo: /Mobi|Android/i.test(navigator.userAgent) ? 'Móvil' : 'Escritorio',
+                    userAgent: navigator.userAgent.substring(0, 100)
+                }).then(() => {
+                    console.log('✅ Reproducción registrada:', contenidoNombre);
+                }).catch(err => {
+                    console.warn('No se pudo registrar reproducción:', err.message);
+                });
+            } catch (e) {
+                console.warn('Error registrando:', e);
+            }
+        }
 
         function startAmbientMode() {
             const video = document.getElementById('embyVideo');
@@ -458,34 +478,31 @@ async function registrarReproduccion(contenidoId, contenidoNombre, tipo, userId,
             setTimeout(() => toast.classList.remove('visible'), 2000);
         }
 
-        // ✅ FIX: esYouTube ahora acepta IDs puros y tipo guardado
         function esYouTube(url, tipo) {
-            const lower = (url || '').toLowerCase();
-            const clean = (url || '').trim();
-            // 1. URLs de YouTube
+            if (!url) return false;
+            const lower = String(url).toLowerCase();
+            const clean = String(url).trim();
             if (lower.includes('youtube.com') || lower.includes('youtu.be') || lower.includes('youtube-nocookie.com')) return true;
-            // 2. Tipo guardado como youtube en el panel
-            if (tipo === 'youtube') return true;
-            // 3. Channel ID (UC + 22 caracteres)
+            if (String(tipo || '').toLowerCase() === 'youtube') return true;
             if (/^UC[a-zA-Z0-9_-]{22}$/.test(clean)) return true;
-            // 4. Video ID (exactamente 11 caracteres alfanuméricos)
-            if (/^[a-zA-Z0-9_-]{11}$/.test(clean) && !clean.includes('.')) return true;
+            if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return true;
             return false;
         }
 
         function construirYouTubeUrl(url) {
-            if (url.includes('/embed/')) return url;
-            const channelMatch = url.match(/channel=([a-zA-Z0-9_-]+)/);
+            const clean = String(url || '').trim();
+            if (clean.includes('/embed/')) return clean;
+            const channelMatch = clean.match(/channel=([a-zA-Z0-9_-]+)/);
             if (channelMatch) return `https://www.youtube.com/embed/live_stream?channel=${channelMatch[1]}`;
-            const videoMatch = url.match(/(?:v=|youtu\.be\/|\/shorts\/|\/live\/)([a-zA-Z0-9_-]{11})/);
+            const videoMatch = clean.match(/(?:v=|youtu\.be\/|\/shorts\/|\/live\/)([a-zA-Z0-9_-]{11})/);
             if (videoMatch) return `https://www.youtube.com/embed/${videoMatch[1]}?autoplay=1`;
-            if (/^[a-zA-Z0-9_-]{11}$/.test(url.trim())) return `https://www.youtube.com/embed/${url.trim()}?autoplay=1`;
-            if (/^UC[a-zA-Z0-9_-]{22}$/.test(url.trim())) return `https://www.youtube.com/embed/live_stream?channel=${url.trim()}`;
-            return url;
+            if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return `https://www.youtube.com/embed/${clean}?autoplay=1`;
+            if (/^UC[a-zA-Z0-9_-]{22}$/.test(clean)) return `https://www.youtube.com/embed/live_stream?channel=${clean}`;
+            return clean;
         }
 
         function detectarTipoStream(url) {
-            const lower = url.toLowerCase();
+            const lower = String(url || '').toLowerCase();
             if (lower.includes('.m3u8')) return 'hls';
             if (lower.includes('.mpd') || lower.includes('dash')) return 'dash';
             if (lower.includes('.mp4')) return 'mp4';
@@ -545,6 +562,12 @@ async function registrarReproduccion(contenidoId, contenidoNombre, tipo, userId,
         }
 
         function abrirReproductor(canal) {
+            console.log('═══════════════════════════════════');
+            console.log('🎬 ABRIR REPRODUCTOR:', canal.nombre);
+            console.log('📡 URL:', canal.url);
+            console.log('🏷️ Tipo guardado:', canal.tipo);
+            console.log('═══════════════════════════════════');
+            
             const embyPlayer = document.getElementById('embyPlayer');
             const loading = document.getElementById('embyLoading');
             const buffer = document.getElementById('bufferIndicator');
@@ -558,17 +581,25 @@ async function registrarReproduccion(contenidoId, contenidoNombre, tipo, userId,
             showChannelTransition(canal);
             if (!player) initPlayer();
             
-            const url = canal.url;
-            const urlLower = (url || '').toLowerCase();
+            const url = String(canal.url || '');
+            const urlLower = url.toLowerCase();
+            const tipoGuardado = String(canal.tipo || '').toLowerCase();
             
-            // ✅ FIX: pasamos canal.tipo a esYouTube
-            const esYT = esYouTube(url, canal.tipo);
-            const esEmbed = canal.tipo === 'iframe' || urlLower.includes('.php') || urlLower.includes('embed') || urlLower.includes('dailymotion') || urlLower.includes('vimeo') || urlLower.includes('twitch');
+            const esYT = esYouTube(url, tipoGuardado);
+            const esEmbed = tipoGuardado === 'iframe' || urlLower.includes('.php') || urlLower.includes('embed') || urlLower.includes('dailymotion') || urlLower.includes('vimeo') || urlLower.includes('twitch');
+            
+            console.log('🔍 esYouTube:', esYT);
+            console.log('🔍 esEmbed:', esEmbed);
             
             if (esYT) {
+                console.log('✅ YOUTUBE DETECTADO → iframe');
+                const ytUrl = construirYouTubeUrl(url);
+                console.log('🎬 URL final:', ytUrl);
+                
                 loading.classList.remove('visible');
                 player.pause();
                 document.getElementById('embyVideo').style.display = 'none';
+                
                 let iframe = document.getElementById('embyIframe');
                 if (!iframe) {
                     iframe = document.createElement('iframe');
@@ -578,14 +609,15 @@ async function registrarReproduccion(contenidoId, contenidoNombre, tipo, userId,
                     iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
                     embyPlayer.appendChild(iframe);
                 }
-                const ytUrl = construirYouTubeUrl(url);
-                console.log('🎬 YouTube URL:', ytUrl);
                 iframe.src = ytUrl;
                 iframe.style.display = 'block';
+                
             } else if (esEmbed) {
+                console.log('✅ EMBED DETECTADO → iframe');
                 loading.classList.remove('visible');
                 player.pause();
                 document.getElementById('embyVideo').style.display = 'none';
+                
                 let iframe = document.getElementById('embyIframe');
                 if (!iframe) {
                     iframe = document.createElement('iframe');
@@ -597,21 +629,29 @@ async function registrarReproduccion(contenidoId, contenidoNombre, tipo, userId,
                 }
                 iframe.src = url;
                 iframe.style.display = 'block';
+                
             } else {
+                console.log('✅ STREAM DIRECTO → Video.js');
                 document.getElementById('embyVideo').style.display = 'block';
                 const existingIframe = document.getElementById('embyIframe');
                 if (existingIframe) existingIframe.style.display = 'none';
                 reproducirDirecto(url);
             }
             
-            if (canal.id) {
+            // ✅ REGISTRAR REPRODUCCIÓN EN FIREBASE
+            registrarReproduccion(canal.id, canal.nombre, 'canal');
+            
+            // Actualizar visitas en el canal
+            if (canal.id && db) {
                 db.collection("canales").doc(canal.id).update({ visitas: (canal.visitas || 0) + 1 }).catch(() => {});
-                const historial = JSON.parse(localStorage.getItem('nubaraPlayHistorial') || '[]');
-                const index = historial.findIndex(h => h.id === canal.id);
-                if (index > -1) historial.splice(index, 1);
-                historial.unshift({ id: canal.id, nombre: canal.nombre, fecha: new Date() });
-                localStorage.setItem('nubaraPlayHistorial', JSON.stringify(historial.slice(0, 20)));
             }
+            
+            // Guardar en historial local
+            const historial = JSON.parse(localStorage.getItem('nubaraPlayHistorial') || '[]');
+            const index = historial.findIndex(h => h.id === canal.id);
+            if (index > -1) historial.splice(index, 1);
+            historial.unshift({ id: canal.id, nombre: canal.nombre, fecha: new Date() });
+            localStorage.setItem('nubaraPlayHistorial', JSON.stringify(historial.slice(0, 20)));
         }
 
         function cerrarReproductor() {
