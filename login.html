@@ -146,7 +146,6 @@
       letter-spacing: 3px; text-transform: uppercase;
     }
 
-    /* ✅ INDICADOR INTELIGENTE */
     .smart-indicator {
       display: flex;
       align-items: center;
@@ -173,7 +172,7 @@
     }
     .smart-indicator i { font-size: 16px; }
 
-    .form-group { margin-bottom: 20px; position: relative; }
+    .form-group { margin-bottom: 25px; position: relative; }
     .form-label {
       display: block; font-size: 13px; font-weight: 600;
       color: var(--text-muted); margin-bottom: 10px;
@@ -188,15 +187,14 @@
       color: var(--text); font-size: 15px;
       font-family: 'Inter', sans-serif; font-weight: 500;
       outline: none; transition: all 0.3s;
-      letter-spacing: 2px;
     }
-    .form-input::placeholder { color: rgba(255, 255, 255, 0.3); letter-spacing: 0; }
+    .form-input::placeholder { color: rgba(255, 255, 255, 0.3); }
     .form-input:focus {
       border-color: var(--primary);
       background: rgba(229, 9, 20, 0.05);
       box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.1), 0 0 20px rgba(229, 9, 20, 0.2);
     }
-    .form-input.code-input {
+    .form-input.code-mode {
       text-align: center;
       font-size: 28px;
       font-weight: 800;
@@ -204,7 +202,7 @@
       padding: 20px;
       font-family: 'Space Grotesk', monospace;
     }
-    .form-input.code-input::placeholder {
+    .form-input.code-mode::placeholder {
       letter-spacing: 4px;
       font-size: 14px;
     }
@@ -268,22 +266,12 @@
       75% { transform: translateX(10px); }
     }
 
-    .login-footer { text-align: center; margin-top: 25px; }
-    .back-link {
-      color: var(--text-muted); text-decoration: none;
-      font-size: 14px; font-weight: 500;
-      transition: color 0.3s;
-      display: inline-flex; align-items: center; gap: 8px;
-    }
-    .back-link:hover { color: var(--primary); }
-
-    .form-group, .btn-login, .login-footer, .smart-indicator {
+    .form-group, .btn-login, .smart-indicator {
       opacity: 0; animation: fadeUp 0.6s forwards;
     }
     .smart-indicator { animation-delay: 0.1s; }
     .form-group { animation-delay: 0.2s; }
     .btn-login { animation-delay: 0.3s; }
-    .login-footer { animation-delay: 0.4s; }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
@@ -309,7 +297,6 @@
         <p class="logo-subtitle">Iniciar Sesión</p>
       </div>
 
-      <!-- ✅ INDICADOR INTELIGENTE -->
       <div class="smart-indicator" id="smartIndicator">
         <i class="fas fa-keyboard" id="indicatorIcon"></i>
         <span id="indicatorText">Escribe tu código o contraseña</span>
@@ -320,18 +307,16 @@
         <span id="errorText">Error</span>
       </div>
 
-      <form id="loginForm" onsubmit="return handleLogin(event)">
+      <form id="loginForm">
         <div class="form-group">
           <label class="form-label" id="inputLabel">Código de Acceso</label>
           <div class="input-wrapper">
             <input 
-              type="text" 
+              type="password" 
               id="accessCode" 
               class="form-input" 
               placeholder="Escribe aquí..."
               autocomplete="off"
-              maxlength="10"
-              oninput="detectarTipo()"
               required
             >
             <button type="button" class="toggle-password" onclick="toggleVisibility()">
@@ -346,13 +331,6 @@
           <div class="spinner"></div>
         </button>
       </form>
-
-      <div class="login-footer">
-        <a href="index.html" class="back-link">
-          <i class="fas fa-arrow-left"></i>
-          Volver a la web pública
-        </a>
-      </div>
     </div>
   </div>
 
@@ -385,11 +363,19 @@
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
 
-    let modoDetectado = null; // 'admin' o 'client'
+    const input = document.getElementById('accessCode');
+    const indicator = document.getElementById('smartIndicator');
+    const indicatorIcon = document.getElementById('indicatorIcon');
+    const indicatorText = document.getElementById('indicatorText');
+    const inputLabel = document.getElementById('inputLabel');
+    const btnText = document.getElementById('btnText');
+    const errorMsg = document.getElementById('errorMsg');
+    const errorText = document.getElementById('errorText');
+    const btn = document.getElementById('btnLogin');
+    const form = document.getElementById('loginForm');
 
     // 👁️ Toggle visibilidad
     function toggleVisibility() {
-      const input = document.getElementById('accessCode');
       const icon = document.getElementById('eyeIcon');
       if (input.type === 'password') {
         input.type = 'text';
@@ -400,77 +386,60 @@
       }
     }
 
-    // 🧠 DETECTAR INTELIGENTEMENTE el tipo de acceso
-    function detectarTipo() {
-      const input = document.getElementById('accessCode');
-      const value = input.value.trim();
-      const indicator = document.getElementById('smartIndicator');
-      const indicatorIcon = document.getElementById('indicatorIcon');
-      const indicatorText = document.getElementById('indicatorText');
-      const inputLabel = document.getElementById('inputLabel');
-      const btnText = document.getElementById('btnText');
-
-      // Limpiar clases
+    // 🧠 Detectar tipo mientras escribe
+    input.addEventListener('input', function() {
+      const value = this.value.trim();
       indicator.classList.remove('admin-mode', 'client-mode');
 
       if (value.length === 0) {
-        modoDetectado = null;
         indicatorIcon.className = 'fas fa-keyboard';
         indicatorText.textContent = 'Escribe tu código o contraseña';
         inputLabel.textContent = 'Código de Acceso';
         btnText.textContent = 'Ingresar';
-        input.classList.remove('code-input');
-        input.type = 'password';
+        input.classList.remove('code-mode');
         return;
       }
 
-      // ✅ Si son exactamente 5 dígitos numéricos → CLIENTE
+      // ✅ 5 dígitos numéricos = CLIENTE
       if (/^\d{5}$/.test(value)) {
-        modoDetectado = 'client';
         indicator.classList.add('client-mode');
         indicatorIcon.className = 'fas fa-user';
-        indicatorText.textContent = 'Modo Cliente detectado';
+        indicatorText.textContent = '👤 Modo Cliente detectado';
         inputLabel.textContent = 'Código de 5 cifras';
         btnText.textContent = 'Entrar como Cliente';
-        input.classList.add('code-input');
-        input.type = 'text';
+        input.classList.add('code-mode');
       } 
-      // ✅ Si es la contraseña admin → ADMIN
-      else if (value === '1971' || value.length > 0) {
-        modoDetectado = 'admin';
+      // ✅ Cualquier otra cosa = ADMIN
+      else {
         indicator.classList.add('admin-mode');
         indicatorIcon.className = 'fas fa-shield-halved';
-        indicatorText.textContent = 'Modo Administrador detectado';
+        indicatorText.textContent = '🛡️ Modo Administrador';
         inputLabel.textContent = 'Contraseña Admin';
         btnText.textContent = 'Entrar como Admin';
-        input.classList.remove('code-input');
-        input.type = 'password';
+        input.classList.remove('code-mode');
       }
-    }
+    });
 
-    // 🔐 LOGIN INTELIGENTE
-    async function handleLogin(e) {
+    // 🔐 Login
+    form.addEventListener('submit', async function(e) {
       e.preventDefault();
-      
-      const code = document.getElementById('accessCode').value.trim();
-      const btn = document.getElementById('btnLogin');
-      const errorMsg = document.getElementById('errorMsg');
-      const errorText = document.getElementById('errorText');
-      
+      e.stopPropagation();
+
+      const code = input.value.trim();
       errorMsg.classList.remove('visible');
-      
+
       if (!code) {
         errorText.textContent = 'Por favor ingresa tu código';
         errorMsg.classList.add('visible');
-        return false;
+        return;
       }
 
       btn.classList.add('loading');
 
       try {
-        // ✅ MODO ADMIN (cualquier cosa que no sea 5 dígitos)
-        if (modoDetectado === 'admin' || !/^\d{5}$/.test(code)) {
-          await new Promise(r => setTimeout(r, 800));
+        // ✅ ADMIN: no son 5 dígitos numéricos
+        if (!/^\d{5}$/.test(code)) {
+          await new Promise(r => setTimeout(r, 600));
           
           if (code === '1971') {
             localStorage.setItem('nubaraPlayAdmin', JSON.stringify({
@@ -485,9 +454,8 @@
             btn.classList.remove('loading');
           }
         } 
-        // ✅ MODO CLIENTE (5 dígitos numéricos)
+        // ✅ CLIENTE: 5 dígitos numéricos
         else {
-          // Buscar código en Firebase
           const snapshot = await db.collection('usuarios')
             .where('codigo', '==', code)
             .get();
@@ -496,20 +464,18 @@
             errorText.textContent = 'Código no válido o expirado';
             errorMsg.classList.add('visible');
             btn.classList.remove('loading');
-            return false;
+            return;
           }
 
           const user = snapshot.docs[0].data();
           
-          // Verificar si está activo
           if (user.activo === false) {
             errorText.textContent = 'Cuenta suspendida. Contacta al admin.';
             errorMsg.classList.add('visible');
             btn.classList.remove('loading');
-            return false;
+            return;
           }
 
-          // Login exitoso
           localStorage.setItem('nubaraPlayUser', JSON.stringify({
             logged: true,
             tipo: user.tipo || 'cliente',
@@ -523,17 +489,15 @@
         }
       } catch (error) {
         console.error('Error login:', error);
-        errorText.textContent = 'Error de conexión';
+        errorText.textContent = 'Error de conexión. Intenta de nuevo.';
         errorMsg.classList.add('visible');
         btn.classList.remove('loading');
       }
-
-      return false;
-    }
+    });
 
     // Focus automático
     window.addEventListener('load', () => {
-      document.getElementById('accessCode').focus();
+      input.focus();
     });
   </script>
 </body>
