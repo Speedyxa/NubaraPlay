@@ -3,37 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Estadísticas - NubaraPlay Admin</title>
+  <title>Estadísticas Pro - NubaraPlay</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <style>
     :root {
       --sidebar-bg: #1a1a2e; --sidebar-text: #c2c7d0; --sidebar-hover: #16213e;
       --sidebar-active: #0f3460; --main-bg: #0a0a0a; --card-bg: #1a1a1a;
       --card-header-bg: #161616; --text-primary: #ffffff; --text-muted: #8a8a8a;
       --border-color: #2a2a2a; --input-bg: #1f1f1f; --input-border: #333;
+      --emby: #52b54b; --accent: #e50914;
     }
     [data-theme="light"] {
-      --sidebar-bg: #343a40; --sidebar-text: #c2c7d0; --sidebar-hover: #494e53;
-      --sidebar-active: #007bff; --main-bg: #f4f6f9; --card-bg: #ffffff;
+      --sidebar-bg: #343a40; --main-bg: #f4f6f9; --card-bg: #ffffff;
       --card-header-bg: #f8f9fa; --text-primary: #212529; --text-muted: #6c757d;
       --border-color: #dee2e6; --input-bg: #ffffff; --input-border: #ced4da;
     }
-    body { background: var(--main-bg); color: var(--text-primary); transition: background 0.3s; }
+    body { background: var(--main-bg); color: var(--text-primary); font-family: 'Inter', sans-serif; }
     .main-sidebar { background: var(--sidebar-bg) !important; }
     .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link { color: var(--sidebar-text); }
     .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover { background: var(--sidebar-hover); }
     .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active { background: var(--sidebar-active); color: #fff; }
-    .card { background: var(--card-bg); border-color: var(--border-color); color: var(--text-primary); }
-    .card-header { background: var(--card-header-bg); border-color: var(--border-color); color: var(--text-primary); }
+    .card { background: var(--card-bg); border-color: var(--border-color); color: var(--text-primary); border-radius: 12px; }
+    .card-header { background: var(--card-header-bg); border-color: var(--border-color); color: var(--text-primary); border-radius: 12px 12px 0 0 !important; }
     .content-header h1 { color: var(--text-primary); }
     .navbar-brand { color: var(--text-primary) !important; }
     .main-header { background: var(--card-bg); border-bottom: 1px solid var(--border-color); }
     .content-wrapper { background: var(--main-bg); }
     .text-muted { color: var(--text-muted) !important; }
 
-    .theme-toggle { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.3s; }
+    .theme-toggle { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
     .theme-toggle:hover { background: var(--sidebar-hover); transform: rotate(180deg); }
 
     .estado-conexion { padding: 10px 15px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; font-weight: 600; }
@@ -41,62 +42,77 @@
     .estado-error { background: rgba(229, 9, 20, 0.15); border: 1px solid #e50914; color: #ff6b7a; }
     .estado-cargando { background: rgba(255, 193, 7, 0.15); border: 1px solid #ffc107; color: #ffc107; }
 
-    /* Stats grandes */
-    .stat-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 25px;
-      text-align: center;
-      transition: all 0.3s;
-    }
-    .stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-    .stat-card .stat-icon { font-size: 40px; margin-bottom: 10px; }
-    .stat-card .stat-value { font-size: 36px; font-weight: 800; margin: 10px 0; }
-    .stat-card .stat-label { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    /* Tabs */
+    .tabs-nav { display: flex; gap: 5px; margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 0; }
+    .tab-btn { background: transparent; border: none; color: var(--text-muted); padding: 12px 20px; font-size: 14px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; font-family: inherit; }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active { color: var(--emby); border-bottom-color: var(--emby); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    .stat-canales .stat-icon { color: #52b54b; }
-    .stat-canales .stat-value { color: #52b54b; }
-    .stat-peliculas .stat-icon { color: #e50914; }
-    .stat-peliculas .stat-value { color: #e50914; }
-    .stat-usuarios .stat-icon { color: #17a2b8; }
-    .stat-usuarios .stat-value { color: #17a2b8; }
-    .stat-visitas .stat-icon { color: #ffc107; }
-    .stat-visitas .stat-value { color: #ffc107; }
+    /* KPI Cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px; }
+    .kpi-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; position: relative; overflow: hidden; }
+    .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; }
+    .kpi-card.green::before { background: #52b54b; }
+    .kpi-card.red::before { background: #e50914; }
+    .kpi-card.blue::before { background: #17a2b8; }
+    .kpi-card.yellow::before { background: #ffc107; }
+    .kpi-card.purple::before { background: #6f42c1; }
+    .kpi-card.orange::before { background: #fd7e14; }
+    .kpi-icon { font-size: 24px; margin-bottom: 10px; }
+    .kpi-card.green .kpi-icon { color: #52b54b; }
+    .kpi-card.red .kpi-icon { color: #e50914; }
+    .kpi-card.blue .kpi-icon { color: #17a2b8; }
+    .kpi-card.yellow .kpi-icon { color: #ffc107; }
+    .kpi-card.purple .kpi-icon { color: #6f42c1; }
+    .kpi-card.orange .kpi-icon { color: #fd7e14; }
+    .kpi-value { font-size: 32px; font-weight: 800; margin: 5px 0; }
+    .kpi-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    .kpi-trend { font-size: 11px; margin-top: 5px; }
+    .kpi-trend.up { color: #52b54b; }
+    .kpi-trend.down { color: #e50914; }
+
+    /* Tabla de usuarios */
+    .user-row { display: flex; align-items: center; padding: 12px 15px; border-bottom: 1px solid var(--border-color); cursor: pointer; transition: background 0.2s; }
+    .user-row:hover { background: var(--card-header-bg); }
+    .user-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #52b54b, #2d8a3e); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 16px; margin-right: 15px; flex-shrink: 0; }
+    .user-info { flex: 1; }
+    .user-name { font-weight: 600; font-size: 14px; }
+    .user-code { font-size: 11px; color: var(--text-muted); font-family: 'Courier New', monospace; }
+    .user-stats { text-align: right; }
+    .user-plays { font-weight: 700; font-size: 16px; color: var(--emby); }
+    .user-hours { font-size: 11px; color: var(--text-muted); }
+
+    /* Historial */
+    .history-item { display: flex; align-items: center; padding: 12px 15px; border-bottom: 1px solid var(--border-color); gap: 15px; }
+    .history-item:hover { background: var(--card-header-bg); }
+    .history-poster { width: 50px; height: 75px; object-fit: cover; border-radius: 6px; flex-shrink: 0; background: var(--card-header-bg); }
+    .history-logo { width: 60px; height: 35px; object-fit: contain; border-radius: 4px; flex-shrink: 0; background: #fff; padding: 2px; }
+    .history-info { flex: 1; min-width: 0; }
+    .history-title { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-meta { font-size: 12px; color: var(--text-muted); display: flex; gap: 10px; flex-wrap: wrap; }
+    .history-meta span { display: inline-flex; align-items: center; gap: 4px; }
+    .history-type { padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .type-canal { background: #52b54b; color: #fff; }
+    .type-pelicula { background: #e50914; color: #fff; }
+    .type-serie { background: #6f42c1; color: #fff; }
 
     /* Top list */
-    .top-item {
-      display: flex;
-      align-items: center;
-      padding: 12px 15px;
-      border-bottom: 1px solid var(--border-color);
-      transition: background 0.2s;
-    }
-    .top-item:hover { background: var(--card-header-bg); }
+    .top-item { display: flex; align-items: center; padding: 10px 15px; border-bottom: 1px solid var(--border-color); }
     .top-item:last-child { border-bottom: none; }
-    .top-rank {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--border-color);
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 14px;
-      margin-right: 15px;
-    }
+    .top-rank { width: 28px; height: 28px; border-radius: 50%; background: var(--border-color); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; margin-right: 12px; flex-shrink: 0; }
     .top-rank.gold { background: #ffc107; color: #000; }
     .top-rank.silver { background: #c0c0c0; color: #000; }
     .top-rank.bronze { background: #cd7f32; color: #fff; }
-    .top-info { flex: 1; }
-    .top-name { font-weight: 600; font-size: 14px; }
-    .top-cat { font-size: 12px; color: var(--text-muted); }
-    .top-value { font-weight: 700; font-size: 16px; color: var(--text-primary); }
+    .top-info { flex: 1; min-width: 0; }
+    .top-name { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-sub { font-size: 11px; color: var(--text-muted); }
+    .top-value { font-weight: 700; font-size: 14px; text-align: right; flex-shrink: 0; margin-left: 10px; }
 
     /* Barras */
-    .bar-container { margin: 8px 0; }
+    .bar-row { margin: 8px 0; }
     .bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
     .bar-track { background: var(--border-color); border-radius: 4px; height: 8px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
@@ -104,9 +120,21 @@
     .bar-fill.red { background: linear-gradient(90deg, #e50914, #ff416c); }
     .bar-fill.blue { background: linear-gradient(90deg, #17a2b8, #6f42c1); }
     .bar-fill.yellow { background: linear-gradient(90deg, #ffc107, #fd7e14); }
+    .bar-fill.purple { background: linear-gradient(90deg, #6f42c1, #e83e8c); }
 
-    .logo-mini { width: 40px; height: 25px; object-fit: contain; border-radius: 4px; background: #fff; padding: 2px; margin-right: 10px; }
-    .poster-mini { width: 30px; height: 45px; object-fit: cover; border-radius: 4px; margin-right: 10px; }
+    /* Botón volver */
+    .btn-back { background: var(--border-color); border: none; color: var(--text-primary); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; margin-bottom: 15px; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-back:hover { background: var(--sidebar-hover); }
+
+    .chart-container { position: relative; height: 300px; }
+
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+    .empty-state i { font-size: 48px; margin-bottom: 15px; opacity: 0.3; }
+
+    @media (max-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-value { font-size: 24px; }
+    }
   </style>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed" data-theme="dark">
@@ -139,8 +167,8 @@
   <div class="content-wrapper">
     <div class="content-header">
       <div class="container-fluid">
-        <h1 class="m-0">📊 Estadísticas</h1>
-        <p class="text-muted mt-1">Análisis detallado de tu plataforma</p>
+        <h1 class="m-0">📊 Estadísticas Profesionales</h1>
+        <p class="text-muted mt-1">Análisis detallado de reproducciones por usuario</p>
       </div>
     </div>
 
@@ -151,73 +179,169 @@
           <i class="fas fa-spinner fa-spin"></i> Cargando estadísticas...
         </div>
 
-        <!-- Stats principales -->
-        <div class="row">
-          <div class="col-lg-3 col-6">
-            <div class="stat-card stat-canales">
-              <div class="stat-icon"><i class="fas fa-tv"></i></div>
-              <div class="stat-value" id="statCanales">0</div>
-              <div class="stat-label">Canales TV</div>
+        <!-- VISTA GENERAL -->
+        <div id="vistaGeneral" class="tab-content active">
+          <div class="tabs-nav">
+            <button class="tab-btn active" onclick="cambiarTab('general', this)"><i class="fas fa-chart-line"></i> General</button>
+            <button class="tab-btn" onclick="cambiarTab('usuarios', this)"><i class="fas fa-users"></i> Por Usuario</button>
+            <button class="tab-btn" onclick="cambiarTab('canales', this)"><i class="fas fa-tv"></i> Canales Top</button>
+            <button class="tab-btn" onclick="cambiarTab('peliculas', this)"><i class="fas fa-film"></i> Películas Top</button>
+            <button class="tab-btn" onclick="cambiarTab('tiempo', this)"><i class="fas fa-clock"></i> Uso por Hora</button>
+          </div>
+
+          <!-- TAB: GENERAL -->
+          <div id="tab-general" class="tab-pane active">
+            <div class="kpi-grid">
+              <div class="kpi-card green">
+                <div class="kpi-icon"><i class="fas fa-play-circle"></i></div>
+                <div class="kpi-value" id="kpiTotalPlays">0</div>
+                <div class="kpi-label">Reproducciones Totales</div>
+              </div>
+              <div class="kpi-card blue">
+                <div class="kpi-icon"><i class="fas fa-users"></i></div>
+                <div class="kpi-value" id="kpiUsuariosActivos">0</div>
+                <div class="kpi-label">Usuarios Activos</div>
+              </div>
+              <div class="kpi-card yellow">
+                <div class="kpi-icon"><i class="fas fa-clock"></i></div>
+                <div class="kpi-value" id="kpiHorasTotales">0h</div>
+                <div class="kpi-label">Horas Vistas</div>
+              </div>
+              <div class="kpi-card red">
+                <div class="kpi-icon"><i class="fas fa-tv"></i></div>
+                <div class="kpi-value" id="kpiCanalesVistos">0</div>
+                <div class="kpi-label">Canales Únicos Vistos</div>
+              </div>
+              <div class="kpi-card purple">
+                <div class="kpi-icon"><i class="fas fa-film"></i></div>
+                <div class="kpi-value" id="kpiPeliculasVistas">0</div>
+                <div class="kpi-label">Películas Vistas</div>
+              </div>
+              <div class="kpi-card orange">
+                <div class="kpi-icon"><i class="fas fa-calendar-day"></i></div>
+                <div class="kpi-value" id="kpiHoy">0</div>
+                <div class="kpi-label">Reproducciones Hoy</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-8">
+                <div class="card">
+                  <div class="card-header"><h3 class="card-title"><i class="fas fa-chart-area"></i> Reproducciones últimos 7 días</h3></div>
+                  <div class="card-body"><div class="chart-container"><canvas id="chartDias"></canvas></div></div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card">
+                  <div class="card-header"><h3 class="card-title"><i class="fas fa-chart-pie"></i> Tipo de Contenido</h3></div>
+                  <div class="card-body"><div class="chart-container"><canvas id="chartTipo"></canvas></div></div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="col-lg-3 col-6">
-            <div class="stat-card stat-peliculas">
-              <div class="stat-icon"><i class="fas fa-film"></i></div>
-              <div class="stat-value" id="statPeliculas">0</div>
-              <div class="stat-label">Películas</div>
+
+          <!-- TAB: USUARIOS -->
+          <div id="tab-usuarios" class="tab-pane">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-users"></i> Actividad por Usuario</h3>
+                <div class="card-tools">
+                  <input type="text" id="buscarUser" class="form-control form-control-sm" placeholder="🔍 Buscar usuario..." style="width:200px;" oninput="filtrarUsuarios()">
+                </div>
+              </div>
+              <div class="card-body p-0" id="listaUsuarios">
+                <div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Cargando...</p></div>
+              </div>
             </div>
           </div>
-          <div class="col-lg-3 col-6">
-            <div class="stat-card stat-usuarios">
-              <div class="stat-icon"><i class="fas fa-users"></i></div>
-              <div class="stat-value" id="statUsuarios">0</div>
-              <div class="stat-label">Usuarios</div>
+
+          <!-- TAB: CANALES TOP -->
+          <div id="tab-canales" class="tab-pane">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header"><h3 class="card-title"><i class="fas fa-trophy" style="color:#ffc107"></i> Top 20 Canales Más Vistos</h3></div>
+                  <div class="card-body p-0" id="topCanales"></div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header"><h3 class="card-title"><i class="fas fa-layer-group"></i> Por Categoría</h3></div>
+                  <div class="card-body" id="distCategorias"></div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="col-lg-3 col-6">
-            <div class="stat-card stat-visitas">
-              <div class="stat-icon"><i class="fas fa-eye"></i></div>
-              <div class="stat-value" id="statVisitas">0</div>
-              <div class="stat-label">Visitas Totales</div>
+
+          <!-- TAB: PELICULAS TOP -->
+          <div id="tab-peliculas" class="tab-pane">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header"><h3 class="card-title"><i class="fas fa-trophy" style="color:#ffc107"></i> Top 20 Películas Más Vistas</h3></div>
+                  <div class="card-body p-0" id="topPeliculas"></div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header"><h3 class="card-title"><i class="fas fa-star"></i> Por Género</h3></div>
+                  <div class="card-body" id="distGeneros"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: USO POR HORA -->
+          <div id="tab-tiempo" class="tab-pane">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title"><i class="fas fa-clock"></i> Distribución por Hora del Día</h3></div>
+              <div class="card-body"><div class="chart-container" style="height:350px"><canvas id="chartHoras"></canvas></div></div>
             </div>
           </div>
         </div>
 
-        <!-- Top canales y películas -->
-        <div class="row mt-4">
-          <div class="col-md-6">
-            <div class="card">
-              <div class="card-header"><h3 class="card-title"><i class="fas fa-trophy" style="color:#ffc107"></i> Top 10 Canales Más Vistos</h3></div>
-              <div class="card-body p-0" id="topCanales">
-                <div class="text-center p-4 text-muted"><i class="fas fa-spinner fa-spin"></i> Cargando...</div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="card">
-              <div class="card-header"><h3 class="card-title"><i class="fas fa-trophy" style="color:#ffc107"></i> Distribución por Categoría</h3></div>
-              <div class="card-body" id="distCategorias">
-                <div class="text-center p-4 text-muted"><i class="fas fa-spinner fa-spin"></i> Cargando...</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <!-- VISTA DETALLE USUARIO -->
+        <div id="vistaUsuario" class="tab-content" style="display:none;">
+          <button class="btn-back" onclick="volverAGeneral()"><i class="fas fa-arrow-left"></i> Volver a estadísticas</button>
 
-        <!-- Distribución de usuarios -->
-        <div class="row mt-4">
-          <div class="col-md-6">
-            <div class="card">
-              <div class="card-header"><h3 class="card-title"><i class="fas fa-user-check" style="color:#52b54b"></i> Estado de Usuarios</h3></div>
-              <div class="card-body" id="distUsuarios">
-                <div class="text-center p-4 text-muted"><i class="fas fa-spinner fa-spin"></i> Cargando...</div>
-              </div>
+          <div class="kpi-grid">
+            <div class="kpi-card green">
+              <div class="kpi-icon"><i class="fas fa-user"></i></div>
+              <div class="kpi-value" id="detNombre" style="font-size:20px">-</div>
+              <div class="kpi-label" id="detCodigo">-</div>
+            </div>
+            <div class="kpi-card blue">
+              <div class="kpi-icon"><i class="fas fa-play"></i></div>
+              <div class="kpi-value" id="detPlays">0</div>
+              <div class="kpi-label">Reproducciones</div>
+            </div>
+            <div class="kpi-card yellow">
+              <div class="kpi-icon"><i class="fas fa-clock"></i></div>
+              <div class="kpi-value" id="detHoras">0h</div>
+              <div class="kpi-label">Tiempo Total</div>
+            </div>
+            <div class="kpi-card red">
+              <div class="kpi-icon"><i class="fas fa-calendar"></i></div>
+              <div class="kpi-value" id="detUltima">-</div>
+              <div class="kpi-label">Última vez</div>
             </div>
           </div>
-          <div class="col-md-6">
-            <div class="card">
-              <div class="card-header"><h3 class="card-title"><i class="fas fa-info-circle" style="color:#17a2b8"></i> Resumen</h3></div>
-              <div class="card-body" id="resumen">
-                <div class="text-center p-4 text-muted"><i class="fas fa-spinner fa-spin"></i> Cargando...</div>
+
+          <div class="row">
+            <div class="col-md-8">
+              <div class="card">
+                <div class="card-header"><h3 class="card-title"><i class="fas fa-history"></i> Historial de Reproducciones</h3></div>
+                <div class="card-body p-0" id="historialUsuario" style="max-height:600px;overflow-y:auto"></div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card">
+                <div class="card-header"><h3 class="card-title"><i class="fas fa-tv"></i> Sus Canales Favoritos</h3></div>
+                <div class="card-body p-0" id="favCanales"></div>
+              </div>
+              <div class="card mt-3">
+                <div class="card-header"><h3 class="card-title"><i class="fas fa-film"></i> Sus Películas Favoritas</h3></div>
+                <div class="card-body p-0" id="favPeliculas"></div>
               </div>
             </div>
           </div>
@@ -235,9 +359,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 
 <script>
-  // =====================================================
-  // 🔥 FIREBASE INLINE (sin config.js)
-  // =====================================================
+  // 🔥 FIREBASE INLINE
   const firebaseConfig = {
     apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
     authDomain: "nubaraplay.firebaseapp.com",
@@ -248,11 +370,14 @@
   };
 
   let db = null;
+  let reproducciones = [];
+  let usuarios = [];
+  let canales = [];
+  let peliculas = [];
+  let charts = {};
 
   const admin = localStorage.getItem('nubaraPlayAdmin');
-  if (!admin || admin === 'null' || admin === 'false') {
-    window.location.href = 'login.html';
-  }
+  if (!admin || admin === 'null' || admin === 'false') window.location.href = 'login.html';
 
   function cerrarSesionAdmin() { localStorage.removeItem('nubaraPlayAdmin'); window.location.href = 'login.html'; }
 
@@ -261,7 +386,7 @@
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     db = firebase.firestore();
     document.getElementById('estadoConexion').className = 'estado-conexion estado-ok';
-    document.getElementById('estadoConexion').innerHTML = '<i class="fas fa-check-circle"></i> Conectado - Cargando estadísticas...';
+    document.getElementById('estadoConexion').innerHTML = '<i class="fas fa-check-circle"></i> Conectado - Cargando datos...';
   } catch (e) {
     document.getElementById('estadoConexion').className = 'estado-conexion estado-error';
     document.getElementById('estadoConexion').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error: ' + e.message;
@@ -282,160 +407,427 @@
     document.getElementById('themeIcon').className = saved === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
   })();
 
+  function cambiarTab(tab, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+  }
+
+  function volverAGeneral() {
+    document.getElementById('vistaUsuario').style.display = 'none';
+    document.getElementById('vistaGeneral').style.display = 'block';
+  }
+
+  function mostrarUsuario(userId) {
+    const user = usuarios.find(u => u.id === userId);
+    if (!user) return;
+
+    const userReps = reproducciones.filter(r => r.userId === userId);
+    const totalPlays = userReps.length;
+    const totalMinutos = userReps.reduce((sum, r) => sum + (r.duracion || 0), 0);
+    const totalHoras = (totalMinutos / 60).toFixed(1);
+    const ultimaRep = userReps.length > 0 ? userReps.sort((a, b) => b.fecha - a.fecha)[0] : null;
+
+    document.getElementById('detNombre').textContent = user.nombre || 'Usuario';
+    document.getElementById('detCodigo').textContent = 'Código: ' + (user.codigo || '-');
+    document.getElementById('detPlays').textContent = totalPlays;
+    document.getElementById('detHoras').textContent = totalHoras + 'h';
+    document.getElementById('detUltima').textContent = ultimaRep ? formatearFecha(ultimaRep.fecha) : 'Nunca';
+
+    // Historial
+    const histContainer = document.getElementById('historialUsuario');
+    if (userReps.length === 0) {
+      histContainer.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>Sin reproducciones</p></div>';
+    } else {
+      const ordenadas = [...userReps].sort((a, b) => b.fecha - a.fecha);
+      histContainer.innerHTML = ordenadas.map(r => {
+        const esCanal = r.tipo === 'canal';
+        const contenido = esCanal ? canales.find(c => c.id === r.contenidoId) : peliculas.find(p => p.id === r.contenidoId);
+        const titulo = contenido ? (contenido.nombre || contenido.titulo || 'Sin nombre') : r.contenidoNombre || 'Desconocido';
+        const logo = contenido && contenido.logo ? `<img src="${contenido.logo}" class="history-logo">` : (contenido && contenido.poster ? `<img src="${contenido.poster}" class="history-poster">` : '<i class="fas fa-play-circle text-muted" style="font-size:30px;margin-right:10px"></i>');
+        const tipoClass = esCanal ? 'type-canal' : (r.tipo === 'serie' ? 'type-serie' : 'type-pelicula');
+        const tipoLabel = esCanal ? 'CANAL' : (r.tipo === 'serie' ? 'SERIE' : 'PELÍCULA');
+        return `
+          <div class="history-item">
+            ${logo}
+            <div class="history-info">
+              <div class="history-title">${titulo}</div>
+              <div class="history-meta">
+                <span class="history-type ${tipoClass}">${tipoLabel}</span>
+                <span><i class="fas fa-clock"></i> ${r.duracion ? r.duracion + ' min' : '-'}</span>
+                <span><i class="fas fa-calendar"></i> ${formatearFecha(r.fecha)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Canales favoritos
+    const canalesVistos = userReps.filter(r => r.tipo === 'canal').reduce((acc, r) => {
+      acc[r.contenidoId] = (acc[r.contenidoId] || 0) + 1;
+      return acc;
+    }, {});
+    const topCanalesUser = Object.entries(canalesVistos).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const maxCanal = topCanalesUser.length > 0 ? topCanalesUser[0][1] : 1;
+    document.getElementById('favCanales').innerHTML = topCanalesUser.length === 0
+      ? '<div class="empty-state"><i class="fas fa-tv"></i><p>Sin canales vistos</p></div>'
+      : topCanalesUser.map(([id, count], i) => {
+          const c = canales.find(x => x.id === id);
+          const nombre = c ? c.nombre : 'Canal';
+          const porcentaje = (count / maxCanal * 100).toFixed(0);
+          return `
+            <div class="bar-row" style="padding:10px 15px">
+              <div class="bar-label"><span>${nombre}</span><span><strong>${count}</strong> veces</span></div>
+              <div class="bar-track"><div class="bar-fill green" style="width:${porcentaje}%"></div></div>
+            </div>
+          `;
+        }).join('');
+
+    // Películas favoritas
+    const pelisVistas = userReps.filter(r => r.tipo === 'pelicula' || r.tipo === 'serie').reduce((acc, r) => {
+      acc[r.contenidoId] = (acc[r.contenidoId] || 0) + 1;
+      return acc;
+    }, {});
+    const topPelisUser = Object.entries(pelisVistas).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const maxPeli = topPelisUser.length > 0 ? topPelisUser[0][1] : 1;
+    document.getElementById('favPeliculas').innerHTML = topPelisUser.length === 0
+      ? '<div class="empty-state"><i class="fas fa-film"></i><p>Sin películas vistas</p></div>'
+      : topPelisUser.map(([id, count], i) => {
+          const p = peliculas.find(x => x.id === id);
+          const nombre = p ? (p.titulo || p.nombre) : 'Película';
+          const porcentaje = (count / maxPeli * 100).toFixed(0);
+          return `
+            <div class="bar-row" style="padding:10px 15px">
+              <div class="bar-label"><span>${nombre}</span><span><strong>${count}</strong> veces</span></div>
+              <div class="bar-track"><div class="bar-fill red" style="width:${porcentaje}%"></div></div>
+            </div>
+          `;
+        }).join('');
+
+    document.getElementById('vistaGeneral').style.display = 'none';
+    document.getElementById('vistaUsuario').style.display = 'block';
+  }
+
+  function formatearFecha(fecha) {
+    if (!fecha) return '-';
+    const d = fecha.toDate ? fecha.toDate() : new Date(fecha);
+    return d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function filtrarUsuarios() {
+    const q = document.getElementById('buscarUser').value.toLowerCase();
+    renderizarUsuarios(q);
+  }
+
+  function renderizarUsuarios(filtro = '') {
+    const container = document.getElementById('listaUsuarios');
+    let lista = usuarios.map(u => {
+      const reps = reproducciones.filter(r => r.userId === u.id);
+      const totalMin = reps.reduce((s, r) => s + (r.duracion || 0), 0);
+      return { ...u, plays: reps.length, horas: (totalMin / 60).toFixed(1) };
+    }).sort((a, b) => b.plays - a.plays);
+
+    if (filtro) lista = lista.filter(u => (u.nombre || '').toLowerCase().includes(filtro) || (u.codigo || '').includes(filtro));
+
+    if (lista.length === 0) {
+      container.innerHTML = '<div class="empty-state"><i class="fas fa-users"></i><p>No hay usuarios</p></div>';
+      return;
+    }
+
+    container.innerHTML = lista.map(u => {
+      const inicial = (u.nombre || '?').charAt(0).toUpperCase();
+      return `
+        <div class="user-row" onclick="mostrarUsuario('${u.id}')">
+          <div class="user-avatar">${inicial}</div>
+          <div class="user-info">
+            <div class="user-name">${u.nombre || 'Usuario'}</div>
+            <div class="user-code">Código: ${u.codigo || '-'} • ${u.tipo || 'cliente'}</div>
+          </div>
+          <div class="user-stats">
+            <div class="user-plays">${u.plays} <small>plays</small></div>
+            <div class="user-hours">${u.horas}h vistas</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
   // 📥 CARGAR TODO
   async function cargarEstadisticas() {
     if (!db) return;
     try {
-      // Cargar todas las colecciones en paralelo
-      const [canalesSnap, pelisSnap, usersSnap, agendaSnap] = await Promise.all([
-        db.collection("canales").get(),
-        db.collection("peliculas").get(),
+      const [repsSnap, usersSnap, canalesSnap, pelisSnap] = await Promise.all([
+        db.collection("reproducciones").orderBy("fecha", "desc").limit(2000).get(),
         db.collection("usuarios").get(),
-        db.collection("agenda").get()
+        db.collection("canales").get(),
+        db.collection("peliculas").get()
       ]);
 
-      const canales = [];
-      let totalVisitas = 0;
-      canalesSnap.forEach(doc => {
-        const data = doc.data();
-        if (data.categoria !== 'Peliculas') {
-          canales.push({ id: doc.id, ...data });
-          totalVisitas += (data.visitas || 0);
-        }
-      });
+      reproducciones = [];
+      repsSnap.forEach(doc => reproducciones.push({ id: doc.id, ...doc.data() }));
 
-      const peliculas = [];
-      pelisSnap.forEach(doc => peliculas.push({ id: doc.id, ...doc.data() }));
-
-      const usuarios = [];
+      usuarios = [];
       usersSnap.forEach(doc => usuarios.push({ id: doc.id, ...doc.data() }));
 
-      const eventos = agendaSnap.size;
+      canales = [];
+      canalesSnap.forEach(doc => canales.push({ id: doc.id, ...doc.data() }));
 
-      // Stats principales
-      document.getElementById('statCanales').textContent = canales.length;
-      document.getElementById('statPeliculas').textContent = peliculas.length;
-      document.getElementById('statUsuarios').textContent = usuarios.length;
-      document.getElementById('statVisitas').textContent = totalVisitas;
+      peliculas = [];
+      pelisSnap.forEach(doc => peliculas.push({ id: doc.id, ...doc.data() }));
 
-      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-check-circle"></i> Conectado - ${canales.length} canales, ${peliculas.length} películas, ${usuarios.length} usuarios`;
+      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-check-circle"></i> ${reproducciones.length} reproducciones, ${usuarios.length} usuarios cargados`;
 
-      // TOP 10 CANALES
-      const topCanales = [...canales].sort((a, b) => (b.visitas || 0) - (a.visitas || 0)).slice(0, 10);
-      const maxVisitas = topCanales.length > 0 ? (topCanales[0].visitas || 1) : 1;
-      
-      const topCanalesHTML = topCanales.length === 0 
-        ? '<div class="text-center p-4 text-muted">Sin datos</div>'
-        : topCanales.map((c, i) => {
-            const rankClass = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
-            const porcentaje = ((c.visitas || 0) / maxVisitas * 100).toFixed(0);
-            return `
-              <div class="top-item">
-                <div class="top-rank ${rankClass}">${i + 1}</div>
-                ${c.logo ? `<img src="${c.logo}" class="logo-mini">` : '<i class="fas fa-tv text-muted" style="margin-right:10px"></i>'}
-                <div class="top-info">
-                  <div class="top-name">${c.nombre || 'Sin nombre'}</div>
-                  <div class="top-cat">${c.categoria || '-'}</div>
-                </div>
-                <div class="top-value">${c.visitas || 0} <small class="text-muted">vistas</small></div>
-              </div>
-              <div class="bar-container" style="padding:0 15px 10px 55px;">
-                <div class="bar-track"><div class="bar-fill green" style="width:${porcentaje}%"></div></div>
-              </div>
-            `;
-          }).join('');
-      document.getElementById('topCanales').innerHTML = topCanalesHTML;
-
-      // DISTRIBUCIÓN POR CATEGORÍA
-      const categoriasMap = {};
-      canales.forEach(c => {
-        const cat = c.categoria || 'Otros';
-        categoriasMap[cat] = (categoriasMap[cat] || 0) + 1;
-      });
-      const categoriasOrdenadas = Object.entries(categoriasMap).sort((a, b) => b[1] - a[1]);
-      const maxCat = categoriasOrdenadas.length > 0 ? categoriasOrdenadas[0][1] : 1;
-      const colores = ['green', 'red', 'blue', 'yellow', 'green', 'red', 'blue', 'yellow'];
-      
-      const distCatHTML = categoriasOrdenadas.length === 0
-        ? '<div class="text-center p-4 text-muted">Sin datos</div>'
-        : categoriasOrdenadas.map(([cat, count], i) => {
-            const porcentaje = (count / maxCat * 100).toFixed(0);
-            return `
-              <div class="bar-container">
-                <div class="bar-label">
-                  <span>${cat}</span>
-                  <span><strong>${count}</strong> canales (${(count / canales.length * 100).toFixed(0)}%)</span>
-                </div>
-                <div class="bar-track"><div class="bar-fill ${colores[i % colores.length]}" style="width:${porcentaje}%"></div></div>
-              </div>
-            `;
-          }).join('');
-      document.getElementById('distCategorias').innerHTML = distCatHTML;
-
-      // ESTADO DE USUARIOS
-      const ahora = new Date();
-      const activos = usuarios.filter(u => u.activo && new Date(u.expira) > ahora).length;
-      const vencidos = usuarios.filter(u => new Date(u.expira) <= ahora).length;
-      const bloqueados = usuarios.filter(u => u.activo === false).length;
-      const premium = usuarios.filter(u => u.tipo === 'premium').length;
-      const demo = usuarios.filter(u => u.tipo === 'demo').length;
-
-      const distUsersHTML = `
-        <div class="bar-container">
-          <div class="bar-label"><span>🟢 Activos</span><span><strong>${activos}</strong></span></div>
-          <div class="bar-track"><div class="bar-fill green" style="width:${usuarios.length ? activos/usuarios.length*100 : 0}%"></div></div>
-        </div>
-        <div class="bar-container">
-          <div class="bar-label"><span>🔴 Vencidos</span><span><strong>${vencidos}</strong></span></div>
-          <div class="bar-track"><div class="bar-fill red" style="width:${usuarios.length ? vencidos/usuarios.length*100 : 0}%"></div></div>
-        </div>
-        <div class="bar-container">
-          <div class="bar-label"><span>⚫ Bloqueados</span><span><strong>${bloqueados}</strong></span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:${usuarios.length ? bloqueados/usuarios.length*100 : 0}%;background:#6c757d"></div></div>
-        </div>
-        <hr style="border-color:var(--border-color);margin:15px 0">
-        <div class="bar-container">
-          <div class="bar-label"><span>👑 Premium</span><span><strong>${premium}</strong></span></div>
-          <div class="bar-track"><div class="bar-fill yellow" style="width:${usuarios.length ? premium/usuarios.length*100 : 0}%"></div></div>
-        </div>
-        <div class="bar-container">
-          <div class="bar-label"><span>🎁 Demo</span><span><strong>${demo}</strong></span></div>
-          <div class="bar-track"><div class="bar-fill blue" style="width:${usuarios.length ? demo/usuarios.length*100 : 0}%"></div></div>
-        </div>
-      `;
-      document.getElementById('distUsuarios').innerHTML = distUsersHTML;
-
-      // RESUMEN
-      const promedioVisitas = canales.length > 0 ? Math.round(totalVisitas / canales.length) : 0;
-      const canalMasVisto = topCanales.length > 0 ? topCanales[0].nombre : '-';
-      const categoriaTop = categoriasOrdenadas.length > 0 ? categoriasOrdenadas[0][0] : '-';
-      
-      document.getElementById('resumen').innerHTML = `
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
-          <div class="stat-card" style="padding:15px">
-            <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase">Promedio visitas/canal</div>
-            <div style="font-size:24px;font-weight:800;color:#ffc107">${promedioVisitas}</div>
-          </div>
-          <div class="stat-card" style="padding:15px">
-            <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase">Eventos agenda</div>
-            <div style="font-size:24px;font-weight:800;color:#17a2b8">${eventos}</div>
-          </div>
-          <div class="stat-card" style="padding:15px">
-            <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase">Canal más visto</div>
-            <div style="font-size:16px;font-weight:700;color:#52b54b">${canalMasVisto}</div>
-          </div>
-          <div class="stat-card" style="padding:15px">
-            <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase">Categoría top</div>
-            <div style="font-size:16px;font-weight:700;color:#e50914">${categoriaTop}</div>
-          </div>
-        </div>
-      `;
+      renderizarKPIs();
+      renderizarUsuarios();
+      renderizarTopCanales();
+      renderizarTopPeliculas();
+      renderizarCategorias();
+      renderizarGeneros();
+      renderizarCharts();
 
     } catch (error) {
-      console.error('Error cargando estadísticas:', error);
+      console.error('Error:', error);
       document.getElementById('estadoConexion').className = 'estado-conexion estado-error';
-      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-exclamation-triangle"></i> Error: ${error.message}`;
+      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-exclamation-triangle"></i> Error: ${error.message}. <br><small>Si dice "The query requires an index", ve a la URL que aparece en consola y créalo.</small>`;
     }
+  }
+
+  function renderizarKPIs() {
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    const repsHoy = reproducciones.filter(r => {
+      const d = r.fecha.toDate ? r.fecha.toDate() : new Date(r.fecha);
+      return d >= hoy;
+    });
+
+    const totalMin = reproducciones.reduce((s, r) => s + (r.duracion || 0), 0);
+    const canalesUnicos = new Set(reproducciones.filter(r => r.tipo === 'canal').map(r => r.contenidoId)).size;
+    const pelisUnicas = new Set(reproducciones.filter(r => r.tipo === 'pelicula' || r.tipo === 'serie').map(r => r.contenidoId)).size;
+    const usuariosActivos = new Set(reproducciones.map(r => r.userId)).size;
+
+    document.getElementById('kpiTotalPlays').textContent = reproducciones.length;
+    document.getElementById('kpiUsuariosActivos').textContent = usuariosActivos;
+    document.getElementById('kpiHorasTotales').textContent = (totalMin / 60).toFixed(0) + 'h';
+    document.getElementById('kpiCanalesVistos').textContent = canalesUnicos;
+    document.getElementById('kpiPeliculasVistas').textContent = pelisUnicas;
+    document.getElementById('kpiHoy').textContent = repsHoy.length;
+  }
+
+  function renderizarTopCanales() {
+    const conteo = {};
+    reproducciones.filter(r => r.tipo === 'canal').forEach(r => {
+      conteo[r.contenidoId] = (conteo[r.contenidoId] || 0) + 1;
+    });
+    const top = Object.entries(conteo).sort((a, b) => b[1] - a[1]).slice(0, 20);
+    const max = top.length > 0 ? top[0][1] : 1;
+
+    const container = document.getElementById('topCanales');
+    if (top.length === 0) {
+      container.innerHTML = '<div class="empty-state"><i class="fas fa-tv"></i><p>Sin datos de canales</p></div>';
+      return;
+    }
+
+    container.innerHTML = top.map(([id, count], i) => {
+      const c = canales.find(x => x.id === id);
+      const nombre = c ? c.nombre : 'Canal';
+      const logo = c && c.logo ? `<img src="${c.logo}" class="logo-mini">` : '<i class="fas fa-tv text-muted" style="margin-right:10px"></i>';
+      const rankClass = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
+      const porcentaje = (count / max * 100).toFixed(0);
+      return `
+        <div class="top-item">
+          <div class="top-rank ${rankClass}">${i + 1}</div>
+          ${logo}
+          <div class="top-info">
+            <div class="top-name">${nombre}</div>
+            <div class="top-sub">${c?.categoria || '-'}</div>
+          </div>
+          <div class="top-value">${count} <small class="text-muted">vistas</small></div>
+        </div>
+        <div class="bar-row" style="padding:0 15px 10px 55px">
+          <div class="bar-track"><div class="bar-fill green" style="width:${porcentaje}%"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderizarTopPeliculas() {
+    const conteo = {};
+    reproducciones.filter(r => r.tipo === 'pelicula' || r.tipo === 'serie').forEach(r => {
+      conteo[r.contenidoId] = (conteo[r.contenidoId] || 0) + 1;
+    });
+    const top = Object.entries(conteo).sort((a, b) => b[1] - a[1]).slice(0, 20);
+    const max = top.length > 0 ? top[0][1] : 1;
+
+    const container = document.getElementById('topPeliculas');
+    if (top.length === 0) {
+      container.innerHTML = '<div class="empty-state"><i class="fas fa-film"></i><p>Sin datos de películas</p></div>';
+      return;
+    }
+
+    container.innerHTML = top.map(([id, count], i) => {
+      const p = peliculas.find(x => x.id === id);
+      const nombre = p ? (p.titulo || p.nombre) : 'Película';
+      const poster = p && p.poster ? `<img src="${p.poster}" class="history-poster">` : '<i class="fas fa-film text-muted" style="font-size:24px;margin-right:10px"></i>';
+      const rankClass = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
+      const porcentaje = (count / max * 100).toFixed(0);
+      return `
+        <div class="top-item">
+          <div class="top-rank ${rankClass}">${i + 1}</div>
+          ${poster}
+          <div class="top-info">
+            <div class="top-name">${nombre}</div>
+            <div class="top-sub">${p?.genero || p?.categoria || '-'}</div>
+          </div>
+          <div class="top-value">${count} <small class="text-muted">vistas</small></div>
+        </div>
+        <div class="bar-row" style="padding:0 15px 10px 55px">
+          <div class="bar-track"><div class="bar-fill red" style="width:${porcentaje}%"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderizarCategorias() {
+    const conteo = {};
+    canales.forEach(c => {
+      const cat = c.categoria || 'Otros';
+      conteo[cat] = (conteo[cat] || 0) + 1;
+    });
+    const sorted = Object.entries(conteo).sort((a, b) => b[1] - a[1]);
+    const max = sorted.length > 0 ? sorted[0][1] : 1;
+    const colores = ['green', 'red', 'blue', 'yellow', 'purple', 'green', 'red', 'blue'];
+
+    document.getElementById('distCategorias').innerHTML = sorted.map(([cat, count], i) => {
+      const porcentaje = (count / max * 100).toFixed(0);
+      return `
+        <div class="bar-row">
+          <div class="bar-label"><span>${cat}</span><span><strong>${count}</strong> canales</span></div>
+          <div class="bar-track"><div class="bar-fill ${colores[i % colores.length]}" style="width:${porcentaje}%"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderizarGeneros() {
+    const conteo = {};
+    peliculas.forEach(p => {
+      const gen = p.genero || p.categoria || 'Otros';
+      conteo[gen] = (conteo[gen] || 0) + 1;
+    });
+    const sorted = Object.entries(conteo).sort((a, b) => b[1] - a[1]);
+    const max = sorted.length > 0 ? sorted[0][1] : 1;
+    const colores = ['red', 'blue', 'yellow', 'purple', 'green', 'red', 'blue'];
+
+    document.getElementById('distGeneros').innerHTML = sorted.map(([gen, count], i) => {
+      const porcentaje = (count / max * 100).toFixed(0);
+      return `
+        <div class="bar-row">
+          <div class="bar-label"><span>${gen}</span><span><strong>${count}</strong> pelis</span></div>
+          <div class="bar-track"><div class="bar-fill ${colores[i % colores.length]}" style="width:${porcentaje}%"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderizarCharts() {
+    // Últimos 7 días
+    const dias = {};
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      dias[d.toISOString().split('T')[0]] = 0;
+    }
+    reproducciones.forEach(r => {
+      const d = r.fecha.toDate ? r.fecha.toDate() : new Date(r.fecha);
+      const key = d.toISOString().split('T')[0];
+      if (dias[key] !== undefined) dias[key]++;
+    });
+
+    const labels = Object.keys(dias).map(k => {
+      const d = new Date(k);
+      return d.toLocaleDateString('es-MX', { weekday: 'short', day: '2-digit' });
+    });
+
+    if (charts.dias) charts.dias.destroy();
+    charts.dias = new Chart(document.getElementById('chartDias'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Reproducciones',
+          data: Object.values(dias),
+          borderColor: '#52b54b',
+          backgroundColor: 'rgba(82, 181, 75, 0.1)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#fff' } } },
+        scales: {
+          x: { ticks: { color: '#8a8a8a' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+          y: { ticks: { color: '#8a8a8a' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+        }
+      }
+    });
+
+    // Tipo de contenido
+    const tipos = { canal: 0, pelicula: 0, serie: 0 };
+    reproducciones.forEach(r => {
+      if (tipos[r.tipo] !== undefined) tipos[r.tipo]++;
+    });
+
+    if (charts.tipo) charts.tipo.destroy();
+    charts.tipo = new Chart(document.getElementById('chartTipo'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Canales TV', 'Películas', 'Series'],
+        datasets: [{
+          data: [tipos.canal, tipos.pelicula, tipos.serie],
+          backgroundColor: ['#52b54b', '#e50914', '#6f42c1']
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { color: '#fff' } } }
+      }
+    });
+
+    // Por hora
+    const horas = new Array(24).fill(0);
+    reproducciones.forEach(r => {
+      const d = r.fecha.toDate ? r.fecha.toDate() : new Date(r.fecha);
+      horas[d.getHours()]++;
+    });
+
+    if (charts.horas) charts.horas.destroy();
+    charts.horas = new Chart(document.getElementById('chartHoras'), {
+      type: 'bar',
+      data: {
+        labels: Array.from({ length: 24 }, (_, i) => `${i}:00`),
+        datasets: [{
+          label: 'Reproducciones',
+          data: horas,
+          backgroundColor: 'rgba(229, 9, 20, 0.7)',
+          borderColor: '#e50914',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#fff' } } },
+        scales: {
+          x: { ticks: { color: '#8a8a8a', maxRotation: 45 }, grid: { color: 'rgba(255,255,255,0.05)' } },
+          y: { ticks: { color: '#8a8a8a' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+        }
+      }
+    });
   }
 
   if (db) cargarEstadisticas();
