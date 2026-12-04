@@ -308,6 +308,23 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script>
+        // 📝 REGISTRAR REPRODUCCIÓN EN FIREBASE
+async function registrarReproduccion(contenidoId, contenidoNombre, tipo, userId, duracion = 0) {
+  try {
+    await db.collection('reproducciones').add({
+      contenidoId: contenidoId,
+      contenidoNombre: contenidoNombre,
+      tipo: tipo, // 'canal', 'pelicula', 'serie'
+      userId: userId || 'anonimo',
+      duracion: duracion, // en minutos
+      fecha: new Date(),
+      dispositivo: navigator.userAgent.includes('Mobile') ? 'Móvil' : 'Escritorio'
+    });
+    console.log('✅ Reproducción registrada');
+  } catch (e) {
+    console.warn('No se pudo registrar:', e);
+  }
+}
         const savedUser = localStorage.getItem('nubaraPlayUser');
         if (!savedUser) { window.location.href = 'index.html'; } 
         else { document.getElementById('userInfo').textContent = JSON.parse(savedUser).tipo === 'demo' ? 'DEMO' : 'PREMIUM'; }
