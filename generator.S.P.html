@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VidSrc Generator - NubaraPlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-main: #0a0a0f;
+      --bg-card: rgba(26, 26, 35, 0.8);
+      --text: #ffffff;
+      --text-muted: #8a8a9a;
+      --accent: #e50914;
+      --accent-glow: rgba(229, 9, 20, 0.5);
+      --emby-green: #52b54b;
+      --vidsrc-blue: #01b4e4;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-main);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 🌌 FONDO ANIMADO */
+    .bg-animation { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .bg-animation::before {
+      content: ''; position: absolute; inset: -50%;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(1, 180, 228, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(229, 9, 20, 0.1) 0%, transparent 50%);
+      animation: rotateBg 25s linear infinite;
+    }
+    .grid-overlay {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    @keyframes rotateBg { to { transform: rotate(360deg); } }
+
+    /* 🧭 NAVBAR */
+    .navbar {
+      position: fixed; top: 0; width: 100%;
+      padding: 16px 4%;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000;
+      background: rgba(10,10,15,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--vidsrc-blue); font-size: 24px; font-weight: 800;
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 6px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none;
+      font-size: 14px; font-weight: 500;
+      padding: 8px 16px; border-radius: 10px; transition: all 0.2s;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.05); }
+
+    /* 📦 CONTENIDO */
+    .container {
+      max-width: 900px;
+      margin: 100px auto 40px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .page-header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 42px; font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .page-header h1 .blue { color: var(--vidsrc-blue); }
+    .page-header h1 .red { color: var(--accent); }
+    .page-header p {
+      color: var(--text-muted); font-size: 16px;
+    }
+
+    /* 🔍 BUSCADOR */
+    .search-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(20px);
+    }
+    .search-row {
+      display: flex; gap: 12px; margin-bottom: 15px;
+    }
+    .search-input {
+      flex: 1;
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: all 0.3s;
+    }
+    .search-input:focus {
+      border-color: var(--vidsrc-blue);
+      background: rgba(1, 180, 228, 0.05);
+      box-shadow: 0 0 0 3px rgba(1, 180, 228, 0.1);
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+
+    .type-selector {
+      display: flex; gap: 8px; margin-bottom: 15px;
+    }
+    .type-btn {
+      flex: 1;
+      padding: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .type-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .type-btn.active {
+      background: rgba(1, 180, 228, 0.15);
+      border-color: var(--vidsrc-blue);
+      color: var(--vidsrc-blue);
+    }
+
+    .btn-search {
+      padding: 14px 30px;
+      background: linear-gradient(135deg, var(--vidsrc-blue), #0284c7);
+      border: none;
+      border-radius: 12px;
+      color: #000;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-search:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(1, 180, 228, 0.4);
+    }
+    .btn-search:disabled {
+      opacity: 0.6; cursor: not-allowed; transform: none;
+    }
+
+    /* 🎬 RESULTADOS */
+    .results-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .result-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+    }
+    .result-card:hover {
+      border-color: var(--vidsrc-blue);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(1, 180, 228, 0.2);
+    }
+    .result-card.selected {
+      border-color: var(--vidsrc-blue);
+      background: rgba(1, 180, 228, 0.1);
+    }
+    .result-poster {
+      width: 70px; height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .result-info { flex: 1; min-width: 0; }
+    .result-title {
+      font-weight: 700; font-size: 14px;
+      margin-bottom: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .result-meta {
+      font-size: 12px; color: var(--text-muted);
+      display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .result-meta span { display: flex; align-items: center; gap: 3px; }
+
+    /* 🎯 GENERADOR DE URL */
+    .generator-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+      backdrop-filter: blur(20px);
+    }
+    .generator-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 20px;
+    }
+    .generator-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px; font-weight: 700;
+    }
+    .generator-header i { color: var(--vidsrc-blue); font-size: 24px; }
+
+    .selected-info {
+      display: flex; gap: 15px;
+      background: rgba(1, 180, 228, 0.08);
+      border: 1px solid rgba(1, 180, 228, 0.3);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    .selected-poster {
+      width: 80px; height: 120px;
+      object-fit: cover; border-radius: 8px;
+    }
+    .selected-details { flex: 1; }
+    .selected-details h3 {
+      font-size: 18px; font-weight: 700; margin-bottom: 6px;
+    }
+    .selected-details p {
+      font-size: 13px; color: var(--text-muted);
+    }
+
+    .episode-selector {
+      display: flex; gap: 12px; margin-bottom: 20px;
+    }
+    .episode-selector label {
+      display: flex; flex-direction: column; gap: 6px;
+      flex: 1;
+    }
+    .episode-selector label span {
+      font-size: 12px; font-weight: 600; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .episode-selector input {
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+    }
+    .episode-selector input:focus {
+      border-color: var(--vidsrc-blue);
+    }
+
+    .url-display {
+      background: rgba(0,0,0,0.5);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .url-display input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--vidsrc-blue);
+      font-size: 13px;
+      font-family: 'Courier New', monospace;
+      outline: none;
+    }
+    .btn-copy {
+      padding: 8px 16px;
+      background: var(--vidsrc-blue);
+      border: none;
+      border-radius: 8px;
+      color: #000;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .btn-copy:hover { background: #02c4f4; }
+
+    .btn-open {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--accent), #ff416c);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-open:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px var(--accent-glow);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+    .empty-state i {
+      font-size: 48px; opacity: 0.3;
+      margin-bottom: 15px; display: block;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-muted);
+    }
+    .loading i {
+      font-size: 32px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed; bottom: 30px; right: 30px;
+      background: var(--emby-green);
+      color: #fff; padding: 14px 24px;
+      border-radius: 12px; font-weight: 600;
+      box-shadow: 0 10px 30px rgba(82,181,75,0.4);
+      display: none; align-items: center; gap: 10px;
+      z-index: 9999;
+      animation: slideIn 0.3s;
+    }
+    .toast.visible { display: flex; }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+
+    @media (max-width: 768px) {
+      .page-header h1 { font-size: 28px; }
+      .search-row { flex-direction: column; }
+      .episode-selector { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-animation"></div>
+  <div class="grid-overlay"></div>
+
+  <nav class="navbar">
+    <a href="#" class="logo">VidSrc<span>Generator</span></a>
+    <ul class="nav-links">
+      <li><a href="admin.html">Admin</a></li>
+      <li><a href="index.html">NubaraPlay</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1><span class="blue">VidSrc</span> <span class="red">Generator</span></h1>
+      <p>Busca en TMDB y genera URLs de VidSrc al instante</p>
+    </div>
+
+    <!-- 🔍 BUSCADOR -->
+    <div class="search-box">
+      <div class="type-selector">
+        <button class="type-btn active" data-type="tv" onclick="setType('tv')">
+          <i class="fas fa-tv"></i> Series
+        </button>
+        <button class="type-btn" data-type="movie" onclick="setType('movie')">
+          <i class="fas fa-film"></i> Películas
+        </button>
+      </div>
+      <div class="search-row">
+        <input type="text" class="search-input" id="searchInput" placeholder="Buscar por nombre..." onkeypress="if(event.key==='Enter')buscar()">
+        <button class="btn-search" id="btnSearch" onclick="buscar()">
+          <i class="fas fa-search"></i> Buscar
+        </button>
+      </div>
+    </div>
+
+    <!-- 🎬 RESULTADOS -->
+    <div id="resultsContainer">
+      <div class="empty-state">
+        <i class="fas fa-search"></i>
+        <p>Escribe un nombre para buscar en TMDB</p>
+      </div>
+    </div>
+
+    <!-- 🎯 GENERADOR DE URL -->
+    <div class="generator-box" id="generatorBox" style="display:none">
+      <div class="generator-header">
+        <i class="fas fa-bolt"></i>
+        <h2>Generar URL VidSrc</h2>
+      </div>
+
+      <div class="selected-info" id="selectedInfo"></div>
+
+      <div class="episode-selector" id="episodeSelector">
+        <label>
+          <span>Temporada</span>
+          <input type="number" id="inputSeason" min="1" value="1" onchange="generarURL()">
+        </label>
+        <label>
+          <span>Episodio</span>
+          <input type="number" id="inputEpisode" min="1" value="1" onchange="generarURL()">
+        </label>
+      </div>
+
+      <div class="url-display">
+        <input type="text" id="urlOutput" readonly>
+        <button class="btn-copy" onclick="copiarURL()">
+          <i class="fas fa-copy"></i> Copiar
+        </button>
+      </div>
+
+      <button class="btn-open" onclick="abrirURL()">
+        <i class="fas fa-play"></i> Abrir en Nueva Pestaña
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">OK</span></div>
+
+  <script>
+    const TMDB_KEY = 'a85b85e615389ded96ae9e357c2f7ac1';
+    const TMDB_IMG = 'https://image.tmdb.org/t/p/w300';
+
+    let currentType = 'tv';
+    let selectedItem = null;
+
+    function setType(type) {
+      currentType = type;
+      document.querySelectorAll('.type-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.type === type);
+      });
+      // Limpiar resultados al cambiar tipo
+      document.getElementById('resultsContainer').innerHTML = `
+        <div class="empty-state">
+          <i class="fas fa-${type === 'tv' ? 'tv' : 'film'}"></i>
+          <p>Escribe un nombre para buscar ${type === 'tv' ? 'series' : 'películas'}</p>
+        </div>
+      `;
+    }
+
+    async function buscar() {
+      const query = document.getElementById('searchInput').value.trim();
+      if (query.length < 2) {
+        showToast('Escribe al menos 2 caracteres', true);
+        return;
+      }
+
+      const btn = document.getElementById('btnSearch');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Buscando...';
+
+      document.getElementById('resultsContainer').innerHTML = '<div class="loading"><i class="fas fa-spinner"></i><p style="margin-top:10px">Buscando en TMDB...</p></div>';
+      document.getElementById('generatorBox').style.display = 'none';
+
+      try {
+        const res = await fetch(`https://api.themoviedb.org/3/search/${currentType}?api_key=${TMDB_KEY}&query=${encodeURIComponent(query)}&language=es`);
+        const data = await res.json();
+
+        if (!data.results || data.results.length === 0) {
+          document.getElementById('resultsContainer').innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-exclamation-circle"></i>
+              <p>No se encontraron resultados</p>
+            </div>
+          `;
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-search"></i> Buscar';
+          return;
+        }
+
+        // Fetch paralelo para obtener detalles (number_of_seasons para series)
+        const detalles = await Promise.all(
+          data.results.slice(0, 10).map(item =>
+            fetch(`https://api.themoviedb.org/3/${currentType}/${item.id}?api_key=${TMDB_KEY}&language=es`)
+              .then(r => r.json())
+              .catch(() => ({}))
+          )
+        );
+
+        const resultsHTML = data.results.slice(0, 10).map((item, i) => {
+          const poster = item.poster_path ? `${TMDB_IMG}${item.poster_path}` : 'https://via.placeholder.com/70x100/1a1a1a/888?text=?';
+          const anio = currentType === 'movie' 
+            ? (item.release_date ? item.release_date.split('-')[0] : 'N/A')
+            : (item.first_air_date ? item.first_air_date.split('-')[0] : 'N/A');
+          const rating = item.vote_average ? item.vote_average.toFixed(1) : '0';
+          const nombre = item.title || item.name;
+          const temps = detalles[i].number_of_seasons;
+          const metaExtra = currentType === 'tv' && temps ? `📺 ${temps} temps` : '';
+
+          return `
+            <div class="result-card" onclick="seleccionar(${item.id}, '${nombre.replace(/'/g, "\\'")}', '${poster}', ${currentType === 'tv' && temps ? temps : 'null'})">
+              <img src="${poster}" class="result-poster" onerror="this.src='https://via.placeholder.com/70x100/1a1a1a/888?text=?'">
+              <div class="result-info">
+                <div class="result-title">${nombre}</div>
+                <div class="result-meta">
+                  <span>📅 ${anio}</span>
+                  <span>⭐ ${rating}</span>
+                  ${metaExtra ? `<span>${metaExtra}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('resultsContainer').innerHTML = `<div class="results-container">${resultsHTML}</div>`;
+
+      } catch (e) {
+        document.getElementById('resultsContainer').innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>Error: ${e.message}</p>
+          </div>
+        `;
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-search"></i> Buscar';
+    }
+
+    function seleccionar(id, nombre, poster, temps) {
+      selectedItem = { id, nombre, poster, temps, type: currentType };
+
+      // Highlight seleccionado
+      document.querySelectorAll('.result-card').forEach(c => c.classList.remove('selected'));
+      event.currentTarget.classList.add('selected');
+
+      // Mostrar generador
+      document.getElementById('generatorBox').style.display = 'block';
+      document.getElementById('selectedInfo').innerHTML = `
+        <img src="${poster}" class="selected-poster" onerror="this.src='https://via.placeholder.com/80x120/1a1a1a/888?text=?'">
+        <div class="selected-details">
+          <h3>${nombre}</h3>
+          <p><i class="fas fa-${currentType === 'tv' ? 'tv' : 'film'}"></i> ${currentType === 'tv' ? 'Serie' : 'Película'} • TMDB ID: ${id}</p>
+          ${temps ? `<p><i class="fas fa-layer-group"></i> ${temps} temporadas</p>` : ''}
+        </div>
+      `;
+
+      // Mostrar/ocultar selector de temporada/episodio
+      const epSelector = document.getElementById('episodeSelector');
+      if (currentType === 'tv') {
+        epSelector.style.display = 'flex';
+        document.getElementById('inputSeason').value = 1;
+        document.getElementById('inputEpisode').value = 1;
+      } else {
+        epSelector.style.display = 'none';
+      }
+
+      generarURL();
+
+      // Scroll al generador
+      document.getElementById('generatorBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function generarURL() {
+      if (!selectedItem) return;
+
+      let url = '';
+      if (selectedItem.type === 'tv') {
+        const season = document.getElementById('inputSeason').value;
+        const episode = document.getElementById('inputEpisode').value;
+        url = `https://vidsrc.to/embed/tv/${selectedItem.id}/${season}/${episode}`;
+      } else {
+        url = `https://vidsrc.to/embed/movie/${selectedItem.id}`;
+      }
+
+      document.getElementById('urlOutput').value = url;
+    }
+
+    function copiarURL() {
+      const url = document.getElementById('urlOutput').value;
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('✅ URL copiada al portapapeles');
+      }).catch(() => {
+        // Fallback
+        const input = document.getElementById('urlOutput');
+        input.select();
+        document.execCommand('copy');
+        showToast('✅ URL copiada');
+      });
+    }
+
+    function abrirURL() {
+      const url = document.getElementById('urlOutput').value;
+      if (url) window.open(url, '_blank');
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.className = 'toast visible';
+      if (isError) toast.style.background = '#e50914';
+      else toast.style.background = '#52b54b';
+      setTimeout(() => { toast.classList.remove('visible'); }, 2500);
+    }
+
+    // Focus automático al cargar
+    window.addEventListener('load', () => {
+      document.getElementById('searchInput').focus();
+    });
+  </script>
+</body>
+</html>
