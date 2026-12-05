@@ -55,6 +55,29 @@
     .tmdb-info { flex: 1; }
     .tmdb-name { font-weight: 600; font-size: 13px; }
     .tmdb-meta { font-size: 11px; color: var(--text-muted); }
+
+    /* ✅ GESTIÓN DE TEMPORADAS Y EPISODIOS */
+    .serie-details { display: none; margin-top: 20px; }
+    .serie-details.visible { display: block; }
+    .season-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 15px; overflow: hidden; }
+    .season-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; cursor: pointer; transition: background 0.2s; }
+    .season-header:hover { background: var(--card-header-bg); }
+    .season-title { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+    .season-title i { transition: transform 0.3s; }
+    .season-header.expanded .season-title i { transform: rotate(90deg); }
+    .season-episodes { display: none; padding: 0 20px 20px; border-top: 1px solid var(--border-color); }
+    .season-episodes.visible { display: block; }
+    .episode-item { display: flex; align-items: center; gap: 15px; padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+    .episode-item:last-child { border-bottom: none; }
+    .episode-number { width: 30px; height: 30px; background: var(--accent); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+    .episode-info { flex: 1; min-width: 0; }
+    .episode-title { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .episode-url { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .episode-actions { display: flex; gap: 8px; }
+    .btn-add-episode { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; margin-top: 15px; }
+    .btn-add-episode:hover { background: #f40612; }
+    .btn-back { background: var(--border-color); border: none; color: var(--text-primary); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; margin-bottom: 15px; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-back:hover { background: var(--sidebar-hover); }
   </style>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed" data-theme="dark">
@@ -89,58 +112,70 @@
     <div class="content-header">
       <div class="container-fluid">
         <h1 class="m-0">📺 Gestión de Series</h1>
-        <p class="text-muted mt-1">Agrega series con búsqueda en TMDB</p>
+        <p class="text-muted mt-1">Agrega series con temporadas y episodios</p>
       </div>
     </div>
 
     <section class="content">
       <div class="container-fluid">
         <div class="estado-conexion estado-cargando" id="estadoConexion"><i class="fas fa-spinner fa-spin"></i> Conectando...</div>
-        <div class="row">
-          <div class="col-md-5">
-            <div class="card card-danger">
-              <div class="card-header"><h3 class="card-title" id="formTitle">➕ Agregar Serie</h3></div>
-              <div class="card-body">
-                <input type="hidden" id="serieId">
 
-                <!-- 🔍 BUSCADOR TMDB -->
-                <div class="form-group">
-                  <label><i class="fas fa-search"></i> Buscar en TMDB</label>
-                  <input type="text" id="tmdbSearch" class="form-control" placeholder="Ej: Breaking Bad, Stranger Things..." oninput="buscarTMDB()">
-                  <small class="form-hint">Escribe al menos 2 caracteres para buscar</small>
-                  <div class="tmdb-results" id="tmdbResults"></div>
+        <!-- ✅ VISTA PRINCIPAL: Lista de series -->
+        <div id="vistaPrincipal">
+          <div class="row">
+            <div class="col-md-5">
+              <div class="card card-danger">
+                <div class="card-header"><h3 class="card-title" id="formTitle">➕ Agregar Serie</h3></div>
+                <div class="card-body">
+                  <input type="hidden" id="serieId">
+                  <div class="form-group">
+                    <label><i class="fas fa-search"></i> Buscar en TMDB</label>
+                    <input type="text" id="tmdbSearch" class="form-control" placeholder="Ej: Breaking Bad, Stranger Things..." oninput="buscarTMDB()">
+                    <small class="form-hint">Escribe al menos 2 caracteres</small>
+                    <div class="tmdb-results" id="tmdbResults"></div>
+                  </div>
+                  <div class="form-group"><label><i class="fas fa-tv"></i> Nombre *</label><input type="text" id="serieNombre" class="form-control" placeholder="Nombre"></div>
+                  <div class="form-group"><label><i class="fas fa-image"></i> URL del Póster</label><input type="text" id="seriePoster" class="form-control" placeholder="https://..."></div>
+                  <div class="form-group"><label><i class="fas fa-tag"></i> Género</label><input type="text" id="serieGenero" class="form-control" placeholder="Ej: Drama, Acción"></div>
+                  <div class="row">
+                    <div class="col-6"><div class="form-group"><label><i class="fas fa-calendar"></i> Año</label><input type="number" id="serieAnio" class="form-control" placeholder="2024"></div></div>
+                    <div class="col-6"><div class="form-group"><label><i class="fas fa-star"></i> Rating</label><input type="number" id="serieRating" class="form-control" placeholder="8.5" step="0.1"></div></div>
+                  </div>
+                  <div class="form-group"><label><i class="fas fa-align-left"></i> Sinopsis</label><textarea id="serieSinopsis" class="form-control" rows="3" placeholder="Descripción..."></textarea></div>
+                  <button onclick="guardarSerie()" class="btn btn-success btn-block"><i class="fas fa-save" id="btnIcon"></i> <span id="btnText">Guardar</span></button>
+                  <button onclick="limpiarForm()" class="btn btn-secondary btn-block mt-2"><i class="fas fa-times"></i> Limpiar</button>
                 </div>
-
-                <div class="form-group"><label><i class="fas fa-tv"></i> Nombre de la Serie *</label><input type="text" id="serieNombre" class="form-control" placeholder="Nombre de la serie"></div>
-                <div class="form-group"><label><i class="fas fa-image"></i> URL del Póster</label><input type="text" id="seriePoster" class="form-control" placeholder="https://...poster.jpg"></div>
-                <div class="form-group"><label><i class="fas fa-tag"></i> Género / Categoría</label><input type="text" id="serieGenero" class="form-control" placeholder="Ej: Drama, Acción"></div>
-                <div class="row">
-                  <div class="col-6"><div class="form-group"><label><i class="fas fa-calendar"></i> Año</label><input type="number" id="serieAnio" class="form-control" placeholder="2024" min="1900" max="2030"></div></div>
-                  <div class="col-6"><div class="form-group"><label><i class="fas fa-star"></i> Rating</label><input type="number" id="serieRating" class="form-control" placeholder="8.5" min="0" max="10" step="0.1"></div></div>
+              </div>
+            </div>
+            <div class="col-md-7">
+              <div class="card card-primary">
+                <div class="card-header"><h3 class="card-title">Series (<span id="totalSeries">0</span>)</h3>
+                  <div class="card-tools"><input type="text" id="buscarSerie" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px;" oninput="filtrarTabla()"></div>
                 </div>
-                <div class="row">
-                  <div class="col-6"><div class="form-group"><label><i class="fas fa-layer-group"></i> Temporadas</label><input type="number" id="serieTemporadas" class="form-control" placeholder="5" min="1"></div></div>
-                  <div class="col-6"><div class="form-group"><label><i class="fas fa-list"></i> Total Episodios</label><input type="number" id="serieEpisodios" class="form-control" placeholder="62" min="1"></div></div>
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm">
+                      <thead><tr><th>Póster</th><th>Nombre</th><th>Año</th><th>Temp</th><th style="width:120px">Acciones</th></tr></thead>
+                      <tbody id="tablaSeries"><tr><td colspan="5" class="text-center">Cargando...</td></tr></tbody>
+                    </table>
+                  </div>
                 </div>
-                <div class="form-group"><label><i class="fas fa-align-left"></i> Sinopsis</label><textarea id="serieSinopsis" class="form-control" rows="3" placeholder="Breve descripción..."></textarea></div>
-                <button onclick="guardarSerie()" class="btn btn-success btn-block"><i class="fas fa-save" id="btnIcon"></i> <span id="btnText">Guardar</span></button>
-                <button onclick="limpiarForm()" class="btn btn-secondary btn-block mt-2"><i class="fas fa-times"></i> Limpiar</button>
               </div>
             </div>
           </div>
-          <div class="col-md-7">
-            <div class="card card-primary">
-              <div class="card-header"><h3 class="card-title">Series Registradas (<span id="totalSeries">0</span>)</h3>
-                <div class="card-tools"><input type="text" id="buscarSerie" class="form-control form-control-sm" placeholder="🔍 Buscar..." style="width:200px;" oninput="filtrarTabla()"></div>
-              </div>
-              <div class="card-body">
-                <div class="table-responsive">
-                  <table class="table table-striped table-hover table-sm">
-                    <thead><tr><th>Póster</th><th>Nombre</th><th>Género</th><th>Año</th><th>Temp</th><th>Epis</th><th style="width:100px">Acciones</th></tr></thead>
-                    <tbody id="tablaSeries"><tr><td colspan="7" class="text-center">Cargando...</td></tr></tbody>
-                  </table>
-                </div>
-              </div>
+        </div>
+
+        <!-- ✅ VISTA DETALLE: Gestionar temporadas y episodios -->
+        <div id="vistaDetalle" class="serie-details">
+          <button class="btn-back" onclick="volverALista()"><i class="fas fa-arrow-left"></i> Volver a Series</button>
+          <div class="card card-info">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fas fa-layer-group"></i> Gestionar Temporadas y Episodios</h3>
+            </div>
+            <div class="card-body">
+              <div id="serieInfoHeader" style="margin-bottom: 20px;"></div>
+              <button class="btn-add-episode" onclick="agregarTemporada()"><i class="fas fa-plus"></i> Agregar Temporada</button>
+              <div id="temporadasContainer" style="margin-top: 20px;"></div>
             </div>
           </div>
         </div>
@@ -170,6 +205,7 @@
 
   let db = null;
   let seriesLocales = [];
+  let serieActual = null;
   let tmdbTimeout = null;
 
   const admin = localStorage.getItem('nubaraPlayAdmin');
@@ -182,7 +218,7 @@
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     db = firebase.firestore();
     document.getElementById('estadoConexion').className = 'estado-conexion estado-ok';
-    document.getElementById('estadoConexion').innerHTML = '<i class="fas fa-check-circle"></i> Conectado - Cargando series...';
+    document.getElementById('estadoConexion').innerHTML = '<i class="fas fa-check-circle"></i> Conectado';
   } catch (e) {
     document.getElementById('estadoConexion').className = 'estado-conexion estado-error';
     document.getElementById('estadoConexion').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error: ' + e.message;
@@ -200,93 +236,63 @@
     document.getElementById('themeIcon').className = saved === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
   })();
 
-  // 🔍 BUSCADOR TMDB PARA SERIES
+  // 🔍 BUSCADOR TMDB
   async function buscarTMDB() {
     const q = document.getElementById('tmdbSearch').value.trim();
     const resultsDiv = document.getElementById('tmdbResults');
-
     if (q.length < 2) { resultsDiv.classList.remove('visible'); return; }
-
-    // Debounce para no saturar la API
     clearTimeout(tmdbTimeout);
     tmdbTimeout = setTimeout(async () => {
       try {
         const res = await fetch(`https://api.themoviedb.org/3/search/tv?api_key=${TMDB_KEY}&query=${encodeURIComponent(q)}&language=es`);
         const data = await res.json();
-
         if (data.results && data.results.length > 0) {
           resultsDiv.innerHTML = data.results.slice(0, 8).map(serie => {
             const poster = serie.poster_path ? `https://image.tmdb.org/t/p/w200${serie.poster_path}` : 'https://via.placeholder.com/40x60/1a1a1a/888?text=?';
             const anio = serie.first_air_date ? serie.first_air_date.split('-')[0] : 'N/A';
             const rating = serie.vote_average ? serie.vote_average.toFixed(1) : '0';
-            return `
-              <div class="tmdb-item" onclick="seleccionarSerieTMDB('${serie.id}')">
-                <img src="${poster}" class="tmdb-poster" onerror="this.src='https://via.placeholder.com/40x60/1a1a1a/888?text=?'">
-                <div class="tmdb-info">
-                  <div class="tmdb-name">${serie.name}</div>
-                  <div class="tmdb-meta">${anio} • ⭐ ${rating} • ${serie.number_of_seasons || '?'} temporadas</div>
-                </div>
-              </div>
-            `;
+            return `<div class="tmdb-item" onclick="seleccionarSerieTMDB('${serie.id}')">
+              <img src="${poster}" class="tmdb-poster">
+              <div class="tmdb-info"><div class="tmdb-name">${serie.name}</div><div class="tmdb-meta">${anio} • ⭐ ${rating}</div></div>
+            </div>`;
           }).join('');
           resultsDiv.classList.add('visible');
         } else {
-          resultsDiv.innerHTML = '<div style="padding:15px;text-align:center;color:var(--text-muted)">No se encontraron series</div>';
+          resultsDiv.innerHTML = '<div style="padding:15px;text-align:center;color:var(--text-muted)">No encontrado</div>';
           resultsDiv.classList.add('visible');
         }
-      } catch (e) {
-        console.error('Error TMDB:', e);
-      }
+      } catch (e) { console.error(e); }
     }, 400);
   }
 
-  // 📋 SELECCIONAR SERIE DE TMDB
   async function seleccionarSerieTMDB(serieId) {
     try {
       const res = await fetch(`https://api.themoviedb.org/3/tv/${serieId}?api_key=${TMDB_KEY}&language=es`);
       const serie = await res.json();
-
       document.getElementById('serieNombre').value = serie.name || '';
       document.getElementById('seriePoster').value = serie.poster_path ? `https://image.tmdb.org/t/p/w500${serie.poster_path}` : '';
       document.getElementById('serieAnio').value = serie.first_air_date ? serie.first_air_date.split('-')[0] : '';
       document.getElementById('serieRating').value = serie.vote_average || '';
-      document.getElementById('serieTemporadas').value = serie.number_of_seasons || 1;
-      document.getElementById('serieEpisodios').value = serie.number_of_episodes || 0;
       document.getElementById('serieSinopsis').value = serie.overview || '';
-
-      // Géneros
-      if (serie.genres && serie.genres.length > 0) {
-        document.getElementById('serieGenero').value = serie.genres.map(g => g.name).join(', ');
-      }
-
+      if (serie.genres) document.getElementById('serieGenero').value = serie.genres.map(g => g.name).join(', ');
       document.getElementById('tmdbResults').classList.remove('visible');
       document.getElementById('tmdbSearch').value = '';
-
-      Swal.fire({
-        toast: true,
-        position: 'top-end',
-        icon: 'success',
-        title: 'Datos de TMDB cargados',
-        showConfirmButton: false,
-        timer: 2000
-      });
-    } catch (e) {
-      console.error('Error al obtener detalles:', e);
-      Swal.fire('Error', 'No se pudo cargar la serie', 'error');
-    }
+      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Datos cargados', showConfirmButton: false, timer: 1500 });
+    } catch (e) { Swal.fire('Error', 'No se pudo cargar', 'error'); }
   }
 
+  // 📥 CARGAR SERIES
   async function cargarSeries() {
     if (!db) return;
     try {
       const snap = await db.collection("series").get();
       seriesLocales = [];
       snap.forEach(doc => seriesLocales.push({ id: doc.id, ...doc.data() }));
-      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-check-circle"></i> ${seriesLocales.length} series cargadas`;
+      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-check-circle"></i> ${seriesLocales.length} series`;
       renderizarTabla();
-    } catch (error) {
+    } catch (e) {
       document.getElementById('estadoConexion').className = 'estado-conexion estado-error';
-      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-exclamation-triangle"></i> Error: ${error.message}`;
+      document.getElementById('estadoConexion').innerHTML = `<i class="fas fa-exclamation-triangle"></i> Error: ${e.message}`;
     }
   }
 
@@ -294,21 +300,203 @@
     const tbody = document.getElementById('tablaSeries');
     const busqueda = document.getElementById('buscarSerie').value.toLowerCase();
     let filtradas = seriesLocales;
-    if (busqueda) filtradas = filtradas.filter(s => (s.nombre || '').toLowerCase().includes(busqueda) || (s.genero || '').toLowerCase().includes(busqueda));
+    if (busqueda) filtradas = filtradas.filter(s => (s.nombre || '').toLowerCase().includes(busqueda));
     document.getElementById('totalSeries').textContent = seriesLocales.length;
-    if (filtradas.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="text-center">No hay series</td></tr>'; return; }
+    if (filtradas.length === 0) { tbody.innerHTML = '<tr><td colspan="5" class="text-center">No hay series</td></tr>'; return; }
     tbody.innerHTML = '';
     filtradas.sort((a, b) => (a.nombre || '').localeCompare(b.nombre || '')).forEach(s => {
-      const poster = s.poster ? `<img src="${s.poster}" class="poster-mini" onerror="this.style.display='none'">` : '<i class="fas fa-tv text-muted"></i>';
+      const poster = s.poster ? `<img src="${s.poster}" class="poster-mini">` : '<i class="fas fa-tv text-muted"></i>';
+      const totalTemp = (s.temporadas || []).length;
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${poster}</td><td><strong>${s.nombre || '-'}</strong></td><td>${s.genero || '-'}</td><td>${s.anio || '-'}</td>
-        <td><span class="badge-temp">${s.temporadas || 0} temp</span></td><td><span class="badge-eps">${s.episodios || 0} eps</span></td>
-        <td><button class="btn btn-sm btn-primary" onclick="editarSerie('${s.id}')"><i class="fas fa-edit"></i></button><button class="btn btn-sm btn-danger" onclick="borrarSerie('${s.id}')"><i class="fas fa-trash"></i></button></td>`;
+      tr.innerHTML = `<td>${poster}</td><td><strong>${s.nombre || '-'}</strong></td><td>${s.anio || '-'}</td>
+        <td><span class="badge-temp">${totalTemp} temp</span></td>
+        <td>
+          <button class="btn btn-sm btn-info" onclick="gestionarTemporadas('${s.id}')" title="Gestionar temporadas"><i class="fas fa-layer-group"></i></button>
+          <button class="btn btn-sm btn-primary" onclick="editarSerie('${s.id}')"><i class="fas fa-edit"></i></button>
+          <button class="btn btn-sm btn-danger" onclick="borrarSerie('${s.id}')"><i class="fas fa-trash"></i></button>
+        </td>`;
       tbody.appendChild(tr);
     });
   }
 
   function filtrarTabla() { renderizarTabla(); }
+
+  // ✅ GESTIONAR TEMPORADAS Y EPISODIOS
+  async function gestionarTemporadas(serieId) {
+    serieActual = seriesLocales.find(s => s.id === serieId);
+    if (!serieActual) return;
+
+    document.getElementById('vistaPrincipal').style.display = 'none';
+    document.getElementById('vistaDetalle').classList.add('visible');
+
+    document.getElementById('serieInfoHeader').innerHTML = `
+      <h2 style="margin-bottom: 10px;">${serieActual.nombre}</h2>
+      <p style="color: var(--text-muted);">${serieActual.genero || ''} • ${serieActual.anio || ''} • ⭐ ${serieActual.rating || '0'}</p>
+    `;
+
+    renderizarTemporadas();
+  }
+
+  function renderizarTemporadas() {
+    const container = document.getElementById('temporadasContainer');
+    const temporadas = serieActual.temporadas || [];
+
+    if (temporadas.length === 0) {
+      container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted)"><i class="fas fa-layer-group" style="font-size:48px;opacity:0.3;margin-bottom:15px;display:block"></i><p>Aún no hay temporadas. Click en "Agregar Temporada" para comenzar.</p></div>';
+      return;
+    }
+
+    container.innerHTML = temporadas.map((temp, tempIndex) => {
+      const episodios = temp.episodios || [];
+      return `
+        <div class="season-card">
+          <div class="season-header" onclick="toggleTemporada(${tempIndex})">
+            <div class="season-title"><i class="fas fa-chevron-right"></i> Temporada ${temp.numero || tempIndex + 1}</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="badge-eps">${episodios.length} eps</span>
+              <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();eliminarTemporada(${tempIndex})"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+          <div class="season-episodes" id="temp-${tempIndex}">
+            ${episodios.length === 0 ? '<p style="color:var(--text-muted);text-align:center;padding:20px">Sin episodios</p>' : ''}
+            ${episodios.map((ep, epIndex) => `
+              <div class="episode-item">
+                <div class="episode-number">${ep.numero || epIndex + 1}</div>
+                <div class="episode-info">
+                  <div class="episode-title">${ep.titulo || `Episodio ${ep.numero || epIndex + 1}`}</div>
+                  <div class="episode-url">${ep.url || 'Sin URL'}</div>
+                </div>
+                <div class="episode-actions">
+                  <button class="btn btn-sm btn-primary" onclick="editarEpisodio(${tempIndex}, ${epIndex})"><i class="fas fa-edit"></i></button>
+                  <button class="btn btn-sm btn-danger" onclick="eliminarEpisodio(${tempIndex}, ${epIndex})"><i class="fas fa-trash"></i></button>
+                </div>
+              </div>
+            `).join('')}
+            <button class="btn-add-episode" onclick="agregarEpisodio(${tempIndex})"><i class="fas fa-plus"></i> Agregar Episodio</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function toggleTemporada(index) {
+    const header = event.currentTarget;
+    const episodes = document.getElementById(`temp-${index}`);
+    header.classList.toggle('expanded');
+    episodes.classList.toggle('visible');
+  }
+
+  async function agregarTemporada() {
+    const { value: numero } = await Swal.fire({
+      title: 'Número de Temporada',
+      input: 'number',
+      inputAttributes: { min: 1 },
+      showCancelButton: true,
+      confirmButtonText: 'Agregar',
+      cancelButtonText: 'Cancelar'
+    });
+
+    if (numero) {
+      if (!serieActual.temporadas) serieActual.temporadas = [];
+      serieActual.temporadas.push({ numero: parseInt(numero), episodios: [] });
+      await db.collection("series").doc(serieActual.id).update({ temporadas: serieActual.temporadas });
+      renderizarTemporadas();
+      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Temporada agregada', showConfirmButton: false, timer: 1500 });
+    }
+  }
+
+  async function eliminarTemporada(index) {
+    const result = await Swal.fire({ title: '¿Eliminar temporada?', text: 'Se eliminarán todos los episodios', icon: 'warning', showCancelButton: true, confirmButtonText: 'Sí' });
+    if (result.isConfirmed) {
+      serieActual.temporadas.splice(index, 1);
+      await db.collection("series").doc(serieActual.id).update({ temporadas: serieActual.temporadas });
+      renderizarTemporadas();
+      Swal.fire('Eliminado', '', 'success');
+    }
+  }
+
+  async function agregarEpisodio(tempIndex) {
+    const { value: formValues } = await Swal.fire({
+      title: 'Agregar Episodio',
+      html: `
+        <input id="epNumero" class="swal2-input" placeholder="Número" type="number" min="1">
+        <input id="epTitulo" class="swal2-input" placeholder="Título del episodio">
+        <input id="epUrl" class="swal2-input" placeholder="URL del stream">
+        <textarea id="epSinopsis" class="swal2-textarea" placeholder="Sinopsis (opcional)"></textarea>
+      `,
+      focusConfirm: false,
+      showCancelButton: true,
+      confirmButtonText: 'Guardar',
+      cancelButtonText: 'Cancelar',
+      preConfirm: () => {
+        return {
+          numero: parseInt(document.getElementById('epNumero').value),
+          titulo: document.getElementById('epTitulo').value,
+          url: document.getElementById('epUrl').value,
+          sinopsis: document.getElementById('epSinopsis').value
+        };
+      }
+    });
+
+    if (formValues && formValues.numero) {
+      if (!serieActual.temporadas[tempIndex].episodios) serieActual.temporadas[tempIndex].episodios = [];
+      serieActual.temporadas[tempIndex].episodios.push(formValues);
+      serieActual.temporadas[tempIndex].episodios.sort((a, b) => a.numero - b.numero);
+      await db.collection("series").doc(serieActual.id).update({ temporadas: serieActual.temporadas });
+      renderizarTemporadas();
+      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Episodio agregado', showConfirmButton: false, timer: 1500 });
+    }
+  }
+
+  async function editarEpisodio(tempIndex, epIndex) {
+    const ep = serieActual.temporadas[tempIndex].episodios[epIndex];
+    const { value: formValues } = await Swal.fire({
+      title: 'Editar Episodio',
+      html: `
+        <input id="epNumero" class="swal2-input" placeholder="Número" type="number" min="1" value="${ep.numero || ''}">
+        <input id="epTitulo" class="swal2-input" placeholder="Título" value="${ep.titulo || ''}">
+        <input id="epUrl" class="swal2-input" placeholder="URL" value="${ep.url || ''}">
+        <textarea id="epSinopsis" class="swal2-textarea" placeholder="Sinopsis">${ep.sinopsis || ''}</textarea>
+      `,
+      focusConfirm: false,
+      showCancelButton: true,
+      confirmButtonText: 'Guardar',
+      cancelButtonText: 'Cancelar',
+      preConfirm: () => {
+        return {
+          numero: parseInt(document.getElementById('epNumero').value),
+          titulo: document.getElementById('epTitulo').value,
+          url: document.getElementById('epUrl').value,
+          sinopsis: document.getElementById('epSinopsis').value
+        };
+      }
+    });
+
+    if (formValues) {
+      serieActual.temporadas[tempIndex].episodios[epIndex] = formValues;
+      serieActual.temporadas[tempIndex].episodios.sort((a, b) => a.numero - b.numero);
+      await db.collection("series").doc(serieActual.id).update({ temporadas: serieActual.temporadas });
+      renderizarTemporadas();
+      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Actualizado', showConfirmButton: false, timer: 1500 });
+    }
+  }
+
+  async function eliminarEpisodio(tempIndex, epIndex) {
+    const result = await Swal.fire({ title: '¿Eliminar episodio?', icon: 'warning', showCancelButton: true, confirmButtonText: 'Sí' });
+    if (result.isConfirmed) {
+      serieActual.temporadas[tempIndex].episodios.splice(epIndex, 1);
+      await db.collection("series").doc(serieActual.id).update({ temporadas: serieActual.temporadas });
+      renderizarTemporadas();
+      Swal.fire('Eliminado', '', 'success');
+    }
+  }
+
+  function volverALista() {
+    document.getElementById('vistaDetalle').classList.remove('visible');
+    document.getElementById('vistaPrincipal').style.display = 'block';
+    serieActual = null;
+    cargarSeries();
+  }
 
   async function guardarSerie() {
     const id = document.getElementById('serieId').value;
@@ -318,15 +506,13 @@
       genero: document.getElementById('serieGenero').value.trim(),
       anio: parseInt(document.getElementById('serieAnio').value) || null,
       rating: parseFloat(document.getElementById('serieRating').value) || null,
-      temporadas: parseInt(document.getElementById('serieTemporadas').value) || 1,
-      episodios: parseInt(document.getElementById('serieEpisodios').value) || 0,
       sinopsis: document.getElementById('serieSinopsis').value.trim(),
       fechaAgregado: new Date()
     };
     if (!data.nombre) return Swal.fire('Error', 'El nombre es obligatorio', 'error');
     try {
       if (id) { await db.collection("series").doc(id).update(data); Swal.fire('¡Actualizado!', '', 'success'); }
-      else { await db.collection("series").add(data); Swal.fire('¡Éxito!', '', 'success'); }
+      else { data.temporadas = []; await db.collection("series").add(data); Swal.fire('¡Éxito!', '', 'success'); }
       limpiarForm(); cargarSeries();
     } catch (e) { Swal.fire('Error', e.message, 'error'); }
   }
@@ -336,7 +522,6 @@
     document.getElementById('serieId').value = s.id; document.getElementById('serieNombre').value = s.nombre || '';
     document.getElementById('seriePoster').value = s.poster || ''; document.getElementById('serieGenero').value = s.genero || '';
     document.getElementById('serieAnio').value = s.anio || ''; document.getElementById('serieRating').value = s.rating || '';
-    document.getElementById('serieTemporadas').value = s.temporadas || 1; document.getElementById('serieEpisodios').value = s.episodios || 0;
     document.getElementById('serieSinopsis').value = s.sinopsis || '';
     document.getElementById('formTitle').innerHTML = '✏️ Editar Serie'; document.getElementById('btnText').textContent = 'Actualizar';
     document.getElementById('btnIcon').className = 'fas fa-sync'; window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -352,14 +537,12 @@
     document.getElementById('serieId').value = ''; document.getElementById('serieNombre').value = '';
     document.getElementById('seriePoster').value = ''; document.getElementById('serieGenero').value = '';
     document.getElementById('serieAnio').value = ''; document.getElementById('serieRating').value = '';
-    document.getElementById('serieTemporadas').value = ''; document.getElementById('serieEpisodios').value = '';
     document.getElementById('serieSinopsis').value = ''; document.getElementById('tmdbSearch').value = '';
     document.getElementById('tmdbResults').classList.remove('visible');
     document.getElementById('formTitle').innerHTML = '➕ Agregar Serie';
     document.getElementById('btnText').textContent = 'Guardar'; document.getElementById('btnIcon').className = 'fas fa-save';
   }
 
-  // Cerrar resultados TMDB al hacer click fuera
   document.addEventListener('click', (e) => {
     if (!e.target.closest('#tmdbSearch') && !e.target.closest('#tmdbResults')) {
       document.getElementById('tmdbResults').classList.remove('visible');
