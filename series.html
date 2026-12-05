@@ -110,8 +110,9 @@
     .btn-cancel:hover { background: var(--sidebar-hover); }
     .btn-confirm { background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; }
     .btn-confirm:hover { background: #f40612; }
+    .btn-link-tmdb { background: transparent; border: 1px solid #01b4e4; color: #01b4e4; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; margin-bottom: 15px; }
+    .btn-link-tmdb:hover { background: rgba(1, 180, 228, 0.1); }
 
-    /* ✅ PREVIEW TMDB DEL EPISODIO */
     .tmdb-episode-preview {
       display: flex; gap: 15px;
       background: var(--input-bg);
@@ -154,6 +155,13 @@
       color: #000; padding: 3px 8px; border-radius: 4px;
       font-size: 10px; font-weight: 700; margin-left: 8px;
     }
+    .tmdb-search-box {
+      background: rgba(1, 180, 228, 0.1);
+      border: 1px solid rgba(1, 180, 228, 0.3);
+      border-radius: 10px; padding: 15px; margin-bottom: 15px;
+    }
+    .tmdb-search-box label { color: #01b4e4; font-weight: 600; margin-bottom: 8px; display: block; }
+    .tmdb-search-results { max-height: 200px; overflow-y: auto; margin-top: 10px; }
 
     .toast-notification {
       position: fixed; top: 20px; right: 20px; z-index: 10001;
@@ -286,12 +294,15 @@
   </div>
 </div>
 
-<!-- ✅ MODAL EPISODIO CON AUTO-CARGA TMDB -->
+<!-- MODAL EPISODIO CON BUSCADOR TMDB INTEGRADO -->
 <div class="custom-modal-overlay" id="modalEpisodio">
   <div class="custom-modal">
     <h3><i class="fas fa-play-circle"></i> <span id="modalEpisodioTitulo">Agregar Episodio</span></h3>
     <input type="hidden" id="editEpTempIndex" value="">
     <input type="hidden" id="editEpIndex" value="">
+
+    <!-- ✅ Buscador TMDB dentro del modal (si la serie no tiene tmdbId) -->
+    <div id="tmdbSearchContainer"></div>
 
     <!-- Preview de metadatos TMDB -->
     <div id="tmdbEpisodeStatus"></div>
@@ -348,7 +359,8 @@
   let seriesLocales = [];
   let serieActual = null;
   let tmdbTimeout = null;
-  let tmdbEpisodeCache = {}; // Cache de episodios TMDB
+  let tmdbEpisodeCache = {};
+  let tmdbSearchTimeout = null;
 
   const admin = localStorage.getItem('nubaraPlayAdmin');
   if (!admin || admin === 'null' || admin === 'false') window.location.href = 'login.html';
@@ -385,7 +397,7 @@
     setTimeout(() => { toast.classList.remove('visible'); }, 2500);
   }
 
-  // 🔍 BUSCADOR TMDB DE SERIES
+  // 🔍 BUSCADOR TMDB DE SERIES (para el formulario principal)
   async function buscarTMDB() {
     const q = document.getElementById('tmdbSearch').value.trim();
     const resultsDiv = document.getElementById('tmdbResults');
@@ -419,7 +431,7 @@
       const res = await fetch(`https://api.themoviedb.org/3/tv/${serieId}?api_key=${TMDB_KEY}&language=es`);
       const serie = await res.json();
       document.getElementById('serieId').value = '';
-      document.getElementById('serieTmdbId').value = serieId; // ✅ Guardar TMDB ID
+      document.getElementById('serieTmdbId').value = serieId;
       document.getElementById('serieNombre').value = serie.name || '';
       document.getElementById('seriePoster').value = serie.poster_path ? `${TMDB_IMG}${serie.poster_path}` : '';
       document.getElementById('serieAnio').value = serie.first_air_date ? serie.first_air_date.split('-')[0] : '';
@@ -484,12 +496,14 @@
     document.getElementById('vistaPrincipal').style.display = 'none';
     document.getElementById('vistaDetalle').classList.add('visible');
 
-    const tmdbIcon = serieActual.tmdbId ? '<i class="fas fa-check-circle" style="color:#01b4e4" title="TMDB"></i>' : '<i class="fas fa-exclamation-triangle" style="color:#ffc107" title="Sin TMDB ID"></i>';
+    const tmdbIcon = serieActual.tmdbId 
+      ? '<i class="fas fa-check-circle" style="color:#01b4e4" title="TMDB ID: ' + serieActual.tmdbId + '"></i>' 
+      : '<i class="fas fa-exclamation-triangle" style="color:#ffc107" title="Sin TMDB ID"></i>';
 
     document.getElementById('serieInfoHeader').innerHTML = `
       <h2 style="margin-bottom: 10px;">${serieActual.nombre} ${tmdbIcon}</h2>
       <p style="color: var(--text-muted);">${serieActual.genero || ''} • ${serieActual.anio || ''} • ⭐ ${serieActual.rating || '0'}</p>
-      ${!serieActual.tmdbId ? '<div style="background:rgba(255,193,7,0.1);border:1px solid rgba(255,193,7,0.3);color:#ffc107;padding:10px;border-radius:8px;font-size:12px;margin-top:10px"><i class="fas fa-info-circle"></i> Esta serie no tiene TMDB ID. Los episodios no tendrán metadatos automáticos. Edita la serie y búscala en TMDB para agregar el ID.</div>' : ''}
+      ${!serieActual.tmdbId ? '<div style="background:rgba(255,193,7,0.1);border:1px solid rgba(255,193,7,0.3);color:#ffc107;padding:10px;border-radius:8px;font-size:12px;margin-top:10px"><i class="fas fa-info-circle"></i> Esta serie no tiene TMDB ID. Puedes vincularla desde el modal de episodio.</div>' : ''}
     `;
 
     renderizarTemporadas();
@@ -576,15 +590,28 @@
     } catch (e) { showToast('Error: ' + e.message, true); }
   }
 
-  // ✅ MODAL EPISODIO CON AUTO-CARGA TMDB
+  // ✅ MODAL EPISODIO CON BUSCADOR TMDB INTEGRADO
   async function abrirModalEpisodio(tempIndex, epIndex = -1) {
     document.getElementById('editEpTempIndex').value = tempIndex;
     document.getElementById('editEpIndex').value = epIndex;
     document.getElementById('tmdbEpisodeStatus').innerHTML = '';
     ocultarBadgesTMDB();
 
+    // ✅ Mostrar buscador TMDB si la serie no tiene tmdbId
+    const searchContainer = document.getElementById('tmdbSearchContainer');
+    if (!serieActual.tmdbId && epIndex < 0) {
+      searchContainer.innerHTML = `
+        <div class="tmdb-search-box">
+          <label><i class="fas fa-link"></i> Vincular serie con TMDB (para auto-cargar metadatos)</label>
+          <input type="text" id="modalTmdbSearch" class="form-control" placeholder="Buscar serie en TMDB..." oninput="buscarTMDBEnModal()">
+          <div class="tmdb-search-results" id="modalTmdbResults"></div>
+        </div>
+      `;
+    } else {
+      searchContainer.innerHTML = '';
+    }
+
     if (epIndex >= 0) {
-      // EDITAR - cargar datos existentes
       const ep = serieActual.temporadas[tempIndex].episodios[epIndex];
       document.getElementById('modalEpisodioTitulo').textContent = 'Editar Episodio';
       document.getElementById('inputEpNumero').value = ep.numero || '';
@@ -596,16 +623,74 @@
       return;
     }
 
-    // NUEVO - intentar cargar desde TMDB
-    document.getElementById('modalEpisodioTitulo').textContent = 'Agregar Episodio (TMDB)';
+    document.getElementById('modalEpisodioTitulo').textContent = 'Agregar Episodio';
     const temp = serieActual.temporadas[tempIndex];
     const nextNum = (temp.episodios || []).length + 1;
     document.getElementById('inputEpNumero').value = nextNum;
     document.getElementById('inputEpUrl').value = '';
+    document.getElementById('inputEpTitulo').value = '';
+    document.getElementById('inputEpImagen').value = '';
+    document.getElementById('inputEpSinopsis').value = '';
     document.getElementById('modalEpisodio').classList.add('visible');
 
-    // ✅ Auto-cargar metadatos desde TMDB
-    await cargarMetadatosEpisodio(tempIndex, nextNum);
+    // Auto-cargar si tiene tmdbId
+    if (serieActual.tmdbId) {
+      await cargarMetadatosEpisodio(tempIndex, nextNum);
+    }
+  }
+
+  // 🔍 Buscador TMDB dentro del modal de episodio
+  async function buscarTMDBEnModal() {
+    const q = document.getElementById('modalTmdbSearch').value.trim();
+    const resultsDiv = document.getElementById('modalTmdbResults');
+    if (q.length < 2) { resultsDiv.style.display = 'none'; return; }
+    
+    clearTimeout(tmdbSearchTimeout);
+    tmdbSearchTimeout = setTimeout(async () => {
+      try {
+        const res = await fetch(`https://api.themoviedb.org/3/search/tv?api_key=${TMDB_KEY}&query=${encodeURIComponent(q)}&language=es`);
+        const data = await res.json();
+        if (data.results && data.results.length > 0) {
+          resultsDiv.innerHTML = data.results.slice(0, 5).map(serie => {
+            const poster = serie.poster_path ? `${TMDB_IMG}${serie.poster_path}` : 'https://via.placeholder.com/40x60/1a1a1a/888?text=?';
+            const anio = serie.first_air_date ? serie.first_air_date.split('-')[0] : 'N/A';
+            return `<div class="tmdb-item" onclick="vincularSerieTMDB('${serie.id}', '${serie.name.replace(/'/g, "\\'")}')">
+              <img src="${poster}" class="tmdb-poster">
+              <div class="tmdb-info"><div class="tmdb-name">${serie.name}</div><div class="tmdb-meta">${anio} • ⭐ ${serie.vote_average?.toFixed(1) || '0'}</div></div>
+            </div>`;
+          }).join('');
+          resultsDiv.style.display = 'block';
+        } else {
+          resultsDiv.innerHTML = '<div style="padding:10px;text-align:center;color:var(--text-muted)">No encontrado</div>';
+          resultsDiv.style.display = 'block';
+        }
+      } catch (e) { console.error(e); }
+    }, 400);
+  }
+
+  async function vincularSerieTMDB(tmdbId, nombre) {
+    try {
+      // Actualizar la serie en Firebase con el tmdbId
+      await db.collection("series").doc(serieActual.id).update({ tmdbId: tmdbId });
+      serieActual.tmdbId = tmdbId;
+      
+      document.getElementById('tmdbSearchContainer').innerHTML = `
+        <div style="background:rgba(82,181,75,0.1);border:1px solid rgba(82,181,75,0.3);color:#52b54b;padding:10px;border-radius:8px;font-size:13px;margin-bottom:15px">
+          <i class="fas fa-check-circle"></i> Serie vinculada con TMDB: <strong>${nombre}</strong>
+        </div>
+      `;
+      
+      showToast('✅ Serie vinculada con TMDB');
+      
+      // Ahora cargar metadatos del episodio
+      const tempIndex = parseInt(document.getElementById('editEpTempIndex').value);
+      const numero = parseInt(document.getElementById('inputEpNumero').value);
+      if (numero) {
+        await cargarMetadatosEpisodio(tempIndex, numero);
+      }
+    } catch (e) {
+      showToast('Error al vincular: ' + e.message, true);
+    }
   }
 
   async function cargarMetadatosEpisodio(tempIndex, numeroEp) {
@@ -613,18 +698,16 @@
     const tmdbId = serieActual.tmdbId;
 
     if (!tmdbId) {
-      statusDiv.innerHTML = '<div class="tmdb-not-found"><i class="fas fa-exclamation-triangle"></i> Esta serie no tiene TMDB ID. Llena los campos manualmente.</div>';
+      statusDiv.innerHTML = '<div class="tmdb-not-found"><i class="fas fa-exclamation-triangle"></i> Esta serie no tiene TMDB ID. Usa el buscador de arriba para vincularla.</div>';
       return;
     }
 
     const tempNumero = serieActual.temporadas[tempIndex].numero || (tempIndex + 1);
     const cacheKey = `${tmdbId}_${tempNumero}_${numeroEp}`;
 
-    // Mostrar loading
     statusDiv.innerHTML = '<div class="tmdb-loading"><div class="spinner"></div> Buscando metadatos en TMDB...</div>';
 
     try {
-      // Verificar cache
       if (tmdbEpisodeCache[cacheKey]) {
         aplicarMetadatosTMDB(tmdbEpisodeCache[cacheKey]);
         return;
@@ -655,7 +738,6 @@
       return;
     }
 
-    // Aplicar datos
     document.getElementById('inputEpTitulo').value = epData.name || '';
     document.getElementById('inputEpSinopsis').value = epData.overview || '';
     
@@ -663,12 +745,10 @@
       document.getElementById('inputEpImagen').value = `${TMDB_IMG}${epData.still_path}`;
     }
 
-    // Mostrar badges TMDB
     document.getElementById('badgeTitulo').style.display = 'inline';
     document.getElementById('badgeSinopsis').style.display = 'inline';
     if (epData.still_path) document.getElementById('badgeImagen').style.display = 'inline';
 
-    // Mostrar preview
     const airDate = epData.air_date ? new Date(epData.air_date).toLocaleDateString('es-MX') : 'N/A';
     const rating = epData.vote_average ? `⭐ ${epData.vote_average.toFixed(1)}` : '';
     
@@ -773,7 +853,7 @@
       anio: parseInt(document.getElementById('serieAnio').value) || null,
       rating: parseFloat(document.getElementById('serieRating').value) || null,
       sinopsis: document.getElementById('serieSinopsis').value.trim(),
-      tmdbId: tmdbId || null, // ✅ Guardar TMDB ID
+      tmdbId: tmdbId || null,
       fechaAgregado: new Date()
     };
     if (!data.nombre) return showToast('El nombre es obligatorio', true);
@@ -830,7 +910,6 @@
     const epIndex = parseInt(document.getElementById('editEpIndex').value);
     const numero = parseInt(this.value);
     
-    // Solo auto-cargar si es episodio NUEVO (no editando)
     if (epIndex < 0 && numero && serieActual && serieActual.tmdbId) {
       await cargarMetadatosEpisodio(tempIndex, numero);
     }
