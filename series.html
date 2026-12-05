@@ -78,13 +78,10 @@
     .episode-actions { display: flex; gap: 8px; }
     .btn-add-episode { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; margin-top: 15px; }
     .btn-add-episode:hover { background: #f40612; }
-    .btn-back { background: var(--border-color); border: none; color: var(--text-primary); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; margin-bottom: 15px; display: inline-flex; align-items: center; gap: 8px; }
-    .btn-back:hover { background: var(--sidebar-hover); }
-
-    /* ✅ BOTÓN CARGA MASIVA */
     .btn-load-season { background: linear-gradient(135deg, #01b4e4, #0284c7); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; margin-top: 15px; }
     .btn-load-season:hover { background: linear-gradient(135deg, #02c4f4, #0394d7); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(1,180,228,0.4); }
-    .btn-load-season:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-back { background: var(--border-color); border: none; color: var(--text-primary); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; margin-bottom: 15px; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-back:hover { background: var(--sidebar-hover); }
 
     .custom-modal-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10000;
@@ -179,8 +176,9 @@
     .vidsrc-box .vidsrc-info { flex: 1; }
     .vidsrc-box .vidsrc-label { color: #01b4e4; font-weight: 700; font-size: 13px; }
     .vidsrc-box .vidsrc-url { color: var(--text-muted); font-size: 11px; word-break: break-all; }
+    .vidsrc-box .btn-regen { background: #01b4e4; color: #000; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .vidsrc-box .btn-regen:hover { background: #02c4f4; }
 
-    /* ✅ PREVIEW DE TEMPORADA COMPLETA */
     .season-preview-list {
       max-height: 280px; overflow-y: auto;
       background: var(--input-bg);
@@ -339,13 +337,11 @@
   </div>
 </div>
 
-<!-- ✅ MODAL CARGA MASIVA DE TEMPORADA -->
+<!-- MODAL CARGA MASIVA -->
 <div class="custom-modal-overlay" id="modalCargaMasiva">
   <div class="custom-modal">
     <h3><i class="fas fa-bolt" style="color:#01b4e4"></i> Cargar Temporada Completa</h3>
-    <p style="color:var(--text-muted);font-size:13px;margin-bottom:15px">
-      Se cargarán <strong>todos los episodios</strong> de la temporada desde TMDB con metadatos + URL VidSrc automática.
-    </p>
+    <p style="color:var(--text-muted);font-size:13px;margin-bottom:15px">Se cargarán <strong>todos los episodios</strong> de la temporada desde TMDB con metadatos + URL VidSrc automática.</p>
     <div class="form-group">
       <label>Número de Temporada</label>
       <input type="number" id="inputCargaTemp" class="form-control" placeholder="Ej: 1" min="1" value="1">
@@ -370,11 +366,9 @@
     <h3><i class="fas fa-play-circle"></i> <span id="modalEpisodioTitulo">Agregar Episodio</span></h3>
     <input type="hidden" id="editEpTempIndex" value="">
     <input type="hidden" id="editEpIndex" value="">
-
     <div id="tmdbSearchContainer"></div>
     <div id="tmdbEpisodeStatus"></div>
     <div id="vidsrcBox"></div>
-
     <div class="form-group">
       <label>Número de Episodio *</label>
       <input type="number" id="inputEpNumero" class="form-control" placeholder="Ej: 1" min="1">
@@ -384,7 +378,7 @@
       <input type="text" id="inputEpTitulo" class="form-control" placeholder="Se cargará desde TMDB...">
     </div>
     <div class="form-group">
-      <label>URL del Stream <span class="vidsrc-badge" id="badgeVidsrc" style="display:none">VIDSRC</span></label>
+      <label>URL del Stream <span class="tmdb-badge" id="badgeVidsrc" style="display:none">VIDSRC</span></label>
       <input type="text" id="inputEpUrl" class="form-control" placeholder="Se genera con VidSrc o pega tu propia URL">
       <small class="form-hint">Si la serie tiene TMDB ID, se genera automáticamente con VidSrc.</small>
     </div>
@@ -430,7 +424,7 @@
   let tmdbTimeout = null;
   let tmdbEpisodeCache = {};
   let tmdbSearchTimeout = null;
-  let previewEpisodios = []; // Episodios previsualizados para carga masiva
+  let previewEpisodios = [];
 
   const admin = localStorage.getItem('nubaraPlayAdmin');
   if (!admin || admin === 'null' || admin === 'false') window.location.href = 'login.html';
@@ -467,7 +461,6 @@
     setTimeout(() => { toast.classList.remove('visible'); }, 2500);
   }
 
-  // ✅ GENERADOR VIDSRC
   function generarVidsrcUrl(tmdbId, season, episode) {
     if (!tmdbId || !season || !episode) return '';
     return `https://vidsrc.to/embed/tv/${tmdbId}/${season}/${episode}`;
@@ -504,7 +497,7 @@
     showToast('✅ URL VidSrc aplicada');
   }
 
-  // 🔍 BUSCADOR TMDB
+  // 🔍 BUSCADOR TMDB CON TEMPORADAS REALES
   async function buscarTMDB() {
     const q = document.getElementById('tmdbSearch').value.trim();
     const resultsDiv = document.getElementById('tmdbResults');
@@ -515,13 +508,29 @@
         const res = await fetch(`https://api.themoviedb.org/3/search/tv?api_key=${TMDB_KEY}&query=${encodeURIComponent(q)}&language=es`);
         const data = await res.json();
         if (data.results && data.results.length > 0) {
-          resultsDiv.innerHTML = data.results.slice(0, 8).map(serie => {
+          const series = data.results.slice(0, 8);
+          
+          // Fetch paralelo de detalles para obtener number_of_seasons
+          const detalles = await Promise.all(
+            series.map(s => 
+              fetch(`https://api.themoviedb.org/3/tv/${s.id}?api_key=${TMDB_KEY}&language=es`)
+                .then(r => r.json())
+                .catch(() => ({ number_of_seasons: null }))
+            )
+          );
+
+          resultsDiv.innerHTML = series.map((serie, i) => {
             const poster = serie.poster_path ? `${TMDB_IMG}${serie.poster_path}` : 'https://via.placeholder.com/40x60/1a1a1a/888?text=?';
             const anio = serie.first_air_date ? serie.first_air_date.split('-')[0] : 'N/A';
             const rating = serie.vote_average ? serie.vote_average.toFixed(1) : '0';
+            const temps = detalles[i].number_of_seasons || '?';
+            const tempText = temps === 1 ? '1 temp' : `${temps} temps`;
             return `<div class="tmdb-item" onclick="seleccionarSerieTMDB('${serie.id}')">
               <img src="${poster}" class="tmdb-poster">
-              <div class="tmdb-info"><div class="tmdb-name">${serie.name}</div><div class="tmdb-meta">${anio} • ⭐ ${rating} • ${serie.number_of_seasons || '?'} temp</div></div>
+              <div class="tmdb-info">
+                <div class="tmdb-name">${serie.name}</div>
+                <div class="tmdb-meta">${anio} • ⭐ ${rating} • 📺 ${tempText}</div>
+              </div>
             </div>`;
           }).join('');
           resultsDiv.classList.add('visible');
@@ -551,7 +560,6 @@
     } catch (e) { showToast('Error al cargar serie', true); }
   }
 
-  // 📥 CARGAR SERIES
   async function cargarSeries() {
     if (!db) return;
     try {
@@ -634,7 +642,7 @@
             <div class="season-title"><i class="fas fa-chevron-right"></i> Temporada ${temp.numero || tempIndex + 1}</div>
             <div style="display:flex;gap:8px;align-items:center">
               <span class="badge-eps">${episodios.length} eps</span>
-              ${serieActual.tmdbId ? `<button class="btn btn-sm btn-info" onclick="event.stopPropagation();cargarTemporadaDirecta(${tempIndex})" title="Recargar episodios desde TMDB"><i class="fas fa-sync"></i></button>` : ''}
+              ${serieActual.tmdbId ? `<button class="btn btn-sm btn-info" onclick="event.stopPropagation();cargarTemporadaDirecta(${tempIndex})" title="Recargar desde TMDB"><i class="fas fa-sync"></i></button>` : ''}
               <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();eliminarTemporada(${tempIndex})"><i class="fas fa-trash"></i></button>
             </div>
           </div>
@@ -701,10 +709,6 @@
     } catch (e) { showToast('Error: ' + e.message, true); }
   }
 
-  // ============================================================
-  // ✅ CARGA MASIVA DE TEMPORADA COMPLETA
-  // ============================================================
-
   function abrirModalCargaMasiva() {
     if (!serieActual.tmdbId) {
       showToast('⚠️ Vincula la serie con TMDB primero', true);
@@ -752,7 +756,6 @@
         return;
       }
 
-      // Guardar preview
       previewEpisodios = episodios.map(ep => ({
         numero: ep.episode_number,
         titulo: ep.name || `Episodio ${ep.episode_number}`,
@@ -763,7 +766,6 @@
         airDate: ep.air_date || ''
       }));
 
-      // Mostrar preview
       const previewHTML = previewEpisodios.map(ep => `
         <div class="season-preview-item">
           <div class="sp-num">${ep.numero}</div>
@@ -806,7 +808,6 @@
     try {
       if (!serieActual.temporadas) serieActual.temporadas = [];
 
-      // Buscar o crear la temporada
       let temp = serieActual.temporadas.find(t => t.numero === numeroTemp);
       if (!temp) {
         temp = { numero: numeroTemp, episodios: [] };
@@ -817,7 +818,6 @@
         temp.episodios = [];
       }
 
-      // Agregar episodios (evitar duplicados si no se reemplaza)
       let agregados = 0;
       previewEpisodios.forEach(ep => {
         const existe = temp.episodios.find(e => e.numero === ep.numero);
@@ -848,7 +848,6 @@
     }
   }
 
-  // ✅ Recargar temporada existente con un click
   async function cargarTemporadaDirecta(tempIndex) {
     const temp = serieActual.temporadas[tempIndex];
     if (!temp || !serieActual.tmdbId) { showToast('No se puede cargar', true); return; }
@@ -877,7 +876,6 @@
     }
   }
 
-  // ✅ MODAL EPISODIO INDIVIDUAL
   async function abrirModalEpisodio(tempIndex, epIndex = -1) {
     document.getElementById('editEpTempIndex').value = tempIndex;
     document.getElementById('editEpIndex').value = epIndex;
