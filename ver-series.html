@@ -275,6 +275,11 @@
             border-radius: 6px; font-size: 11px; font-weight: 700;
             backdrop-filter: blur(10px);
         }
+        .episode-vidsrc-badge {
+            position: absolute; top: 10px; right: 10px;
+            background: #01b4e4; color: #000; padding: 4px 8px;
+            border-radius: 6px; font-size: 10px; font-weight: 700;
+        }
         .episode-info { padding: 14px; flex: 1; }
         .episode-title {
             font-weight: 700; font-size: 14px;
@@ -339,53 +344,13 @@
         .btn-back-detail:hover { background: var(--accent); }
         .btn-back-detail.visible { display: flex; }
 
-        /* ============================================
-           🎬 REPRODUCTOR EMBY (igual que canales)
-           ============================================ */
+        /* 🎬 REPRODUCTOR EMBY */
         #embyPlayer {
             position: fixed; inset: 0;
             background: #000; z-index: 10000;
             display: none;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
         #embyPlayer.activo { display: block; }
-
-        .ambient-bg {
-            position: absolute; inset: 0; z-index: 0;
-            pointer-events: none; opacity: 0;
-            transition: opacity 0.5s;
-        }
-        .ambient-bg.visible { opacity: 1; }
-        .ambient-bg canvas {
-            width: 100%; height: 100%;
-            object-fit: cover;
-            filter: blur(80px) brightness(0.3) saturate(1.8);
-            transform: scale(1.3);
-        }
-
-        #embyPlayer.theater-mode .emby-top-bar { opacity: 0; transition: opacity 0.3s; }
-        #embyPlayer.theater-mode:hover .emby-top-bar { opacity: 1; }
-
-        #embyPlayer.mini-mode {
-            position: fixed; bottom: 20px; right: 20px;
-            width: 380px; height: 230px;
-            border-radius: 12px; overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.9);
-            border: 2px solid rgba(255,255,255,0.15);
-            z-index: 9998; cursor: move;
-            transition: all 0.3s;
-        }
-        #embyPlayer.mini-mode:hover {
-            border-color: var(--emby-green);
-            box-shadow: 0 25px 70px rgba(82, 181, 75, 0.3);
-        }
-        #embyPlayer.mini-mode .emby-top-bar { padding: 8px 12px; }
-        #embyPlayer.mini-mode .emby-title { font-size: 12px; }
-        #embyPlayer.mini-mode .top-btn { width: 28px; height: 28px; font-size: 11px; }
-        #embyPlayer.mini-mode .video-js { height: calc(100% - 50px) !important; }
-        #embyPlayer.mini-mode .ambient-bg,
-        #embyPlayer.mini-mode .channel-transition,
-        #embyPlayer.mini-mode .shortcuts-overlay { display: none !important; }
 
         .emby-top-bar {
             position: absolute; top: 0; left: 0; right: 0;
@@ -412,6 +377,7 @@
             padding: 4px 12px; border-radius: 4px;
             font-size: 11px; font-weight: 700;
         }
+        .emby-live-badge.vidsrc { background: #01b4e4; color: #000; }
         .emby-top-right { margin-left: auto; display: flex; gap: 10px; }
         .top-btn {
             background: rgba(255,255,255,0.15); border: none;
@@ -421,7 +387,6 @@
             transition: all 0.2s;
         }
         .top-btn:hover { background: var(--emby-green); transform: scale(1.1); }
-        .top-btn.active { background: var(--emby-green); }
 
         .video-js { width: 100% !important; height: 100vh !important; position: relative; z-index: 1; }
         .vjs-theme-emby .vjs-big-play-button {
@@ -441,93 +406,13 @@
         .vjs-theme-emby .vjs-volume-level { background-color: var(--emby-green); }
         .vjs-theme-emby .vjs-slider { background-color: rgba(255,255,255,0.2); }
 
-        .channel-transition {
-            position: absolute; inset: 0;
-            background: rgba(0,0,0,0.95);
-            z-index: 10006;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            opacity: 0; pointer-events: none;
-            transition: opacity 0.3s;
+        /* ✅ IFRAME VIDSRC */
+        #seriesIframe {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100vh;
+            border: none; z-index: 1;
+            display: none;
         }
-        .channel-transition.visible { opacity: 1; pointer-events: auto; }
-        .channel-transition .channel-logo {
-            width: 120px; height: 120px;
-            object-fit: contain; margin-bottom: 20px;
-            animation: scaleIn 0.4s; border-radius: 12px;
-        }
-        .channel-transition .channel-name {
-            color: #fff; font-size: 28px; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 2px;
-            animation: fadeIn 0.4s;
-        }
-        .channel-transition .channel-category {
-            color: var(--emby-green); font-size: 14px;
-            margin-top: 10px; font-weight: 600;
-            animation: fadeIn 0.5s;
-        }
-
-        .shortcuts-overlay {
-            position: absolute; top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(10,10,10,0.95);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 16px; padding: 30px 40px;
-            z-index: 10005; display: none;
-            backdrop-filter: blur(20px);
-            min-width: 340px;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
-        }
-        .shortcuts-overlay.visible { display: block; animation: fadeIn 0.3s; }
-        .shortcuts-overlay h3 {
-            color: #fff; margin-bottom: 20px; font-size: 18px;
-            display: flex; align-items: center; gap: 10px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 15px;
-        }
-        .shortcuts-overlay h3 i { color: var(--emby-green); }
-        .shortcut-row {
-            display: flex; justify-content: space-between;
-            align-items: center; padding: 10px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-        .shortcut-row:last-child { border-bottom: none; }
-        .shortcut-key {
-            background: rgba(255,255,255,0.1); color: #fff;
-            padding: 5px 12px; border-radius: 6px;
-            font-family: 'Courier New', monospace;
-            font-size: 12px; font-weight: 700;
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-        .shortcut-desc { color: rgba(255,255,255,0.8); font-size: 14px; }
-
-        .quality-float {
-            position: absolute; top: 80px; right: 30px;
-            background: rgba(0,0,0,0.8); color: #fff;
-            padding: 8px 14px; border-radius: 8px;
-            font-size: 13px; font-weight: 700;
-            z-index: 10003; backdrop-filter: blur(10px);
-            border: 1px solid var(--emby-green);
-            display: none; animation: fadeIn 0.3s;
-        }
-        .quality-float.visible { display: block; }
-
-        .buffer-indicator {
-            position: absolute; top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            display: none; flex-direction: column;
-            align-items: center; gap: 12px;
-            z-index: 10004;
-        }
-        .buffer-indicator.visible { display: flex; }
-        .buffer-spinner {
-            width: 50px; height: 50px;
-            border: 3px solid rgba(255,255,255,0.1);
-            border-top-color: var(--emby-green);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-        .buffer-text { color: #fff; font-size: 13px; font-weight: 600; }
 
         .emby-loading {
             position: absolute; top: 50%; left: 50%;
@@ -555,7 +440,6 @@
         .toast.visible { opacity: 1; }
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes scaleIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
     </style>
 </head>
 <body>
@@ -625,57 +509,27 @@
         </div>
     </div>
 
-    <!-- 🎬 REPRODUCTOR EMBY -->
+    <!-- 🎬 REPRODUCTOR -->
     <div id="embyPlayer">
-        <div class="ambient-bg" id="ambientBg"><canvas id="ambientCanvas"></canvas></div>
-
         <div class="emby-top-bar">
             <button class="emby-back-btn" onclick="cerrarReproductor()" title="Volver (Esc)"><i class="fas fa-arrow-left"></i></button>
             <div class="emby-title" id="embyTitle">EPISODIO</div>
             <div class="emby-live-badge" id="embyBadge">SERIE</div>
             <div class="emby-top-right">
-                <button class="top-btn" onclick="toggleTheaterMode()" title="Theater mode (T)"><i class="fas fa-tv" id="theaterIcon"></i></button>
-                <button class="top-btn" onclick="toggleMiniPlayer()" title="Mini player (I)"><i class="fas fa-compress-alt" id="miniIcon"></i></button>
-                <button class="top-btn" onclick="toggleShortcuts()" title="Atajos (?)"><i class="fas fa-keyboard"></i></button>
                 <button class="top-btn" onclick="togglePiP()" title="Picture in Picture"><i class="fas fa-clone"></i></button>
                 <button class="top-btn" onclick="cerrarReproductor()" title="Cerrar (Esc)"><i class="fas fa-times"></i></button>
             </div>
         </div>
 
         <div class="emby-loading" id="embyLoading"></div>
-        <div class="buffer-indicator" id="bufferIndicator">
-            <div class="buffer-spinner"></div>
-            <div class="buffer-text">Cargando episodio...</div>
-        </div>
 
-        <div class="channel-transition" id="channelTransition">
-            <img class="channel-logo" id="transitionLogo" src="" alt="">
-            <div class="channel-name" id="transitionName">EPISODIO</div>
-            <div class="channel-category" id="transitionCategory">Serie</div>
-        </div>
-
-        <div class="quality-float" id="qualityFloat">HD</div>
-
-        <div class="shortcuts-overlay" id="shortcutsOverlay">
-            <h3><i class="fas fa-keyboard"></i> Atajos de teclado</h3>
-            <div class="shortcut-row"><span class="shortcut-desc">Play/Pause</span><span class="shortcut-key">Espacio / K</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Adelantar 10s</span><span class="shortcut-key">→</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Retroceder 10s</span><span class="shortcut-key">←</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Subir volumen</span><span class="shortcut-key">↑</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Bajar volumen</span><span class="shortcut-key">↓</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Pantalla completa</span><span class="shortcut-key">F</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Silenciar</span><span class="shortcut-key">M</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Theater mode</span><span class="shortcut-key">T</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Mini player</span><span class="shortcut-key">I</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Atajos</span><span class="shortcut-key">?</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Cerrar</span><span class="shortcut-key">Esc</span></div>
-        </div>
-
-        <div class="toast" id="toast"></div>
-
-        <video id="embyVideo" class="video-js vjs-theme-emby" controls preload="auto" playsinline>
+        <video id="embyVideo" class="video-js vjs-theme-emby" controls preload="auto" playsinline style="display:none;">
             <p class="vjs-no-js">Necesitas habilitar JavaScript.</p>
         </video>
+
+        <iframe id="seriesIframe" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>
+
+        <div class="toast" id="toast"></div>
     </div>
 
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
@@ -694,7 +548,6 @@
         try {
             firebase.initializeApp(firebaseConfig);
             db = firebase.firestore();
-            console.log('✅ Firebase inicializado');
         } catch (e) {
             console.error('❌ Error Firebase:', e);
         }
@@ -703,7 +556,6 @@
         let serieActual = null;
         let temporadaActual = 0;
         let player = null;
-        let ambientAnimFrame = null;
 
         const user = localStorage.getItem('nubaraPlayUser');
         if (!user) { window.location.href = 'login.html'; }
@@ -835,7 +687,9 @@
                 return;
             }
 
-            grid.innerHTML = episodios.map((ep, index) => `
+            grid.innerHTML = episodios.map((ep, index) => {
+                const esVidsrc = ep.url && ep.url.includes('vidsrc');
+                return `
                 <div class="episode-card" id="ep-card-${index}" onclick="reproducirEpisodio(${index})">
                     <div class="episode-thumb">
                         <img src="${ep.imagen || `https://via.placeholder.com/320x180/1a1a1a/52b54b?text=E${ep.numero || index + 1}`}" alt="">
@@ -843,13 +697,14 @@
                             <div class="play-icon-large"><i class="fas fa-play"></i></div>
                         </div>
                         <div class="episode-number-badge">E${ep.numero || index + 1}</div>
+                        ${esVidsrc ? '<div class="episode-vidsrc-badge">⚡ VIDSRC</div>' : ''}
                     </div>
                     <div class="episode-info">
                         <div class="episode-title">${ep.titulo || `Episodio ${ep.numero || index + 1}`}</div>
                         ${ep.sinopsis ? `<div class="episode-synopsis">${ep.sinopsis}</div>` : ''}
                     </div>
                 </div>
-            `).join('');
+            `}).join('');
         }
 
         function reproducirPrimerEpisodio() {
@@ -866,9 +721,15 @@
             }
         }
 
-        // ============================================
-        // 🎬 REPRODUCTOR EMBY
-        // ============================================
+        // ✅ DETECTAR TIPO DE URL
+        function esUrlEmbed(url) {
+            if (!url) return false;
+            const lower = url.toLowerCase();
+            return lower.includes('vidsrc') || lower.includes('iframe') || 
+                   lower.includes('embed') || lower.includes('multiembed') ||
+                   lower.includes('2embed') || lower.includes('autoembed') ||
+                   lower.includes('moviesapi') || lower.includes('player.');
+        }
 
         function reproducirEpisodio(epIndex) {
             const temp = serieActual.temporadas[temporadaActual];
@@ -879,63 +740,63 @@
                 return;
             }
 
-            // Highlight episodio actual
             document.querySelectorAll('.episode-card').forEach(c => c.classList.remove('playing'));
             const card = document.getElementById(`ep-card-${epIndex}`);
             if (card) card.classList.add('playing');
 
-            // Mostrar reproductor
             const embyPlayer = document.getElementById('embyPlayer');
             const loading = document.getElementById('embyLoading');
-            const buffer = document.getElementById('bufferIndicator');
+            const video = document.getElementById('embyVideo');
+            const iframe = document.getElementById('seriesIframe');
+            const badge = document.getElementById('embyBadge');
 
             document.getElementById('embyTitle').textContent = `${serieActual.nombre} - T${temp.numero || temporadaActual + 1}E${ep.numero || epIndex + 1}`;
-            document.getElementById('embyBadge').textContent = 'EPISODIO';
             embyPlayer.classList.add('activo');
             document.body.style.overflow = 'hidden';
             loading.classList.add('visible');
-            buffer.classList.remove('visible');
 
-            // Mostrar transition
-            showChannelTransition(ep, temp);
+            const esEmbed = esUrlEmbed(ep.url);
 
-            // Inicializar player
-            if (!player) {
-                player = videojs('embyVideo', {
-                    controls: true,
-                    autoplay: true,
-                    preload: 'auto',
-                    fluid: false,
-                    width: '100%',
-                    height: '100vh',
-                    playbackRates: [0.5, 1, 1.25, 1.5, 2],
-                    html5: { vhs: { overrideNative: true, limitRenditionByPlayerDimensions: true, useDevicePixelRatio: true } }
-                });
-            }
+            if (esEmbed) {
+                // ✅ IFRAME (VidSrc u otros embeds)
+                video.style.display = 'none';
+                iframe.style.display = 'block';
+                badge.textContent = '⚡ VIDSRC';
+                badge.className = 'emby-live-badge vidsrc';
+                
+                iframe.src = ep.url;
+                iframe.onload = () => loading.classList.remove('visible');
+                setTimeout(() => loading.classList.remove('visible'), 3000);
+            } else {
+                // ✅ VIDEO.JS (HLS/MP4 directo)
+                iframe.style.display = 'none';
+                iframe.src = '';
+                video.style.display = 'block';
+                badge.textContent = 'SERIE';
+                badge.className = 'emby-live-badge';
 
-            // Reproducir
-            const tipo = ep.url.includes('.m3u8') ? 'application/x-mpegURL' : 'video/mp4';
-            player.src({ src: ep.url, type: tipo });
-
-            player.ready(() => {
-                player.play().catch(e => {
-                    console.log('⚠️ Autoplay bloqueado:', e);
-                    showToast('👆 Presiona play para iniciar');
-                });
-            });
-
-            player.on('loadedmetadata', () => { loading.classList.remove('visible'); });
-            player.on('error', () => {
-                loading.classList.remove('visible');
-                const error = player.error();
-                if (error) {
-                    const msgs = { 1: '⏳ Video abortado', 2: '🌐 Error de red', 3: '🎬 Error al decodificar', 4: '❌ Formato no soportado' };
-                    showToast(msgs[error.code] || '❌ Error al cargar');
+                if (!player) {
+                    player = videojs('embyVideo', {
+                        controls: true,
+                        autoplay: true,
+                        preload: 'auto',
+                        fluid: false,
+                        width: '100%',
+                        height: '100vh',
+                        playbackRates: [0.5, 1, 1.25, 1.5, 2],
+                        html5: { vhs: { overrideNative: true } }
+                    });
                 }
-            });
-            player.on('waiting', () => buffer.classList.add('visible'));
-            player.on('playing', () => { buffer.classList.remove('visible'); loading.classList.remove('visible'); });
-            player.on('canplay', () => loading.classList.remove('visible'));
+
+                const tipo = ep.url.includes('.m3u8') ? 'application/x-mpegURL' : 'video/mp4';
+                player.src({ src: ep.url, type: tipo });
+                player.ready(() => {
+                    player.play().catch(() => showToast('👆 Presiona play'));
+                });
+                player.on('loadedmetadata', () => loading.classList.remove('visible'));
+                player.on('error', () => { loading.classList.remove('visible'); showToast('❌ Error al cargar'); });
+                player.on('playing', () => loading.classList.remove('visible'));
+            }
 
             // Registrar reproducción
             const userData = JSON.parse(localStorage.getItem('nubaraPlayUser'));
@@ -950,85 +811,30 @@
             }
         }
 
-        function showChannelTransition(ep, temp) {
-            const transition = document.getElementById('channelTransition');
-            document.getElementById('transitionLogo').src = ep.imagen || serieActual.poster || 'https://via.placeholder.com/200x120/181818/808080?text=TV';
-            document.getElementById('transitionName').textContent = ep.titulo || `Episodio ${ep.numero || 1}`;
-            document.getElementById('transitionCategory').textContent = `${serieActual.nombre} • T${temp.numero || temporadaActual + 1}`;
-            transition.classList.add('visible');
-            setTimeout(() => transition.classList.remove('visible'), 1500);
-        }
-
         function cerrarReproductor() {
             const embyPlayer = document.getElementById('embyPlayer');
-            embyPlayer.classList.remove('activo', 'mini-mode', 'theater-mode');
+            embyPlayer.classList.remove('activo');
             document.body.style.overflow = 'auto';
-            stopAmbientMode();
+            
+            const iframe = document.getElementById('seriesIframe');
+            iframe.src = '';
+            iframe.style.display = 'none';
+
             if (player) player.pause();
+            document.getElementById('embyVideo').style.display = 'none';
+            
             if (document.fullscreenElement) document.exitFullscreen();
-            document.getElementById('theaterIcon').className = 'fas fa-tv';
-            document.getElementById('miniIcon').className = 'fas fa-compress-alt';
-        }
-
-        function toggleTheaterMode() {
-            const p = document.getElementById('embyPlayer');
-            const icon = document.getElementById('theaterIcon');
-            p.classList.toggle('theater-mode');
-            if (p.classList.contains('theater-mode')) {
-                icon.className = 'fas fa-compress';
-                startAmbientMode();
-                showToast('🎭 Theater mode activado');
-            } else {
-                icon.className = 'fas fa-tv';
-                stopAmbientMode();
-                showToast('Theater mode desactivado');
-            }
-        }
-
-        function toggleMiniPlayer() {
-            const p = document.getElementById('embyPlayer');
-            const icon = document.getElementById('miniIcon');
-            p.classList.toggle('mini-mode');
-            if (p.classList.contains('mini-mode')) {
-                icon.className = 'fas fa-expand-alt';
-                stopAmbientMode();
-                showToast('📺 Mini player - Arrástralo');
-            } else {
-                icon.className = 'fas fa-compress-alt';
-                showToast('Mini player desactivado');
-            }
-        }
-
-        function toggleShortcuts() {
-            const overlay = document.getElementById('shortcutsOverlay');
-            overlay.classList.toggle('visible');
-            if (overlay.classList.contains('visible')) setTimeout(() => overlay.classList.remove('visible'), 5000);
         }
 
         function togglePiP() {
+            const iframe = document.getElementById('seriesIframe');
+            if (iframe.style.display === 'block') {
+                showToast('PiP no disponible en embeds');
+                return;
+            }
             const video = document.getElementById('embyVideo');
             if (document.pictureInPictureElement) document.exitPictureInPicture();
             else if (document.pictureInPictureEnabled) video.requestPictureInPicture();
-        }
-
-        function startAmbientMode() {
-            const video = document.getElementById('embyVideo');
-            const bg = document.getElementById('ambientBg');
-            const canvas = document.getElementById('ambientCanvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            bg.classList.add('visible');
-            function draw() {
-                if (video.readyState >= 2 && !video.paused) ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-                ambientAnimFrame = requestAnimationFrame(draw);
-            }
-            draw();
-        }
-
-        function stopAmbientMode() {
-            document.getElementById('ambientBg').classList.remove('visible');
-            if (ambientAnimFrame) cancelAnimationFrame(ambientAnimFrame);
         }
 
         function showToast(msg) {
@@ -1038,71 +844,15 @@
             setTimeout(() => toast.classList.remove('visible'), 2000);
         }
 
-        function saltarTiempo(segundos) {
-            if (player) {
-                const t = player.currentTime();
-                if (!isNaN(t)) player.currentTime(t + segundos);
-            }
-        }
-
-        // Atajos de teclado
         document.addEventListener('keydown', (e) => {
-            if (!document.getElementById('embyPlayer').classList.contains('activo')) {
-                if (e.key === 'Escape' && document.getElementById('serieDetail').classList.contains('active')) {
+            if (e.key === 'Escape') {
+                if (document.getElementById('embyPlayer').classList.contains('activo')) {
+                    cerrarReproductor();
+                } else if (document.getElementById('serieDetail').classList.contains('active')) {
                     volverALista();
                 }
-                return;
-            }
-            switch(e.key) {
-                case ' ': case 'k': case 'K': e.preventDefault(); if (player) player.paused() ? player.play() : player.pause(); break;
-                case 'ArrowLeft': e.preventDefault(); saltarTiempo(-10); showToast('⏪ -10s'); break;
-                case 'ArrowRight': e.preventDefault(); saltarTiempo(10); showToast('⏩ +10s'); break;
-                case 'ArrowUp': e.preventDefault(); if (player) player.volume(Math.min(1, player.volume() + 0.1)); showToast('🔊 ' + Math.round((player?.volume() || 0) * 100) + '%'); break;
-                case 'ArrowDown': e.preventDefault(); if (player) player.volume(Math.max(0, player.volume() - 0.1)); showToast('🔉 ' + Math.round((player?.volume() || 0) * 100) + '%'); break;
-                case 'f': case 'F': if (player) player.isFullscreen() ? player.exitFullscreen() : player.requestFullscreen(); break;
-                case 'm': case 'M': if (player) { player.muted(!player.muted()); showToast(player.muted() ? '🔇 Mute' : '🔊 Unmute'); } break;
-                case 't': case 'T': toggleTheaterMode(); break;
-                case 'i': case 'I': toggleMiniPlayer(); break;
-                case '?': toggleShortcuts(); break;
-                case 'Escape':
-                    const shortcuts = document.getElementById('shortcutsOverlay');
-                    if (shortcuts.classList.contains('visible')) shortcuts.classList.remove('visible');
-                    else if (document.getElementById('embyPlayer').classList.contains('mini-mode')) toggleMiniPlayer();
-                    else if (document.getElementById('embyPlayer').classList.contains('theater-mode')) toggleTheaterMode();
-                    else cerrarReproductor();
-                    break;
             }
         });
-
-        // Mini player arrastrable
-        (function() {
-            let isDragging = false, startX, startY, initialX, initialY;
-            document.addEventListener('mousedown', (e) => {
-                const p = document.getElementById('embyPlayer');
-                if (p.classList.contains('mini-mode') && e.target.closest('#embyPlayer') && !e.target.closest('.top-btn, .emby-back-btn, .video-js')) {
-                    isDragging = true;
-                    startX = e.clientX; startY = e.clientY;
-                    const rect = p.getBoundingClientRect();
-                    initialX = rect.left; initialY = rect.top;
-                    p.style.transition = 'none';
-                    e.preventDefault();
-                }
-            });
-            document.addEventListener('mousemove', (e) => {
-                if (!isDragging) return;
-                const p = document.getElementById('embyPlayer');
-                p.style.left = (initialX + e.clientX - startX) + 'px';
-                p.style.top = (initialY + e.clientY - startY) + 'px';
-                p.style.right = 'auto';
-                p.style.bottom = 'auto';
-            });
-            document.addEventListener('mouseup', () => {
-                if (isDragging) {
-                    isDragging = false;
-                    document.getElementById('embyPlayer').style.transition = '';
-                }
-            });
-        })();
 
         function volverALista() {
             document.getElementById('serieDetail').classList.remove('active');
