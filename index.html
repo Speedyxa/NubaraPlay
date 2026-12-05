@@ -31,7 +31,6 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* 🌌 FONDO ANIMADO */
         .bg-animation { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
         .bg-animation::before {
             content: ''; position: absolute; inset: -50%;
@@ -49,7 +48,6 @@
         }
         @keyframes rotateBg { to { transform: rotate(360deg); } }
 
-        /* ⏳ PANTALLA DE CARGA */
         #loadingScreen {
             position: fixed; inset: 0; z-index: 9999;
             background: var(--bg-main);
@@ -67,7 +65,6 @@
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
 
-        /* 🧭 NAVBAR */
         .navbar {
             position: fixed; top: 0; width: 100%;
             padding: 16px 4%;
@@ -110,7 +107,6 @@
         }
         .logout-btn:hover { background: rgba(229,9,20,0.15); border-color: var(--accent); }
 
-        /* 🎬 HERO */
         .hero {
             position: relative; height: 75vh; min-height: 480px;
             display: flex; align-items: center; padding: 0 5%;
@@ -168,7 +164,6 @@
         }
         .btn-info:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); }
 
-        /* 📺 FILAS */
         .content-section { padding: 20px 5% 60px; position: relative; z-index: 10; margin-top: -80px; }
         .row { margin-bottom: 45px; }
         .row-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
@@ -190,7 +185,6 @@
         }
         .row-slider::-webkit-scrollbar { display: none; }
 
-        /* 🎴 CARDS */
         .card {
             flex: 0 0 auto; width: 240px; height: 135px;
             border-radius: 12px; overflow: hidden;
@@ -218,7 +212,6 @@
 
         .movie-card { width: 180px; height: 270px; }
 
-        /* 🎭 MODAL 2027 */
         #canalModal {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.95); z-index: 9999;
@@ -265,7 +258,6 @@
         .modal-video { position: relative; width: 100%; padding-bottom: 56.25%; background: #000; }
         .modal-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
 
-        /* 📱 RESPONSIVE */
         @media (max-width: 768px) {
             .hero { height: 60vh; min-height: 380px; }
             .hero-title { font-size: 32px; }
@@ -278,24 +270,22 @@
     </style>
 </head>
 <body>
-    <!-- 🌌 Fondo animado -->
     <div class="bg-animation"></div>
     <div class="grid-overlay"></div>
 
-    <!-- ⏳ Pantalla de carga -->
     <div id="loadingScreen">
         <div class="logo-anim">NubaraPlay</div>
         <div class="spinner"></div>
         <div style="color: var(--text-muted); font-size: 14px;">Verificando sesión...</div>
     </div>
 
-    <!-- 🧭 Navbar -->
     <nav class="navbar" id="navbar">
         <div class="navbar-left">
             <a href="index.html" class="logo"><i class="fas fa-tv"></i> NUBARAPLAY</a>
             <ul class="nav-links">
                 <li><a href="index.html" class="active">Inicio</a></li>
                 <li><a href="ver-canales.html">Canales TV</a></li>
+                <li><a href="ver-series.html">Series</a></li>
                 <li><a href="genero.html">Películas</a></li>
             </ul>
         </div>
@@ -305,13 +295,12 @@
         </div>
     </nav>
 
-    <!-- 🎬 Hero -->
     <div class="hero">
         <div class="hero-bg"></div>
         <div class="hero-content">
             <div class="hero-badge"><i class="fas fa-bolt"></i> Streaming Premium</div>
             <h1 class="hero-title">Bienvenido a <span>NubaraPlay</span></h1>
-            <p class="hero-description">Disfruta de los mejores canales de TV en vivo y películas en la mejor calidad. Tu entretenimiento sin límites.</p>
+            <p class="hero-description">Disfruta de los mejores canales de TV en vivo, series y películas en la mejor calidad. Tu entretenimiento sin límites.</p>
             <div class="hero-buttons">
                 <button class="btn-play" onclick="reproducirDestacado()"><i class="fas fa-play"></i> Reproducir</button>
                 <button class="btn-info" onclick="window.location.href='ver-canales.html'"><i class="fas fa-tv"></i> Ver Canales</button>
@@ -319,7 +308,6 @@
         </div>
     </div>
 
-    <!-- 📺 Contenido -->
     <div class="content-section">
         <div class="row">
             <div class="row-header">
@@ -344,14 +332,20 @@
         </div>
         <div class="row">
             <div class="row-header">
-                <h2 class="row-title">🎬 Películas Populares</h2>
+                <h2 class="row-title">🎬 Series Destacadas</h2>
+                <a class="ver-mas" href="ver-series.html">Ver todo <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="row-slider" id="rowSeries"></div>
+        </div>
+        <div class="row">
+            <div class="row-header">
+                <h2 class="row-title">🎥 Películas Populares</h2>
                 <a class="ver-mas" href="genero.html">Ver todo <i class="fas fa-arrow-right"></i></a>
             </div>
             <div class="row-slider" id="rowPeliculas"></div>
         </div>
     </div>
 
-    <!-- 🎭 Modal -->
     <div id="canalModal" onclick="cerrarModalCanal(event)">
         <div class="modal-box" onclick="event.stopPropagation()">
             <div class="modal-top">
@@ -383,26 +377,23 @@
 
         let todosLosCanales = [];
         let todasLasPeliculas = [];
+        let todasLasSeries = [];
 
-        // ✅ VERIFICAR SESIÓN AL CARGAR
         window.addEventListener('DOMContentLoaded', () => {
             const admin = localStorage.getItem('nubaraPlayAdmin');
             const user = localStorage.getItem('nubaraPlayUser');
 
             if (admin && admin !== 'null' && admin !== 'false') {
-                // Admin → panel
                 window.location.href = 'admin.html';
                 return;
             }
 
             if (user && user !== 'null') {
-                // Cliente → mostrar home
                 const userData = JSON.parse(user);
                 document.getElementById('userInfo').textContent = `${userData.tipo === 'demo' ? 'DEMO' : 'PREMIUM'} - ${userData.nombre || 'Usuario'}`;
                 document.getElementById('loadingScreen').style.display = 'none';
                 cargarTodo();
             } else {
-                // Sin sesión → login
                 window.location.href = 'login.html';
             }
         });
@@ -432,6 +423,11 @@
                 s.forEach(d => todasLasPeliculas.push({ id: d.id, ...d.data() }));
                 renderizar();
             });
+            db.collection("series").onSnapshot(s => {
+                todasLasSeries = [];
+                s.forEach(d => todasLasSeries.push({ id: d.id, ...d.data() }));
+                renderizar();
+            });
         }
 
         function renderizar() {
@@ -446,6 +442,11 @@
             if (cp) {
                 cp.innerHTML = '';
                 todasLasPeliculas.slice(0, 10).forEach(x => cp.appendChild(crearCardPelicula(x)));
+            }
+            const cs = document.getElementById('rowSeries');
+            if (cs) {
+                cs.innerHTML = '';
+                todasLasSeries.slice(0, 10).forEach(x => cs.appendChild(crearCardSerie(x)));
             }
         }
 
@@ -474,6 +475,20 @@
                 </div>
             `;
             card.onclick = () => { window.location.href = `genero.html`; };
+            return card;
+        }
+
+        function crearCardSerie(serie) {
+            const card = document.createElement('div');
+            card.className = 'card movie-card';
+            card.innerHTML = `
+                <img src="${serie.poster}" onerror="this.src='https://via.placeholder.com/180x270/141414/fff?text=Series'">
+                <div class="card-overlay">
+                    <div class="card-title">${serie.nombre}</div>
+                    <div class="card-info"><span>${serie.anio || 'N/A'}</span><span>⭐${serie.rating || '0'}</span><span>${(serie.temporadas || []).length}T</span></div>
+                </div>
+            `;
+            card.onclick = () => { window.location.href = 'ver-series.html'; };
             return card;
         }
 
