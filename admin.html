@@ -9,16 +9,15 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
   <style>
     :root {
-      --sidebar-bg: #1a1a2e;
-      --sidebar-text: #c2c7d0;
-      --sidebar-hover: #16213e;
-      --sidebar-active: #0f3460;
-      --main-bg: #0a0a0a;
-      --card-bg: #1a1a1a;
-      --card-header-bg: #161616;
-      --text-primary: #ffffff;
-      --text-muted: #8a8a8a;
+      --sidebar-bg: #1a1a2e; --sidebar-text: #c2c7d0; --sidebar-hover: #16213e;
+      --sidebar-active: #0f3460; --main-bg: #0a0a0a; --card-bg: #1a1a1a;
+      --card-header-bg: #161616; --text-primary: #ffffff; --text-muted: #8a8a8a;
       --border-color: #2a2a2a;
+    }
+    [data-theme="light"] {
+      --sidebar-bg: #343a40; --sidebar-hover: #494e53; --sidebar-active: #007bff;
+      --main-bg: #f4f6f9; --card-bg: #ffffff; --card-header-bg: #f8f9fa;
+      --text-primary: #212529; --text-muted: #6c757d; --border-color: #dee2e6;
     }
     body { background: var(--main-bg); color: var(--text-primary); }
     .main-sidebar { background: var(--sidebar-bg) !important; }
@@ -32,51 +31,37 @@
     .main-header { background: var(--card-bg); border-bottom: 1px solid var(--border-color); }
     .content-wrapper { background: var(--main-bg); }
     .text-muted { color: var(--text-muted) !important; }
-    .list-group-item { background: var(--card-bg) !important; border-color: var(--border-color) !important; color: var(--text-primary) !important; }
-
     .small-box { border-radius: 12px; overflow: hidden; }
     .small-box .inner { padding: 20px; }
     .small-box .icon { font-size: 70px; opacity: 0.3; }
     .small-box h3 { font-size: 36px; font-weight: 800; }
     .small-box p { font-size: 14px; font-weight: 600; }
     .small-box .small-box-footer { background: rgba(0,0,0,0.2); color: #fff; padding: 10px; text-align: center; font-weight: 600; }
-
     .bg-gradient-success { background: linear-gradient(135deg, #28a745, #20c997) !important; }
     .bg-gradient-danger { background: linear-gradient(135deg, #dc3545, #e83e8c) !important; }
     .bg-gradient-warning { background: linear-gradient(135deg, #ffc107, #fd7e14) !important; }
     .bg-gradient-info { background: linear-gradient(135deg, #17a2b8, #6f42c1) !important; }
     .bg-gradient-purple { background: linear-gradient(135deg, #6f42c1, #e83e8c) !important; }
-
-    /* ✅ PANEL DE DIAGNÓSTICO */
-    .diagnostico {
-      background: rgba(255, 193, 7, 0.08);
-      border: 1px solid rgba(255, 193, 7, 0.3);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 25px;
-      font-family: 'Courier New', monospace;
-      font-size: 13px;
-      max-height: 300px;
-      overflow-y: auto;
-    }
+    .bg-gradient-primary { background: linear-gradient(135deg, #0d6efd, #6610f2) !important; }
+    .theme-toggle { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .theme-toggle:hover { background: var(--sidebar-hover); transform: rotate(180deg); }
+    .diagnostico { background: rgba(255, 193, 7, 0.08); border: 1px solid rgba(255, 193, 7, 0.3); border-radius: 12px; padding: 20px; margin-bottom: 25px; font-family: 'Courier New', monospace; font-size: 13px; max-height: 300px; overflow-y: auto; }
     .diagnostico h4 { color: #ffc107; margin-bottom: 15px; font-size: 16px; }
     .diag-line { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-    .diag-ok { color: #52b54b; }
-    .diag-error { color: #ff6b7a; }
-    .diag-warn { color: #ffc107; }
-    .diag-info { color: #8a8a9a; }
-
+    .diag-ok { color: #52b54b; } .diag-error { color: #ff6b7a; } .diag-warn { color: #ffc107; } .diag-info { color: #8a8a9a; }
     .loading-spinner { text-align: center; padding: 30px; color: var(--text-muted); }
     .loading-spinner i { font-size: 24px; animation: spin 1s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
+    .list-group-item { background: var(--card-bg) !important; border-color: var(--border-color) !important; color: var(--text-primary); }
   </style>
 </head>
-<body class="hold-transition sidebar-mini layout-fixed">
+<body class="hold-transition sidebar-mini layout-fixed" data-theme="dark">
 <div class="wrapper">
   <nav class="main-header navbar navbar-expand navbar-white navbar-light">
     <a href="#" class="navbar-brand"><i class="fas fa-tv mr-2"></i><span class="brand-text font-weight-bold">NubaraPlay</span></a>
     <ul class="navbar-nav ml-auto">
       <li class="nav-item"><a class="nav-link" href="index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Web</a></li>
+      <li class="nav-item"><button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-sun" id="themeIcon"></i></button></li>
       <li class="nav-item"><a class="nav-link" href="#" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
     </ul>
   </nav>
@@ -89,6 +74,7 @@
           <li class="nav-item"><a href="admin.html" class="nav-link active"><i class="nav-icon fas fa-chart-line"></i><p>Dashboard</p></a></li>
           <li class="nav-item"><a href="canales.html" class="nav-link"><i class="nav-icon fas fa-tv"></i><p>Canales TV</p></a></li>
           <li class="nav-item"><a href="peliculas.html" class="nav-link"><i class="nav-icon fas fa-film"></i><p>Películas TMDB</p></a></li>
+          <li class="nav-item"><a href="series.html" class="nav-link"><i class="nav-icon fas fa-tv"></i><p>Series</p></a></li>
           <li class="nav-item"><a href="agenda.html" class="nav-link"><i class="nav-icon fas fa-calendar-alt"></i><p>Agenda Deportiva</p></a></li>
           <li class="nav-item"><a href="estadisticas.html" class="nav-link"><i class="nav-icon fas fa-chart-bar"></i><p>Estadísticas</p></a></li>
           <li class="nav-item"><a href="usuarios.html" class="nav-link"><i class="nav-icon fas fa-users"></i><p>Usuarios</p></a></li>
@@ -107,42 +93,50 @@
 
     <section class="content">
       <div class="container-fluid">
+        <div class="diagnostico" id="diagnostico">
+          <h4><i class="fas fa-stethoscope"></i> Diagnóstico de Conexión</h4>
+          <div id="diagContent"><div class="diag-line diag-info">Iniciando diagnóstico...</div></div>
+        </div>
 
         <div class="row">
-          <div class="col-lg-3 col-6">
+          <div class="col-lg-2 col-6">
             <div class="small-box bg-gradient-success">
               <div class="inner"><h3 id="totalCanales">-</h3><p>Canales TV</p></div>
               <div class="icon"><i class="fas fa-tv"></i></div>
               <a href="canales.html" class="small-box-footer">Ver más <i class="fas fa-arrow-circle-right"></i></a>
             </div>
           </div>
-          <div class="col-lg-3 col-6">
+          <div class="col-lg-2 col-6">
             <div class="small-box bg-gradient-danger">
               <div class="inner"><h3 id="totalPeliculas">-</h3><p>Películas</p></div>
               <div class="icon"><i class="fas fa-film"></i></div>
               <a href="peliculas.html" class="small-box-footer">Ver más <i class="fas fa-arrow-circle-right"></i></a>
             </div>
           </div>
-          <div class="col-lg-3 col-6">
+          <div class="col-lg-2 col-6">
+            <div class="small-box bg-gradient-primary">
+              <div class="inner"><h3 id="totalSeries">-</h3><p>Series</p></div>
+              <div class="icon"><i class="fas fa-tv"></i></div>
+              <a href="series.html" class="small-box-footer">Ver más <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-6">
             <div class="small-box bg-gradient-warning">
               <div class="inner"><h3 id="totalEventos">-</h3><p>Eventos Agenda</p></div>
               <div class="icon"><i class="fas fa-calendar-alt"></i></div>
               <a href="agenda.html" class="small-box-footer">Ver más <i class="fas fa-arrow-circle-right"></i></a>
             </div>
           </div>
-          <div class="col-lg-3 col-6">
+          <div class="col-lg-2 col-6">
             <div class="small-box bg-gradient-info">
               <div class="inner"><h3 id="totalUsuarios">-</h3><p>Usuarios</p></div>
               <div class="icon"><i class="fas fa-users"></i></div>
               <a href="usuarios.html" class="small-box-footer">Ver más <i class="fas fa-arrow-circle-right"></i></a>
             </div>
           </div>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4 col-6">
+          <div class="col-lg-2 col-6">
             <div class="small-box bg-gradient-purple">
-              <div class="inner"><h3 id="totalVisitas">-</h3><p>Reproducciones Totales</p></div>
+              <div class="inner"><h3 id="totalVisitas">-</h3><p>Reproducciones</p></div>
               <div class="icon"><i class="fas fa-play-circle"></i></div>
               <a href="estadisticas.html" class="small-box-footer">Ver Top <i class="fas fa-arrow-circle-right"></i></a>
             </div>
@@ -153,17 +147,28 @@
           <div class="col-md-6">
             <div class="card">
               <div class="card-header"><h3 class="card-title"><i class="fas fa-tv"></i> Últimos Canales Agregados</h3></div>
-              <div class="card-body" id="ultimosCanales">
-                <div class="loading-spinner"><i class="fas fa-spinner"></i><p class="mt-2">Cargando...</p></div>
-              </div>
+              <div class="card-body" id="ultimosCanales"><div class="loading-spinner"><i class="fas fa-spinner"></i><p class="mt-2">Cargando...</p></div></div>
             </div>
           </div>
           <div class="col-md-6">
             <div class="card">
               <div class="card-header"><h3 class="card-title"><i class="fas fa-film"></i> Últimas Películas</h3></div>
-              <div class="card-body" id="ultimasPeliculas">
-                <div class="loading-spinner"><i class="fas fa-spinner"></i><p class="mt-2">Cargando...</p></div>
-              </div>
+              <div class="card-body" id="ultimasPeliculas"><div class="loading-spinner"><i class="fas fa-spinner"></i><p class="mt-2">Cargando...</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title"><i class="fas fa-tv"></i> Series Recientes</h3></div>
+              <div class="card-body" id="ultimasSeries"><div class="loading-spinner"><i class="fas fa-spinner"></i><p class="mt-2">Cargando...</p></div></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title"><i class="fas fa-users"></i> Usuarios Recientes</h3></div>
+              <div class="card-body" id="ultimosUsuarios"><div class="loading-spinner"><i class="fas fa-spinner"></i><p class="mt-2">Cargando...</p></div></div>
             </div>
           </div>
         </div>
@@ -179,7 +184,6 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 
 <script>
-  // 🔥 Firebase DIRECTO (sin config.js)
   const firebaseConfig = {
     apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
     authDomain: "nubaraplay.firebaseapp.com",
@@ -198,13 +202,11 @@
     line.innerHTML = `[${new Date().toLocaleTimeString()}] ${msg}`;
     diagContent.appendChild(line);
     diagContent.scrollTop = diagContent.scrollHeight;
-    console.log(`[${tipo.toUpperCase()}]`, msg);
   }
 
-  // Verificar login
   const admin = localStorage.getItem('nubaraPlayAdmin');
   if (!admin || admin === 'null' || admin === 'false') {
-    logDiag('❌ No hay sesión de admin, redirigiendo a login...', 'error');
+    logDiag('❌ No hay sesión de admin', 'error');
     setTimeout(() => { window.location.href = 'login.html'; }, 1500);
   } else {
     logDiag('✅ Sesión de admin encontrada', 'ok');
@@ -212,41 +214,43 @@
 
   function cerrarSesion() { localStorage.removeItem('nubaraPlayAdmin'); window.location.href = 'login.html'; }
 
-  // ✅ INICIALIZAR FIREBASE
+  function toggleTheme() {
+    const body = document.body;
+    const icon = document.getElementById('themeIcon');
+    const current = body.getAttribute('data-theme');
+    const nuevo = current === 'dark' ? 'light' : 'dark';
+    body.setAttribute('data-theme', nuevo);
+    localStorage.setItem('nubaraPlayAdminTheme', nuevo);
+    icon.className = nuevo === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  }
+
+  (function() {
+    const saved = localStorage.getItem('nubaraPlayAdminTheme') || 'dark';
+    document.body.setAttribute('data-theme', saved);
+    document.getElementById('themeIcon').className = saved === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  })();
+
   try {
-    if (typeof firebase === 'undefined') {
-      logDiag('❌ Firebase NO se cargó (revisa conexión)', 'error');
-    } else {
+    if (typeof firebase === 'undefined') { logDiag('❌ Firebase NO se cargó', 'error'); }
+    else {
       logDiag('✅ Firebase SDK cargado', 'ok');
       if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
       db = firebase.firestore();
       logDiag('✅ Firestore inicializado', 'ok');
     }
-  } catch (e) {
-    logDiag('❌ Error inicializando Firebase: ' + e.message, 'error');
-  }
+  } catch (e) { logDiag('❌ Error inicializando Firebase: ' + e.message, 'error'); }
 
-  // ✅ CARGAR DASHBOARD
   async function cargarDashboard() {
-    if (!db) {
-      logDiag('❌ No hay conexión a Firestore', 'error');
-      return;
-    }
+    if (!db) { logDiag('❌ No hay conexión a Firestore', 'error'); return; }
 
-    logDiag('🔍 Probando conexión a Firestore...', 'info');
-
-    // Prueba de ping
     try {
       const test = await db.collection('canales').limit(1).get();
-      logDiag(`✅ Ping exitoso - colección "canales" responde (${test.size} docs en prueba)`, 'ok');
+      logDiag('✅ Ping a Firestore exitoso', 'ok');
     } catch (e) {
-      logDiag(`❌ ERROR al leer "canales": ${e.code} - ${e.message}`, 'error');
-      document.getElementById('ultimosCanales').innerHTML = 
-        `<p class="diag-error"><strong>Error de permisos:</strong><br>${e.message}<br><br>Ve a Firebase Console → Firestore → Rules y pon: <code>allow read, write: if true;</code></p>`;
+      logDiag(`❌ ERROR: ${e.message}`, 'error');
       return;
     }
 
-    // CANALES
     try {
       logDiag('📡 Leyendo canales...', 'info');
       const canalesSnap = await db.collection("canales").get();
@@ -254,16 +258,12 @@
       let totalVisitas = 0;
       canalesSnap.forEach(doc => {
         const data = doc.data();
-        if (data.categoria !== 'Peliculas') {
-          canales.push({ id: doc.id, ...data });
-          totalVisitas += (data.visitas || 0);
-        }
+        if (data.categoria !== 'Peliculas') { canales.push({ id: doc.id, ...data }); totalVisitas += (data.visitas || 0); }
       });
       document.getElementById('totalCanales').textContent = canales.length;
       document.getElementById('totalVisitas').textContent = totalVisitas;
-      logDiag(`✅ ${canales.length} canales encontrados`, 'ok');
+      logDiag(`✅ ${canales.length} canales cargados`, 'ok');
 
-      // Últimos canales
       const ultimos = canales.sort((a, b) => {
         const fa = a.fechaAgregado?.toDate ? a.fechaAgregado.toDate() : new Date(0);
         const fb = b.fechaAgregado?.toDate ? b.fechaAgregado.toDate() : new Date(0);
@@ -271,75 +271,83 @@
       }).slice(0, 5);
 
       const c1 = document.getElementById('ultimosCanales');
-      if (ultimos.length === 0) {
-        c1.innerHTML = '<p class="text-muted text-center">Sin canales aún</p>';
-      } else {
-        c1.innerHTML = '<ul class="list-group list-group-flush">' + 
-          ultimos.map(c => `
-            <li class="list-group-item" style="display:flex;align-items:center;gap:10px;">
-              ${c.logo ? `<img src="${c.logo}" style="width:40px;height:25px;object-fit:contain;border-radius:4px;background:#fff;padding:2px;">` : '<i class="fas fa-tv text-muted"></i>'}
-              <div style="flex:1;"><strong>${c.nombre || 'Sin nombre'}</strong><br><small class="text-muted">${c.categoria || '-'}</small></div>
-              <span class="badge badge-secondary">${c.visitas || 0} vistas</span>
-            </li>
-          `).join('') + '</ul>';
-      }
-    } catch (e) {
-      logDiag(`❌ Error canales: ${e.message}`, 'error');
-    }
+      c1.innerHTML = ultimos.length === 0 ? '<p class="text-muted text-center">Sin canales</p>' :
+        '<ul class="list-group list-group-flush">' + ultimos.map(c => `
+          <li class="list-group-item" style="display:flex;align-items:center;gap:10px;">
+            ${c.logo ? `<img src="${c.logo}" style="width:40px;height:25px;object-fit:contain;border-radius:4px;background:#fff;padding:2px;">` : '<i class="fas fa-tv text-muted"></i>'}
+            <div style="flex:1;"><strong>${c.nombre || '-'}</strong><br><small class="text-muted">${c.categoria || '-'}</small></div>
+            <span class="badge badge-secondary">${c.visitas || 0} vistas</span>
+          </li>`).join('') + '</ul>';
+    } catch (e) { logDiag(`❌ Error canales: ${e.message}`, 'error'); }
 
-    // PELÍCULAS
     try {
       logDiag('🎬 Leyendo películas...', 'info');
       const pelisSnap = await db.collection("peliculas").get();
       const peliculas = [];
       pelisSnap.forEach(doc => peliculas.push({ id: doc.id, ...doc.data() }));
       document.getElementById('totalPeliculas').textContent = peliculas.length;
-      logDiag(`✅ ${peliculas.length} películas encontradas`, 'ok');
+      logDiag(`✅ ${peliculas.length} películas`, 'ok');
 
       const c2 = document.getElementById('ultimasPeliculas');
-      if (peliculas.length === 0) {
-        c2.innerHTML = '<p class="text-muted text-center">Sin películas aún</p>';
-      } else {
-        c2.innerHTML = '<ul class="list-group list-group-flush">' + 
-          peliculas.slice(0, 5).map(p => `
-            <li class="list-group-item" style="display:flex;align-items:center;gap:10px;">
-              ${p.poster ? `<img src="${p.poster}" style="width:30px;height:45px;object-fit:cover;border-radius:4px;">` : '<i class="fas fa-film text-muted"></i>'}
-              <div style="flex:1;"><strong>${p.titulo || p.nombre || 'Sin título'}</strong><br><small class="text-muted">${p.genero || '-'}</small></div>
-            </li>
-          `).join('') + '</ul>';
-      }
-    } catch (e) {
-      logDiag(`❌ Error películas: ${e.message}`, 'error');
-      document.getElementById('totalPeliculas').textContent = '0';
-      document.getElementById('ultimasPeliculas').innerHTML = `<p class="text-muted text-center">Colección "peliculas" no existe o sin acceso</p>`;
-    }
+      c2.innerHTML = peliculas.length === 0 ? '<p class="text-muted text-center">Sin películas</p>' :
+        '<ul class="list-group list-group-flush">' + peliculas.slice(0, 5).map(p => `
+          <li class="list-group-item" style="display:flex;align-items:center;gap:10px;">
+            ${p.poster ? `<img src="${p.poster}" style="width:30px;height:45px;object-fit:cover;border-radius:4px;">` : '<i class="fas fa-film text-muted"></i>'}
+            <div style="flex:1;"><strong>${p.titulo || p.nombre || '-'}</strong><br><small class="text-muted">${p.genero || '-'}</small></div>
+          </li>`).join('') + '</ul>';
+    } catch (e) { logDiag(`❌ Error películas: ${e.message}`, 'error'); }
 
-    // AGENDA
+    try {
+      logDiag('📺 Leyendo series...', 'info');
+      const seriesSnap = await db.collection("series").get();
+      const series = [];
+      seriesSnap.forEach(doc => series.push({ id: doc.id, ...doc.data() }));
+      document.getElementById('totalSeries').textContent = series.length;
+      logDiag(`✅ ${series.length} series`, 'ok');
+
+      const c3 = document.getElementById('ultimasSeries');
+      c3.innerHTML = series.length === 0 ? '<p class="text-muted text-center">Sin series</p>' :
+        '<ul class="list-group list-group-flush">' + series.slice(0, 5).map(s => {
+          const totalEps = (s.temporadas || []).reduce((sum, t) => sum + (t.episodios || []).length, 0);
+          return `
+          <li class="list-group-item" style="display:flex;align-items:center;gap:10px;">
+            ${s.poster ? `<img src="${s.poster}" style="width:30px;height:45px;object-fit:cover;border-radius:4px;">` : '<i class="fas fa-tv text-muted"></i>'}
+            <div style="flex:1;"><strong>${s.nombre || '-'}</strong><br><small class="text-muted">${s.genero || '-'} • ${(s.temporadas || []).length}T • ${totalEps} eps</small></div>
+          </li>`;
+        }).join('') + '</ul>';
+    } catch (e) { logDiag(`❌ Error series: ${e.message}`, 'error'); document.getElementById('totalSeries').textContent = '0'; }
+
     try {
       logDiag('📅 Leyendo agenda...', 'info');
       const agendaSnap = await db.collection("agenda").get();
       document.getElementById('totalEventos').textContent = agendaSnap.size;
       logDiag(`✅ ${agendaSnap.size} eventos`, 'ok');
-    } catch (e) {
-      logDiag(`❌ Error agenda: ${e.message}`, 'error');
-      document.getElementById('totalEventos').textContent = '0';
-    }
+    } catch (e) { logDiag(`❌ Error agenda: ${e.message}`, 'error'); document.getElementById('totalEventos').textContent = '0'; }
 
-    // USUARIOS
     try {
       logDiag('👥 Leyendo usuarios...', 'info');
       const usersSnap = await db.collection("usuarios").get();
-      document.getElementById('totalUsuarios').textContent = usersSnap.size;
-      logDiag(`✅ ${usersSnap.size} usuarios`, 'ok');
-    } catch (e) {
-      logDiag(`❌ Error usuarios: ${e.message}`, 'error');
-      document.getElementById('totalUsuarios').textContent = '0';
-    }
+      const usuarios = [];
+      usersSnap.forEach(doc => usuarios.push({ id: doc.id, ...doc.data() }));
+      document.getElementById('totalUsuarios').textContent = usuarios.length;
+      logDiag(`✅ ${usuarios.length} usuarios`, 'ok');
+
+      const c4 = document.getElementById('ultimosUsuarios');
+      c4.innerHTML = usuarios.length === 0 ? '<p class="text-muted text-center">Sin usuarios</p>' :
+        '<ul class="list-group list-group-flush">' + usuarios.slice(0, 5).map(u => {
+          const estado = u.activo === false ? '<span class="badge badge-danger">Bloqueado</span>' : '<span class="badge badge-success">Activo</span>';
+          return `
+          <li class="list-group-item" style="display:flex;align-items:center;gap:10px;">
+            <div style="width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#52b54b,#2d8a3e);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700">${(u.nombre || '?').charAt(0).toUpperCase()}</div>
+            <div style="flex:1;"><strong>${u.nombre || 'Usuario'}</strong><br><small class="text-muted">Código: ${u.codigo || '-'}</small></div>
+            ${estado}
+          </li>`;
+        }).join('') + '</ul>';
+    } catch (e) { logDiag(`❌ Error usuarios: ${e.message}`, 'error'); document.getElementById('totalUsuarios').textContent = '0'; }
 
     logDiag('🏁 Diagnóstico completado', 'ok');
   }
 
-  // Iniciar
   if (db) cargarDashboard();
 </script>
 </body>
