@@ -176,7 +176,7 @@
 
       <!-- ✅ INDICADOR VISUAL CLARO -->
       <div class="mode-indicator neutral" id="modeIndicator">
-        <i class="fas fa-keyboard"></i> Escribe tu código o contraseña
+        <i class="fas fa-keyboard"></i> Escribe tu código
       </div>
 
       <div class="error-message" id="errorMsg"></div>
@@ -332,7 +332,7 @@
           localStorage.removeItem('nubaraPlayAdmin');
           
           console.log('✅ Login cliente exitoso');
-          window.location.href = 'ver-canales.html';
+          window.location.href = 'index.html';
         } catch (error) {
           console.error('❌ Error:', error);
           errorMsg.textContent = 'Error de conexión. Intenta de nuevo.';
