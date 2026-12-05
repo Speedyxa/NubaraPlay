@@ -46,6 +46,7 @@
     .poster-mini { width: 40px; height: 60px; object-fit: cover; border-radius: 4px; background: var(--card-header-bg); }
     .badge-temp { background: #6f42c1; color: #fff; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
     .badge-eps { background: #17a2b8; color: #fff; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+    .badge-vidsrc { background: #01b4e4; color: #000; padding: 3px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; }
     .form-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; display: block; }
     .tmdb-results { max-height: 300px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 8px; margin-top: 10px; display: none; }
     .tmdb-results.visible { display: block; }
@@ -110,8 +111,6 @@
     .btn-cancel:hover { background: var(--sidebar-hover); }
     .btn-confirm { background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; }
     .btn-confirm:hover { background: #f40612; }
-    .btn-link-tmdb { background: transparent; border: 1px solid #01b4e4; color: #01b4e4; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; margin-bottom: 15px; }
-    .btn-link-tmdb:hover { background: rgba(1, 180, 228, 0.1); }
 
     .tmdb-episode-preview {
       display: flex; gap: 15px;
@@ -163,6 +162,20 @@
     .tmdb-search-box label { color: #01b4e4; font-weight: 600; margin-bottom: 8px; display: block; }
     .tmdb-search-results { max-height: 200px; overflow-y: auto; margin-top: 10px; }
 
+    /* ✅ BOX VIDSRC */
+    .vidsrc-box {
+      background: rgba(1, 180, 228, 0.1);
+      border: 1px solid rgba(1, 180, 228, 0.4);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 15px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .vidsrc-box i { color: #01b4e4; font-size: 18px; }
+    .vidsrc-box .vidsrc-info { flex: 1; }
+    .vidsrc-box .vidsrc-label { color: #01b4e4; font-weight: 700; font-size: 13px; }
+    .vidsrc-box .vidsrc-url { color: var(--text-muted); font-size: 11px; word-break: break-all; }
+    .vidsrc-box .btn-regen { background: #01b4e4; color: #000; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .vidsrc-box .btn-regen:hover { background: #02c4f4; }
+
     .toast-notification {
       position: fixed; top: 20px; right: 20px; z-index: 10001;
       background: #52b54b; color: #fff; padding: 12px 20px;
@@ -208,7 +221,7 @@
     <div class="content-header">
       <div class="container-fluid">
         <h1 class="m-0">📺 Gestión de Series</h1>
-        <p class="text-muted mt-1">Agrega series con temporadas y episodios (metadatos TMDB)</p>
+        <p class="text-muted mt-1">Agrega series con temporadas y episodios (TMDB + VidSrc)</p>
       </div>
     </div>
 
@@ -294,18 +307,18 @@
   </div>
 </div>
 
-<!-- MODAL EPISODIO CON BUSCADOR TMDB INTEGRADO -->
+<!-- MODAL EPISODIO CON VIDSRC -->
 <div class="custom-modal-overlay" id="modalEpisodio">
   <div class="custom-modal">
     <h3><i class="fas fa-play-circle"></i> <span id="modalEpisodioTitulo">Agregar Episodio</span></h3>
     <input type="hidden" id="editEpTempIndex" value="">
     <input type="hidden" id="editEpIndex" value="">
 
-    <!-- ✅ Buscador TMDB dentro del modal (si la serie no tiene tmdbId) -->
     <div id="tmdbSearchContainer"></div>
-
-    <!-- Preview de metadatos TMDB -->
     <div id="tmdbEpisodeStatus"></div>
+
+    <!-- ✅ BOX VIDSRC -->
+    <div id="vidsrcBox"></div>
 
     <div class="form-group">
       <label>Número de Episodio *</label>
@@ -316,8 +329,9 @@
       <input type="text" id="inputEpTitulo" class="form-control" placeholder="Se cargará desde TMDB...">
     </div>
     <div class="form-group">
-      <label>URL del Stream *</label>
-      <input type="text" id="inputEpUrl" class="form-control" placeholder="https://...">
+      <label>URL del Stream <span class="vidsrc-badge" id="badgeVidsrc" style="display:none">VIDSRC</span></label>
+      <input type="text" id="inputEpUrl" class="form-control" placeholder="Se genera con VidSrc o pega tu propia URL">
+      <small class="form-hint">Si la serie tiene TMDB ID, se genera automáticamente con VidSrc. Puedes cambiarla por una URL directa (.m3u8/.mp4).</small>
     </div>
     <div class="form-group">
       <label>URL de Imagen/Thumbnail <span class="tmdb-badge" id="badgeImagen" style="display:none">TMDB</span></label>
@@ -397,7 +411,47 @@
     setTimeout(() => { toast.classList.remove('visible'); }, 2500);
   }
 
-  // 🔍 BUSCADOR TMDB DE SERIES (para el formulario principal)
+  // ✅ GENERADOR VIDSRC
+  function generarVidsrcUrl(tmdbId, season, episode) {
+    if (!tmdbId || !season || !episode) return '';
+    return `https://vidsrc.to/embed/tv/${tmdbId}/${season}/${episode}`;
+  }
+
+  function mostrarVidsrcBox() {
+    const box = document.getElementById('vidsrcBox');
+    if (!serieActual || !serieActual.tmdbId) {
+      box.innerHTML = '';
+      return;
+    }
+    const tempIndex = parseInt(document.getElementById('editEpTempIndex').value);
+    const temp = serieActual.temporadas[tempIndex];
+    const tempNum = temp.numero || (tempIndex + 1);
+    const epNum = parseInt(document.getElementById('inputEpNumero').value) || 1;
+    const url = generarVidsrcUrl(serieActual.tmdbId, tempNum, epNum);
+    
+    box.innerHTML = `
+      <div class="vidsrc-box">
+        <i class="fas fa-bolt"></i>
+        <div class="vidsrc-info">
+          <div class="vidsrc-label">⚡ VidSrc Auto-Generado</div>
+          <div class="vidsrc-url">${url}</div>
+        </div>
+        <button type="button" class="btn-regen" onclick="aplicarVidsrc()"><i class="fas fa-check"></i> Usar</button>
+      </div>
+    `;
+  }
+
+  function aplicarVidsrc() {
+    const tempIndex = parseInt(document.getElementById('editEpTempIndex').value);
+    const temp = serieActual.temporadas[tempIndex];
+    const tempNum = temp.numero || (tempIndex + 1);
+    const epNum = parseInt(document.getElementById('inputEpNumero').value) || 1;
+    const url = generarVidsrcUrl(serieActual.tmdbId, tempNum, epNum);
+    document.getElementById('inputEpUrl').value = url;
+    document.getElementById('badgeVidsrc').style.display = 'inline';
+    showToast('✅ URL VidSrc aplicada');
+  }
+
   async function buscarTMDB() {
     const q = document.getElementById('tmdbSearch').value.trim();
     const resultsDiv = document.getElementById('tmdbResults');
@@ -444,7 +498,6 @@
     } catch (e) { showToast('Error al cargar serie', true); }
   }
 
-  // 📥 CARGAR SERIES
   async function cargarSeries() {
     if (!db) return;
     try {
@@ -474,9 +527,11 @@
     filtradas.sort((a, b) => (a.nombre || '').localeCompare(b.nombre || '')).forEach(s => {
       const poster = s.poster ? `<img src="${s.poster}" class="poster-mini">` : '<i class="fas fa-tv text-muted"></i>';
       const temporadas = s.temporadas || [];
-      const tmdbBadge = s.tmdbId ? '<i class="fas fa-check-circle" style="color:#01b4e4;margin-left:5px" title="TMDB"></i>' : '';
+      const badges = [];
+      if (s.tmdbId) badges.push('<i class="fas fa-check-circle" style="color:#01b4e4;margin-left:5px" title="TMDB"></i>');
+      if (temporadas.length > 0) badges.push('<span class="badge-vidsrc" style="margin-left:5px">⚡</span>');
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${poster}</td><td><strong>${s.nombre || '-'}</strong>${tmdbBadge}</td><td>${s.anio || '-'}</td>
+      tr.innerHTML = `<td>${poster}</td><td><strong>${s.nombre || '-'}</strong>${badges.join('')}</td><td>${s.anio || '-'}</td>
         <td><span class="badge-temp">${temporadas.length} temp</span></td>
         <td>
           <button class="btn btn-sm btn-info" onclick="gestionarTemporadas('${s.id}')" title="Gestionar"><i class="fas fa-layer-group"></i></button>
@@ -503,7 +558,7 @@
     document.getElementById('serieInfoHeader').innerHTML = `
       <h2 style="margin-bottom: 10px;">${serieActual.nombre} ${tmdbIcon}</h2>
       <p style="color: var(--text-muted);">${serieActual.genero || ''} • ${serieActual.anio || ''} • ⭐ ${serieActual.rating || '0'}</p>
-      ${!serieActual.tmdbId ? '<div style="background:rgba(255,193,7,0.1);border:1px solid rgba(255,193,7,0.3);color:#ffc107;padding:10px;border-radius:8px;font-size:12px;margin-top:10px"><i class="fas fa-info-circle"></i> Esta serie no tiene TMDB ID. Puedes vincularla desde el modal de episodio.</div>' : ''}
+      ${serieActual.tmdbId ? '<div style="background:rgba(1,180,228,0.1);border:1px solid rgba(1,180,228,0.3);color:#01b4e4;padding:10px;border-radius:8px;font-size:12px;margin-top:10px"><i class="fas fa-bolt"></i> <strong>VidSrc activo:</strong> Los episodios se generan automáticamente con TMDB ID: ' + serieActual.tmdbId + '</div>' : '<div style="background:rgba(255,193,7,0.1);border:1px solid rgba(255,193,7,0.3);color:#ffc107;padding:10px;border-radius:8px;font-size:12px;margin-top:10px"><i class="fas fa-info-circle"></i> Sin TMDB ID. Vincúlala desde el modal de episodio.</div>'}
     `;
 
     renderizarTemporadas();
@@ -535,12 +590,14 @@
               const thumbHTML = ep.imagen 
                 ? `<img src="${ep.imagen}" class="episode-thumb-mini" onerror="this.style.display='none'">`
                 : '<div class="episode-thumb-mini" style="display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:10px">Sin img</div>';
+              const esVidsrc = ep.url && ep.url.includes('vidsrc');
+              const urlBadge = esVidsrc ? '<span class="badge-vidsrc">⚡ VIDSRC</span>' : '';
               return `
                 <div class="episode-item">
                   ${thumbHTML}
                   <div class="episode-number">${ep.numero || epIndex + 1}</div>
                   <div class="episode-info">
-                    <div class="episode-title">${ep.titulo || `Episodio ${ep.numero || epIndex + 1}`}</div>
+                    <div class="episode-title">${ep.titulo || `Episodio ${ep.numero || epIndex + 1}`} ${urlBadge}</div>
                     <div class="episode-url">${ep.url || 'Sin URL'}</div>
                   </div>
                   <div class="episode-actions">
@@ -590,19 +647,19 @@
     } catch (e) { showToast('Error: ' + e.message, true); }
   }
 
-  // ✅ MODAL EPISODIO CON BUSCADOR TMDB INTEGRADO
   async function abrirModalEpisodio(tempIndex, epIndex = -1) {
     document.getElementById('editEpTempIndex').value = tempIndex;
     document.getElementById('editEpIndex').value = epIndex;
     document.getElementById('tmdbEpisodeStatus').innerHTML = '';
+    document.getElementById('vidsrcBox').innerHTML = '';
     ocultarBadgesTMDB();
+    document.getElementById('badgeVidsrc').style.display = 'none';
 
-    // ✅ Mostrar buscador TMDB si la serie no tiene tmdbId
     const searchContainer = document.getElementById('tmdbSearchContainer');
     if (!serieActual.tmdbId && epIndex < 0) {
       searchContainer.innerHTML = `
         <div class="tmdb-search-box">
-          <label><i class="fas fa-link"></i> Vincular serie con TMDB (para auto-cargar metadatos)</label>
+          <label><i class="fas fa-link"></i> Vincular serie con TMDB (para VidSrc + metadatos)</label>
           <input type="text" id="modalTmdbSearch" class="form-control" placeholder="Buscar serie en TMDB..." oninput="buscarTMDBEnModal()">
           <div class="tmdb-search-results" id="modalTmdbResults"></div>
         </div>
@@ -619,6 +676,7 @@
       document.getElementById('inputEpUrl').value = ep.url || '';
       document.getElementById('inputEpImagen').value = ep.imagen || '';
       document.getElementById('inputEpSinopsis').value = ep.sinopsis || '';
+      if (ep.url && ep.url.includes('vidsrc')) document.getElementById('badgeVidsrc').style.display = 'inline';
       document.getElementById('modalEpisodio').classList.add('visible');
       return;
     }
@@ -633,13 +691,17 @@
     document.getElementById('inputEpSinopsis').value = '';
     document.getElementById('modalEpisodio').classList.add('visible');
 
-    // Auto-cargar si tiene tmdbId
+    // ✅ AUTO-GENERAR VIDSRC + METADATOS
     if (serieActual.tmdbId) {
+      const tempNum = temp.numero || (tempIndex + 1);
+      const url = generarVidsrcUrl(serieActual.tmdbId, tempNum, nextNum);
+      document.getElementById('inputEpUrl').value = url;
+      document.getElementById('badgeVidsrc').style.display = 'inline';
+      mostrarVidsrcBox();
       await cargarMetadatosEpisodio(tempIndex, nextNum);
     }
   }
 
-  // 🔍 Buscador TMDB dentro del modal de episodio
   async function buscarTMDBEnModal() {
     const q = document.getElementById('modalTmdbSearch').value.trim();
     const resultsDiv = document.getElementById('modalTmdbResults');
@@ -670,22 +732,25 @@
 
   async function vincularSerieTMDB(tmdbId, nombre) {
     try {
-      // Actualizar la serie en Firebase con el tmdbId
       await db.collection("series").doc(serieActual.id).update({ tmdbId: tmdbId });
       serieActual.tmdbId = tmdbId;
       
       document.getElementById('tmdbSearchContainer').innerHTML = `
         <div style="background:rgba(82,181,75,0.1);border:1px solid rgba(82,181,75,0.3);color:#52b54b;padding:10px;border-radius:8px;font-size:13px;margin-bottom:15px">
-          <i class="fas fa-check-circle"></i> Serie vinculada con TMDB: <strong>${nombre}</strong>
+          <i class="fas fa-check-circle"></i> Vinculada con TMDB: <strong>${nombre}</strong> • VidSrc activo
         </div>
       `;
-      
       showToast('✅ Serie vinculada con TMDB');
       
-      // Ahora cargar metadatos del episodio
       const tempIndex = parseInt(document.getElementById('editEpTempIndex').value);
       const numero = parseInt(document.getElementById('inputEpNumero').value);
       if (numero) {
+        const temp = serieActual.temporadas[tempIndex];
+        const tempNum = temp.numero || (tempIndex + 1);
+        const url = generarVidsrcUrl(tmdbId, tempNum, numero);
+        document.getElementById('inputEpUrl').value = url;
+        document.getElementById('badgeVidsrc').style.display = 'inline';
+        mostrarVidsrcBox();
         await cargarMetadatosEpisodio(tempIndex, numero);
       }
     } catch (e) {
@@ -698,7 +763,7 @@
     const tmdbId = serieActual.tmdbId;
 
     if (!tmdbId) {
-      statusDiv.innerHTML = '<div class="tmdb-not-found"><i class="fas fa-exclamation-triangle"></i> Esta serie no tiene TMDB ID. Usa el buscador de arriba para vincularla.</div>';
+      statusDiv.innerHTML = '<div class="tmdb-not-found"><i class="fas fa-exclamation-triangle"></i> Sin TMDB ID. Vincula la serie arriba.</div>';
       return;
     }
 
@@ -716,7 +781,7 @@
       const res = await fetch(`https://api.themoviedb.org/3/tv/${tmdbId}/season/${tempNumero}/episode/${numeroEp}?api_key=${TMDB_KEY}&language=es`);
       
       if (!res.ok) {
-        statusDiv.innerHTML = '<div class="tmdb-not-found"><i class="fas fa-info-circle"></i> Episodio no encontrado en TMDB. Llena los campos manualmente.</div>';
+        statusDiv.innerHTML = '<div class="tmdb-not-found"><i class="fas fa-info-circle"></i> Episodio no encontrado en TMDB. VidSrc igual funcionará.</div>';
         return;
       }
 
@@ -726,7 +791,7 @@
 
     } catch (e) {
       console.error('Error TMDB:', e);
-      statusDiv.innerHTML = '<div class="tmdb-not-found"><i class="fas fa-exclamation-triangle"></i> Error al consultar TMDB. Llena manualmente.</div>';
+      statusDiv.innerHTML = '<div class="tmdb-not-found"><i class="fas fa-exclamation-triangle"></i> Error al consultar TMDB. VidSrc igual funcionará.</div>';
     }
   }
 
@@ -734,14 +799,17 @@
     const statusDiv = document.getElementById('tmdbEpisodeStatus');
 
     if (!epData || !epData.name) {
-      statusDiv.innerHTML = '<div class="tmdb-not-found"><i class="fas fa-info-circle"></i> No se encontraron metadatos. Llena manualmente.</div>';
+      statusDiv.innerHTML = '<div class="tmdb-not-found"><i class="fas fa-info-circle"></i> No se encontraron metadatos. VidSrc igual funcionará.</div>';
       return;
     }
 
-    document.getElementById('inputEpTitulo').value = epData.name || '';
-    document.getElementById('inputEpSinopsis').value = epData.overview || '';
-    
-    if (epData.still_path) {
+    if (!document.getElementById('inputEpTitulo').value) {
+      document.getElementById('inputEpTitulo').value = epData.name || '';
+    }
+    if (!document.getElementById('inputEpSinopsis').value) {
+      document.getElementById('inputEpSinopsis').value = epData.overview || '';
+    }
+    if (epData.still_path && !document.getElementById('inputEpImagen').value) {
       document.getElementById('inputEpImagen').value = `${TMDB_IMG}${epData.still_path}`;
     }
 
@@ -788,7 +856,7 @@
     const sinopsis = document.getElementById('inputEpSinopsis').value.trim();
 
     if (!numero || numero < 1) { showToast('Número inválido', true); return; }
-    if (!url) { showToast('La URL es obligatoria', true); return; }
+    if (!url) { showToast('La URL es obligatoria (VidSrc o directa)', true); return; }
 
     try {
       const episodioData = { numero, titulo, url, imagen, sinopsis };
@@ -904,13 +972,19 @@
     document.getElementById('btnIcon').className = 'fas fa-save';
   }
 
-  // Auto-cargar TMDB al cambiar número de episodio
+  // ✅ Al cambiar número, regenerar VidSrc + metadatos
   document.getElementById('inputEpNumero').addEventListener('change', async function() {
     const tempIndex = parseInt(document.getElementById('editEpTempIndex').value);
     const epIndex = parseInt(document.getElementById('editEpIndex').value);
     const numero = parseInt(this.value);
     
     if (epIndex < 0 && numero && serieActual && serieActual.tmdbId) {
+      const temp = serieActual.temporadas[tempIndex];
+      const tempNum = temp.numero || (tempIndex + 1);
+      const url = generarVidsrcUrl(serieActual.tmdbId, tempNum, numero);
+      document.getElementById('inputEpUrl').value = url;
+      document.getElementById('badgeVidsrc').style.display = 'inline';
+      mostrarVidsrcBox();
       await cargarMetadatosEpisodio(tempIndex, numero);
     }
   });
