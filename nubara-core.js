@@ -1,5 +1,6 @@
 /**
  * NubaraPlay Core - Funciones compartidas estilo Emby
+ * ✅ CORREGIDO: No inicializa Firebase si ya existe
  */
 const NubaraCore = {
     firebaseConfig: {
@@ -14,11 +15,15 @@ const NubaraCore = {
     currentUser: null,
 
     init() {
-        if (typeof firebase !== 'undefined' && !firebase.apps.length) {
-            firebase.initializeApp(this.firebaseConfig);
-        }
+        // ✅ Solo inicializa si Firebase NO existe aún
         if (typeof firebase !== 'undefined') {
+            if (!firebase.apps.length) {
+                firebase.initializeApp(this.firebaseConfig);
+            }
+            // ✅ Usa la instancia existente (no crea conflicto)
             this.db = firebase.firestore();
+        } else {
+            console.warn('⚠️ Firebase no está disponible. Carga firebase-app-compat.js primero.');
         }
         this.loadUser();
         console.log('✅ NubaraCore inicializado');
@@ -180,6 +185,7 @@ const NubaraCore = {
     }
 };
 
+// ✅ Auto-inicializar SOLO cuando el DOM esté listo
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => NubaraCore.init());
 } else {
