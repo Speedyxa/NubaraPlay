@@ -4,35 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Series - NubaraPlay</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
     <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
     <style>
-        :root { --bg-main: #0a0a0f; --bg-card: rgba(26, 26, 35, 0.8); --text: #ffffff; --text-muted: #8a8a9a; --accent: #e50914; --accent-glow: rgba(229, 9, 20, 0.5); --emby-green: #52b54b; --border: rgba(255,255,255,0.08); }
+        :root {
+            --bg-main: #0a0a0f;
+            --bg-card: rgba(26, 26, 35, 0.8);
+            --text: #ffffff;
+            --text-muted: #8a8a9a;
+            --accent: #e50914;
+            --accent-glow: rgba(229, 9, 20, 0.5);
+            --emby-green: #52b54b;
+            --border: rgba(255,255,255,0.08);
+            --rating-color: #ffd700;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background: var(--bg-main); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+        
+        /* NAVBAR */
         .navbar { position: fixed; top: 0; width: 100%; padding: 16px 4%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(10,10,15,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
         .navbar-left { display: flex; align-items: center; gap: 30px; }
-        .logo { font-family: 'Space Grotesk', sans-serif; color: var(--accent); font-size: 24px; font-weight: 800; text-decoration: none; }
+        .logo { font-family: 'Inter', sans-serif; color: var(--accent); font-size: 24px; font-weight: 800; text-decoration: none; }
         .nav-links { display: flex; gap: 6px; list-style: none; }
-        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 10px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 10px; transition: all 0.2s; }
         .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(229,9,20,0.15); }
         .navbar-right { display: flex; align-items: center; gap: 14px; }
         .user-info { background: linear-gradient(135deg, var(--accent), #ff416c); padding: 6px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; }
         .logout-btn { background: transparent; border: 1px solid var(--border); color: #fff; padding: 8px 16px; border-radius: 10px; cursor: pointer; }
-        .series-home { padding: 100px 5% 60px; }
-        .page-title { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 800; margin-bottom: 30px; }
-        .series-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
-        .series-card { background: var(--bg-card); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; border: 1px solid var(--border); }
-        .series-card:hover { transform: translateY(-8px) scale(1.02); border-color: var(--accent); box-shadow: 0 20px 50px var(--accent-glow); }
-        .series-poster { width: 100%; aspect-ratio: 2/3; object-fit: cover; }
-        .series-info { padding: 12px; }
-        .series-name { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
-        .series-meta { font-size: 12px; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; }
-        .rating-star { color: #ffd700; }
-        .serie-detail { display: none; }
-        .serie-detail.active { display: block; }
+        
+        /* HERO SERIE */
         .serie-hero { position: relative; height: 70vh; min-height: 500px; overflow: hidden; }
         .serie-backdrop { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(2px) brightness(0.4); transform: scale(1.1); }
         .serie-backdrop-overlay { position: absolute; inset: 0; background: linear-gradient(to top, var(--bg-main) 0%, rgba(10,10,15,0.7) 50%, rgba(10,10,15,0.3) 100%); }
@@ -40,30 +42,42 @@
         .serie-poster-large { width: 280px; flex-shrink: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.8); border: 2px solid rgba(255,255,255,0.1); }
         .serie-poster-large img { width: 100%; aspect-ratio: 2/3; object-fit: cover; }
         .serie-hero-info { flex: 1; padding-bottom: 20px; }
-        .serie-title-large { font-family: 'Space Grotesk', sans-serif; font-size: 52px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; text-shadow: 0 4px 30px rgba(0,0,0,0.8); }
-        .serie-meta-large { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
-        .meta-item { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-        .meta-item.year { color: var(--emby-green); }
-        .meta-item.rating { color: #ffd700; }
+        .serie-title-large { font-size: 48px; font-weight: 800; line-height: 1.1; margin-bottom: 16px; text-shadow: 0 4px 30px rgba(0,0,0,0.8); display: flex; align-items: center; gap: 15px; }
+        .serie-title-large .edit-icon { font-size: 20px; color: var(--text-muted); cursor: pointer; opacity: 0.6; transition: opacity 0.2s; }
+        .serie-title-large .edit-icon:hover { opacity: 1; }
+        .serie-meta-large { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; font-size: 14px; }
+        .meta-item { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+        .meta-item.rating { color: var(--rating-color); }
+        .meta-item.rating i { color: var(--rating-color); }
         .serie-genres { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
         .genre-tag { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; }
         .serie-sinopsis { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.85); margin-bottom: 25px; max-width: 700px; }
-        .btn-play-large { background: linear-gradient(135deg, var(--accent), #ff416c); color: #fff; border: none; padding: 16px 40px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px var(--accent-glow); transition: all 0.3s; }
-        .btn-play-large:hover { transform: translateY(-3px); box-shadow: 0 15px 40px var(--accent-glow); }
-        .btn-milista { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 16px 30px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s; }
-        .btn-milista:hover { background: rgba(255,255,255,0.2); }
-        .btn-milista.active { background: var(--accent); border-color: var(--accent); }
-        .seasons-section { padding: 40px 5% 60px; }
-        .section-title { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+        
+        /* BOTONES DE ACCIÓN */
+        .action-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+        .action-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 12px 20px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: all 0.2s; backdrop-filter: blur(10px); }
+        .action-btn:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+        .action-btn.primary { background: var(--accent); border-color: var(--accent); }
+        .action-btn.primary:hover { background: #ff1a25; }
+        .action-btn.active { background: var(--emby-green); border-color: var(--emby-green); }
+        .action-btn i { font-size: 16px; }
+        
+        /* SECCIONES */
+        .content-section { padding: 40px 5% 60px; }
+        .section-title { font-size: 24px; font-weight: 700; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
         .section-title i { color: var(--accent); }
+        
+        /* TABS DE TEMPORADAS */
         .season-tabs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 15px; margin-bottom: 30px; scrollbar-width: none; }
         .season-tabs::-webkit-scrollbar { display: none; }
         .season-tab { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); padding: 12px 24px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; white-space: nowrap; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
         .season-tab:hover { background: rgba(37, 37, 50, 0.9); color: #fff; }
         .season-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 15px var(--accent-glow); }
         .season-tab .ep-count { background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 10px; font-size: 11px; }
-        .episodes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-        .episode-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; display: flex; flex-direction: column; }
+        
+        /* GRID DE EPISODIOS */
+        .episodes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+        .episode-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; position: relative; }
         .episode-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 10px 30px rgba(229,9,20,0.2); }
         .episode-card.playing { border-color: var(--emby-green); box-shadow: 0 0 20px rgba(82,181,75,0.3); }
         .episode-thumb { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; overflow: hidden; }
@@ -72,18 +86,25 @@
         .episode-play-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
         .episode-card:hover .episode-play-overlay { opacity: 1; }
         .play-icon-large { width: 60px; height: 60px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; box-shadow: 0 10px 30px var(--accent-glow); }
-        .episode-number-badge { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.8); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
-        .episode-vidsrc-badge { position: absolute; top: 10px; right: 10px; background: #01b4e4; color: #000; padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; }
-        .episode-info { padding: 14px; flex: 1; }
+        .episode-number-badge { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.8); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; backdrop-filter: blur(10px); }
+        .episode-quality-badge { position: absolute; top: 10px; right: 10px; background: var(--emby-green); color: #000; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+        .episode-audio-badge { position: absolute; top: 10px; right: 60px; background: var(--emby-green); color: #000; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+        .episode-info { padding: 14px; }
         .episode-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .episode-synopsis { font-size: 12px; color: var(--text-muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        
+        /* LOADING */
         .loading-screen { position: fixed; inset: 0; z-index: 9999; background: var(--bg-main); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
-        .loading-screen .logo-load { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 800; background: linear-gradient(135deg, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .loading-screen .logo-load { font-size: 36px; font-weight: 800; background: linear-gradient(135deg, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .spinner { width: 40px; height: 40px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
+        
+        /* BACK BUTTON */
         .btn-back-detail { position: fixed; top: 80px; left: 20px; z-index: 100; background: rgba(0,0,0,0.7); border: 1px solid var(--border); color: #fff; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; display: none; align-items: center; gap: 8px; backdrop-filter: blur(10px); }
         .btn-back-detail:hover { background: var(--accent); }
         .btn-back-detail.visible { display: flex; }
+        
+        /* REPRODUCTOR */
         #embyPlayer { position: fixed; inset: 0; background: #000; z-index: 10000; display: none; }
         #embyPlayer.activo { display: block; }
         .emby-top-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 10002; display: flex; align-items: center; padding: 20px 30px; background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); gap: 15px; }
@@ -104,17 +125,17 @@
         .emby-loading.visible { display: block; }
         .toast { position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; z-index: 10007; backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
         .toast.visible { opacity: 1; }
-        .autoplay-notice { position: absolute; top: 80px; right: 30px; background: rgba(0,0,0,0.85); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; z-index: 10005; backdrop-filter: blur(10px); border: 1px solid var(--emby-green); display: none; animation: fadeIn 0.3s; }
+        .autoplay-notice { position: absolute; top: 80px; right: 30px; background: rgba(0,0,0,0.85); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; z-index: 10005; backdrop-filter: blur(10px); border: 1px solid var(--emby-green); display: none; }
         .autoplay-notice.visible { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
         @media (max-width: 768px) {
             .serie-hero { height: auto; min-height: auto; }
             .serie-hero-content { flex-direction: column; padding: 100px 5% 40px; gap: 20px; }
             .serie-poster-large { width: 180px; }
             .serie-title-large { font-size: 32px; }
             .episodes-grid { grid-template-columns: 1fr; }
-            .series-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
             .nav-links { display: none; }
+            .action-buttons { justify-content: center; }
         }
     </style>
 </head>
@@ -123,6 +144,7 @@
         <div class="logo-load">NubaraPlay</div>
         <div class="spinner"></div>
     </div>
+    
     <nav class="navbar">
         <div class="navbar-left">
             <a href="index.html" class="logo">NUBARAPLAY</a>
@@ -139,41 +161,52 @@
             <button class="logout-btn" onclick="cerrarSesion()">Salir</button>
         </div>
     </nav>
+    
     <button class="btn-back-detail" id="btnBackDetail" onclick="volverALista()"><i class="fas fa-arrow-left"></i> Volver</button>
-    <div class="series-home" id="seriesHome">
-        <h1 class="page-title">📺 Series</h1>
-        <div class="series-grid" id="seriesGrid">
+    
+    <div id="seriesHome" style="padding: 100px 5% 60px;">
+        <h1 style="font-size: 36px; font-weight: 800; margin-bottom: 30px;">📺 Series</h1>
+        <div id="seriesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
             <div style="text-align:center;padding:60px;color:var(--text-muted);grid-column:1/-1"><i class="fas fa-spinner fa-spin" style="font-size:32px;margin-bottom:15px;display:block"></i>Cargando series...</div>
         </div>
     </div>
-    <div class="serie-detail" id="serieDetail">
+    
+    <div class="serie-detail" id="serieDetail" style="display:none">
         <div class="serie-hero">
             <div class="serie-backdrop" id="serieBackdrop"></div>
             <div class="serie-backdrop-overlay"></div>
             <div class="serie-hero-content">
                 <div class="serie-poster-large"><img id="detailPoster" src="" alt=""></div>
                 <div class="serie-hero-info">
-                    <h1 class="serie-title-large" id="detailTitle"></h1>
+                    <h1 class="serie-title-large" id="detailTitle">
+                        <span id="titleText"></span>
+                        <i class="fas fa-edit edit-icon" title="Editar"></i>
+                    </h1>
                     <div class="serie-meta-large">
-                        <span class="meta-item year"><i class="fas fa-calendar"></i> <span id="detailYear"></span></span>
-                        <span class="meta-item rating"><i class="fas fa-star rating-star"></i> <span id="detailRating"></span></span>
-                        <span class="meta-item"><i class="fas fa-layer-group"></i> <span id="detailSeasons"></span> temporadas</span>
+                        <span class="meta-item rating"><i class="fas fa-star"></i> <span id="detailRating"></span></span>
+                        <span class="meta-item"><i class="fas fa-calendar"></i> <span id="detailYear"></span></span>
+                        <span class="meta-item"><i class="fas fa-layer-group"></i> <span id="detailSeasons"></span> Temporada(s)</span>
                     </div>
                     <div class="serie-genres" id="detailGenres"></div>
                     <p class="serie-sinopsis" id="detailSinopsis"></p>
-                    <div style="display:flex;gap:14px;flex-wrap:wrap">
-                        <button class="btn-play-large" onclick="reproducirPrimerEpisodio()"><i class="fas fa-play"></i> Reproducir</button>
-                        <button class="btn-milista" id="btnMiLista" onclick="toggleMiListaActual()"><i class="fas fa-heart"></i> Mi Lista</button>
+                    <div class="action-buttons">
+                        <button class="action-btn primary" onclick="reproducirPrimerEpisodio()"><i class="fas fa-play"></i> Reproducir A</button>
+                        <button class="action-btn" onclick="reproducirTodo()"><i class="fas fa-play-circle"></i> Reproducir todo</button>
+                        <button class="action-btn" onclick="reproducirAleatorio()"><i class="fas fa-random"></i> Aleatorio</button>
+                        <button class="action-btn" onclick="verTrailer()"><i class="fas fa-film"></i> Tráiler</button>
+                        <button class="action-btn" id="btnFavorito" onclick="toggleFavorito()"><i class="fas fa-heart"></i> Favorito</button>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="seasons-section">
-            <h2 class="section-title"><i class="fas fa-list"></i> Episodios</h2>
+        
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-list"></i> A Continuación</h2>
             <div class="season-tabs" id="seasonTabs"></div>
             <div class="episodes-grid" id="episodesGrid"></div>
         </div>
     </div>
+    
     <div id="embyPlayer">
         <div class="emby-top-bar">
             <button class="emby-back-btn" onclick="cerrarReproductor()"><i class="fas fa-arrow-left"></i></button>
@@ -189,25 +222,36 @@
         <iframe id="seriesIframe" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>
         <div class="toast" id="toast"></div>
     </div>
+    
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-    <script src="nubara-core.js"></script>
     <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
+            authDomain: "nubaraplay.firebaseapp.com",
+            projectId: "nubaraplay",
+            storageBucket: "nubaraplay.firebasestorage.app",
+            messagingSenderId: "873822057409",
+            appId: "1:873822057409:web:f854a974f457eedd0c7540"
+        };
+        let db = null;
+        try { firebase.initializeApp(firebaseConfig); db = firebase.firestore(); } catch (e) { console.error('❌ Error Firebase:', e); }
+        
         let seriesData = [], serieActual = null, temporadaActual = 0, currentEpIndex = 0, player = null;
         let autoplayTimer = null, progresoInterval = null;
-
+        
         const urlParams = new URLSearchParams(window.location.search);
         const serieIdFromUrl = urlParams.get('id');
-
+        
         const user = localStorage.getItem('nubaraPlayUser');
         if (!user) { window.location.href = 'login.html'; }
         else { const userData = JSON.parse(user); document.getElementById('userInfo').textContent = `${userData.tipo === 'demo' ? 'DEMO' : 'PREMIUM'} - ${userData.nombre || 'Usuario'}`; }
-
+        
         function cerrarSesion() { localStorage.removeItem('nubaraPlayUser'); window.location.href = 'login.html'; }
-
+        
         function cargarSeries() {
-            if (!NubaraCore.db) { document.getElementById('loadingScreen').style.display = 'none'; return; }
-            NubaraCore.db.collection("series").get().then(snapshot => {
+            if (!db) { document.getElementById('loadingScreen').style.display = 'none'; return; }
+            db.collection("series").get().then(snapshot => {
                 seriesData = [];
                 snapshot.forEach(doc => { const data = doc.data(); if (!data.temporadas) data.temporadas = []; seriesData.push({ id: doc.id, ...data }); });
                 document.getElementById('loadingScreen').style.display = 'none';
@@ -215,25 +259,25 @@
                 if (serieIdFromUrl) setTimeout(() => { abrirDetalle(serieIdFromUrl); }, 500);
             }).catch(error => { document.getElementById('loadingScreen').style.display = 'none'; console.error('Error:', error); });
         }
-
+        
         function renderizarLista() {
             const grid = document.getElementById('seriesGrid');
             if (seriesData.length === 0) { grid.innerHTML = '<div style="text-align:center;padding:60px;color:var(--text-muted);grid-column:1/-1"><i class="fas fa-tv" style="font-size:48px;opacity:0.3;margin-bottom:15px;display:block"></i>No hay series disponibles</div>'; return; }
             grid.innerHTML = seriesData.map(serie => {
                 const temporadas = serie.temporadas || [];
                 const totalEps = temporadas.reduce((sum, t) => sum + (t.episodios||[]).length, 0);
-                return `<div class="series-card" onclick="abrirDetalle('${serie.id}')"><img src="${serie.poster}" class="series-poster" onerror="this.src='https://via.placeholder.com/200x300/1a1a1a/888?text=Series'"><div class="series-info"><div class="series-name">${serie.nombre}</div><div class="series-meta"><span><i class="fas fa-calendar"></i> ${serie.anio||'N/A'}</span><span><i class="fas fa-star rating-star"></i> ${serie.rating||'0'}</span><span><i class="fas fa-layer-group"></i> ${temporadas.length}T</span><span><i class="fas fa-play-circle"></i> ${totalEps} eps</span></div></div></div>`;
+                return `<div style="background:var(--bg-card);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.3s;border:1px solid var(--border)" onclick="abrirDetalle('${serie.id}')"><img src="${serie.poster}" style="width:100%;aspect-ratio:2/3;object-fit:cover" onerror="this.src='https://via.placeholder.com/200x300/1a1a1a/888?text=Series'"><div style="padding:12px"><div style="font-weight:700;font-size:14px;margin-bottom:6px">${serie.nombre}</div><div style="font-size:12px;color:var(--text-muted);display:flex;gap:8px;flex-wrap:wrap"><span><i class="fas fa-calendar"></i> ${serie.anio||'N/A'}</span><span><i class="fas fa-star" style="color:#ffd700"></i> ${serie.rating||'0'}</span><span><i class="fas fa-layer-group"></i> ${temporadas.length}T</span><span><i class="fas fa-play-circle"></i> ${totalEps} eps</span></div></div></div>`;
             }).join('');
         }
-
+        
         function abrirDetalle(serieId) {
             serieActual = seriesData.find(s => s.id === serieId);
             if (!serieActual) return;
             document.getElementById('seriesHome').style.display = 'none';
-            document.getElementById('serieDetail').classList.add('active');
+            document.getElementById('serieDetail').style.display = 'block';
             document.getElementById('btnBackDetail').classList.add('visible');
             window.scrollTo(0, 0);
-            document.getElementById('detailTitle').textContent = serieActual.nombre;
+            document.getElementById('titleText').textContent = serieActual.nombre;
             document.getElementById('detailYear').textContent = serieActual.anio || 'N/A';
             document.getElementById('detailRating').textContent = serieActual.rating || '0';
             const temporadas = serieActual.temporadas || [];
@@ -243,26 +287,10 @@
             document.getElementById('serieBackdrop').style.backgroundImage = `url('${serieActual.poster||''}')`;
             const genresContainer = document.getElementById('detailGenres');
             if (serieActual.genero) { const genres = serieActual.genero.split(',').map(g => g.trim()); genresContainer.innerHTML = genres.map(g => `<span class="genre-tag">${g}</span>`).join(''); } else { genresContainer.innerHTML = ''; }
-            actualizarBotonMiLista();
             temporadaActual = 0;
             renderizarTemporadas();
         }
-
-        async function actualizarBotonMiLista() {
-            if (!serieActual) return;
-            const enLista = await NubaraCore.estaEnMiLista(serieActual.id);
-            const btn = document.getElementById('btnMiLista');
-            if (enLista) btn.classList.add('active');
-            else btn.classList.remove('active');
-        }
-
-        async function toggleMiListaActual() {
-            if (!serieActual) return;
-            const resultado = await NubaraCore.toggleMiLista(serieActual.id, 'serie', serieActual.nombre, serieActual.poster);
-            showToast(resultado ? '❤️ Agregado a Mi Lista' : '💔 Eliminado de Mi Lista');
-            actualizarBotonMiLista();
-        }
-
+        
         function renderizarTemporadas() {
             const tabsContainer = document.getElementById('seasonTabs');
             const temporadas = serieActual.temporadas || [];
@@ -270,9 +298,9 @@
             tabsContainer.innerHTML = temporadas.map((temp, index) => { const epCount = (temp.episodios||[]).length; return `<div class="season-tab ${index===temporadaActual?'active':''}" onclick="seleccionarTemporada(${index})"><i class="fas fa-layer-group"></i> Temporada ${temp.numero||index+1}<span class="ep-count">${epCount} eps</span></div>`; }).join('');
             renderizarEpisodios();
         }
-
+        
         function seleccionarTemporada(index) { temporadaActual = index; renderizarTemporadas(); }
-
+        
         function renderizarEpisodios() {
             const grid = document.getElementById('episodesGrid');
             const temp = serieActual.temporadas[temporadaActual];
@@ -280,17 +308,51 @@
             if (episodios.length === 0) { grid.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted);grid-column:1/-1"><i class="fas fa-film" style="font-size:48px;opacity:0.3;margin-bottom:15px;display:block"></i>No hay episodios</div>'; return; }
             grid.innerHTML = episodios.map((ep, index) => {
                 const esVidsrc = ep.url && ep.url.includes('vidsrc');
-                return `<div class="episode-card" id="ep-card-${index}" onclick="reproducirEpisodio(${index})"><div class="episode-thumb"><img src="${ep.imagen||`https://via.placeholder.com/320x180/1a1a1a/52b54b?text=E${ep.numero||index+1}`}" alt=""><div class="episode-play-overlay"><div class="play-icon-large"><i class="fas fa-play"></i></div></div><div class="episode-number-badge">E${ep.numero||index+1}</div>${esVidsrc?'<div class="episode-vidsrc-badge">⚡ VIDSRC</div>':''}</div><div class="episode-info"><div class="episode-title">${ep.titulo||`Episodio ${ep.numero||index+1}`}</div>${ep.sinopsis?`<div class="episode-synopsis">${ep.sinopsis}</div>`:''}</div></div>`;
+                return `<div class="episode-card" id="ep-card-${index}" onclick="reproducirEpisodio(${index})"><div class="episode-thumb"><img src="${ep.imagen||`https://via.placeholder.com/320x180/1a1a1a/52b54b?text=E${ep.numero||index+1}`}" alt=""><div class="episode-play-overlay"><div class="play-icon-large"><i class="fas fa-play"></i></div></div><div class="episode-number-badge">S${temp.numero||temporadaActual+1}:E${ep.numero||index+1}</div><div class="episode-quality-badge">1080P</div><div class="episode-audio-badge">AAC</div></div><div class="episode-info"><div class="episode-title">${ep.titulo||`Episodio ${ep.numero||index+1}`}</div>${ep.sinopsis?`<div class="episode-synopsis">${ep.sinopsis}</div>`:''}</div></div>`;
             }).join('');
         }
-
+        
         function reproducirPrimerEpisodio() {
             const temporadas = serieActual.temporadas || [];
             if (temporadas.length > 0) { const firstTemp = temporadas[0]; if (firstTemp.episodios && firstTemp.episodios.length > 0) { temporadaActual = 0; renderizarTemporadas(); reproducirEpisodio(0); } else { showToast('No hay episodios disponibles'); } }
         }
-
+        
+        function reproducirTodo() {
+            temporadaActual = 0;
+            renderizarTemporadas();
+            reproducirEpisodio(0);
+        }
+        
+        function reproducirAleatorio() {
+            const temporadas = serieActual.temporadas || [];
+            if (temporadas.length > 0) {
+                const randomTemp = Math.floor(Math.random() * temporadas.length);
+                const eps = temporadas[randomTemp].episodios || [];
+                if (eps.length > 0) {
+                    temporadaActual = randomTemp;
+                    renderizarTemporadas();
+                    const randomEp = Math.floor(Math.random() * eps.length);
+                    reproducirEpisodio(randomEp);
+                }
+            }
+        }
+        
+        function verTrailer() {
+            if (serieActual.trailer) {
+                window.open(serieActual.trailer, '_blank');
+            } else {
+                showToast('No hay tráiler disponible');
+            }
+        }
+        
+        function toggleFavorito() {
+            const btn = document.getElementById('btnFavorito');
+            btn.classList.toggle('active');
+            showToast(btn.classList.contains('active') ? '❤️ Agregado a favoritos' : '💔 Eliminado de favoritos');
+        }
+        
         function esUrlEmbed(url) { if (!url) return false; const lower = url.toLowerCase(); return lower.includes('vidsrc') || lower.includes('iframe') || lower.includes('embed') || lower.includes('multiembed') || lower.includes('2embed') || lower.includes('autoembed') || lower.includes('moviesapi') || lower.includes('player.'); }
-
+        
         function reproducirEpisodio(epIndex) {
             if (autoplayTimer) clearTimeout(autoplayTimer);
             const temp = serieActual.temporadas[temporadaActual];
@@ -305,7 +367,7 @@
             const video = document.getElementById('embyVideo');
             const iframe = document.getElementById('seriesIframe');
             const badge = document.getElementById('embyBadge');
-            document.getElementById('embyTitle').textContent = `${serieActual.nombre} - T${temp.numero||temporadaActual+1}E${ep.numero||epIndex+1}`;
+            document.getElementById('embyTitle').textContent = `${serieActual.nombre} - S${temp.numero||temporadaActual+1}:E${ep.numero||epIndex+1}`;
             embyPlayer.classList.add('activo');
             document.body.style.overflow = 'hidden';
             loading.classList.add('visible');
@@ -331,33 +393,30 @@
                 player.on('loadedmetadata', () => loading.classList.remove('visible'));
                 player.on('error', () => { loading.classList.remove('visible'); showToast('❌ Error al cargar'); });
                 player.on('playing', () => loading.classList.remove('visible'));
-
-                // ⏭️ AUTO-PLAY siguiente episodio
                 player.on('ended', () => {
                     const nextEpIndex = epIndex + 1;
                     if (nextEpIndex < temp.episodios.length) {
                         mostrarAutoplayNotice(() => reproducirEpisodio(nextEpIndex));
                     } else if (temporadaActual + 1 < serieActual.temporadas.length) {
-                        mostrarAutoplayNotice(() => {
-                            temporadaActual++;
-                            renderizarTemporadas();
-                            reproducirEpisodio(0);
-                        });
+                        mostrarAutoplayNotice(() => { temporadaActual++; renderizarTemporadas(); reproducirEpisodio(0); });
                     }
                 });
-
-                // 💾 Guardar progreso cada 10 segundos
                 if (progresoInterval) clearInterval(progresoInterval);
                 progresoInterval = setInterval(() => {
                     if (player && !player.paused() && serieActual) {
-                        NubaraCore.guardarProgreso(serieActual.id, 'serie', player.currentTime(), player.duration() || 0, `${serieActual.nombre} - T${temp.numero||temporadaActual+1}E${ep.numero||epIndex+1}`, serieActual.poster);
+                        const userId = JSON.parse(localStorage.getItem('nubaraPlayUser')||'{}').codigo || 'anonimo';
+                        db.collection('progreso').doc(userId).collection('items').doc(serieActual.id).set({
+                            contenidoId: serieActual.id, tipo: 'serie',
+                            nombre: `${serieActual.nombre} - S${temp.numero||temporadaActual+1}:E${ep.numero||epIndex+1}`,
+                            poster: serieActual.poster, timestamp: player.currentTime(), duracion: player.duration()||0,
+                            porcentaje: player.duration() > 0 ? Math.min(99, Math.floor((player.currentTime()/player.duration())*100)) : 0,
+                            userId, fecha: new Date()
+                        }, { merge: true }).catch(() => {});
                     }
                 }, 10000);
             }
-            const userData = JSON.parse(localStorage.getItem('nubaraPlayUser'));
-            if (NubaraCore.db && userData) { NubaraCore.db.collection('reproducciones').add({ contenidoId: serieActual.id, contenidoNombre: `${serieActual.nombre} - T${temp.numero||temporadaActual+1}E${ep.numero||epIndex+1}`, tipo: 'serie', userId: userData.codigo || userData.nombre || 'anonimo', fecha: new Date() }).catch(() => {}); }
         }
-
+        
         function mostrarAutoplayNotice(callback) {
             const notice = document.getElementById('autoplayNotice');
             const countdown = document.getElementById('autoplayCountdown');
@@ -367,15 +426,11 @@
             const timer = setInterval(() => {
                 count--;
                 countdown.textContent = count;
-                if (count <= 0) {
-                    clearInterval(timer);
-                    notice.classList.remove('visible');
-                    if (callback) callback();
-                }
+                if (count <= 0) { clearInterval(timer); notice.classList.remove('visible'); if (callback) callback(); }
             }, 1000);
             autoplayTimer = timer;
         }
-
+        
         function cerrarReproductor() {
             const embyPlayer = document.getElementById('embyPlayer');
             embyPlayer.classList.remove('activo');
@@ -390,15 +445,14 @@
             if (progresoInterval) clearInterval(progresoInterval);
             document.getElementById('autoplayNotice').classList.remove('visible');
         }
-
+        
         function showToast(msg) { const toast = document.getElementById('toast'); toast.textContent = msg; toast.classList.add('visible'); setTimeout(() => toast.classList.remove('visible'), 2000); }
-
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (document.getElementById('embyPlayer').classList.contains('activo')) cerrarReproductor(); else if (document.getElementById('serieDetail').classList.contains('active')) volverALista(); } });
-
-        function volverALista() { document.getElementById('serieDetail').classList.remove('active'); document.getElementById('seriesHome').style.display = 'block'; document.getElementById('btnBackDetail').classList.remove('visible'); if (document.getElementById('embyPlayer').classList.contains('activo')) cerrarReproductor(); serieActual = null; temporadaActual = 0; currentEpIndex = 0; window.scrollTo(0, 0); }
-
-        NubaraCore.init();
-        if (NubaraCore.db) cargarSeries();
+        
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (document.getElementById('embyPlayer').classList.contains('activo')) cerrarReproductor(); else if (document.getElementById('serieDetail').style.display === 'block') volverALista(); } });
+        
+        function volverALista() { document.getElementById('serieDetail').style.display = 'none'; document.getElementById('seriesHome').style.display = 'block'; document.getElementById('btnBackDetail').classList.remove('visible'); if (document.getElementById('embyPlayer').classList.contains('activo')) cerrarReproductor(); serieActual = null; temporadaActual = 0; currentEpIndex = 0; window.scrollTo(0, 0); }
+        
+        if (db) cargarSeries();
     </script>
 </body>
 </html>
