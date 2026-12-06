@@ -4,142 +4,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Películas - NubaraPlay</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
     <style>
+        :root { --bg-main: #0a0a0f; --bg-card: rgba(26, 26, 35, 0.8); --text: #ffffff; --text-muted: #8a8a9a; --accent: #e50914; --accent-glow: rgba(229, 9, 20, 0.5); --emby-green: #52b54b; --border: rgba(255,255,255,0.08); }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: #141414; color: #fff; min-height: 100vh; overflow-x: hidden; }
-        
-        .navbar { position: fixed; top: 0; width: 100%; padding: 20px 4%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: linear-gradient(to bottom, rgba(0,0,0,0.7) 10%, transparent); transition: background 0.4s; }
-        .navbar.scrolled { background: #141414; }
-        .navbar-left { display: flex; align-items: center; gap: 25px; }
-        .logo { color: #e50914; font-size: 28px; font-weight: bold; text-decoration: none; }
-        .nav-links { display: flex; gap: 20px; list-style: none; }
-        .nav-links a { color: #e5e5e5; text-decoration: none; font-size: 14px; transition: color 0.4s; }
-        .nav-links a:hover, .nav-links a.active { color: #fff; font-weight: bold; }
-        .navbar-right { display: flex; align-items: center; gap: 20px; }
-        .user-info { background: #e50914; padding: 5px 12px; border-radius: 4px; font-size: 13px; font-weight: bold; }
-        .logout-btn { background: transparent; border: 1px solid #fff; color: #fff; padding: 7px 15px; border-radius: 4px; cursor: pointer; font-size: 14px; }
-        .logout-btn:hover { background: rgba(255,255,255,0.1); }
-
-        .page-header { padding: 120px 4% 40px; background: linear-gradient(to bottom, rgba(229,9,20,0.15), #141414); }
-        .page-title { font-size: 42px; font-weight: 700; margin-bottom: 10px; }
-        .page-subtitle { color: #808080; font-size: 16px; }
-
-        .content-section { padding: 20px 4%; }
-        .genero-section { margin-bottom: 50px; }
-        .genero-header { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
-        .genero-icon { font-size: 24px; }
-        .genero-title { font-size: 22px; font-weight: 700; color: #e5e5e5; }
-        .genero-count { color: #808080; font-size: 14px; margin-left: auto; }
-
-        /* ✅ CONTENEDOR DE FILA CON BOTONES */
-        .row-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        /* ✅ BOTONES DE NAVEGACIÓN */
-        .nav-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0,0,0,0.8);
-            border: 2px solid rgba(255,255,255,0.3);
-            color: #fff;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 24px;
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s, background 0.3s, border-color 0.3s;
-        }
-
-        .row-container:hover .nav-btn {
-            opacity: 1;
-        }
-
-        .nav-btn:hover {
-            background: rgba(229,9,20,0.9);
-            border-color: #e50914;
-        }
-
-        .nav-btn.left { left: 10px; }
-        .nav-btn.right { right: 10px; }
-
-        /* ✅ SLIDER DE PELÍCULAS */
-        .row-slider {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            overflow-y: hidden;
-            padding: 20px 50px;
-            scroll-behavior: smooth;
-            scrollbar-width: none;
-            scroll-snap-type: x mandatory;
-        }
-
-        .row-slider::-webkit-scrollbar { display: none; }
-
-        .card { 
-            flex: 0 0 auto; 
-            width: 180px; 
-            border-radius: 6px; 
-            overflow: hidden; 
-            cursor: pointer; 
-            transition: transform 0.3s, box-shadow 0.3s; 
-            position: relative; 
-            background: #181818;
-            scroll-snap-align: start;
-        }
-        .card:hover { transform: scale(1.1); z-index: 100; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
-        .card img { width: 100%; height: 270px; object-fit: cover; }
-        .card-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95), transparent); padding: 15px 10px 10px; opacity: 0; transition: opacity 0.3s; }
-        .card:hover .card-overlay { opacity: 1; }
-        .card-title { font-size: 13px; font-weight: bold; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .card-info { font-size: 11px; color: #808080; display: flex; justify-content: space-between; align-items: center; }
-        .card-rating { color: #ffd700; }
-        
-        .fav-btn { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.7); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 15px; opacity: 0; transition: opacity 0.3s; z-index: 10; display: flex; align-items: center; justify-content: center; }
-        .card:hover .fav-btn { opacity: 1; }
-        .fav-btn.active { color: #ffd700; opacity: 1; }
-
-        .no-results { text-align: center; padding: 80px 20px; color: #808080; font-size: 20px; }
-        .loading { text-align: center; padding: 100px 20px; color: #e50914; font-size: 18px; }
-
-        /* ✅ INDICADOR DE SCROLL */
-        .scroll-indicator {
-            text-align: center;
-            color: #808080;
-            font-size: 12px;
-            margin-top: 10px;
-            opacity: 0.6;
-        }
-
-        @media (max-width: 768px) {
-            .page-title { font-size: 28px; }
-            .card { width: 130px; }
-            .card img { height: 195px; }
-            .nav-links { display: none; }
-            .card-overlay { opacity: 1; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); }
-            .fav-btn { opacity: 1; }
-            .nav-btn { opacity: 1; width: 35px; height: 35px; font-size: 18px; }
-            .row-slider { padding: 20px 40px; }
-        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-main); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+        .navbar { position: fixed; top: 0; width: 100%; padding: 16px 4%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(10,10,15,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+        .navbar-left { display: flex; align-items: center; gap: 30px; }
+        .logo { font-family: 'Space Grotesk', sans-serif; color: var(--accent); font-size: 24px; font-weight: 800; text-decoration: none; }
+        .nav-links { display: flex; gap: 6px; list-style: none; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 10px; transition: all 0.2s; }
+        .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.05); }
+        .nav-links a.active { color: #fff; background: rgba(229,9,20,0.15); }
+        .navbar-right { display: flex; align-items: center; gap: 14px; }
+        .user-info { background: linear-gradient(135deg, var(--accent), #ff416c); padding: 6px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+        .logout-btn { background: transparent; border: 1px solid var(--border); color: #fff; padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 500; }
+        .logout-btn:hover { background: rgba(229,9,20,0.15); border-color: var(--accent); }
+        .peliculas-home { padding: 100px 5% 60px; }
+        .page-title { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 800; margin-bottom: 30px; }
+        .peliculas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+        .pelicula-card { background: var(--bg-card); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; border: 1px solid var(--border); }
+        .pelicula-card:hover { transform: translateY(-8px) scale(1.02); border-color: var(--accent); box-shadow: 0 20px 50px var(--accent-glow); }
+        .pelicula-poster { width: 100%; aspect-ratio: 2/3; object-fit: cover; transition: transform 0.3s; }
+        .pelicula-card:hover .pelicula-poster { transform: scale(1.05); }
+        .pelicula-info { padding: 12px; }
+        .pelicula-name { font-weight: 700; font-size: 14px; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pelicula-meta { font-size: 12px; color: var(--text-muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .pelicula-meta span { display: flex; align-items: center; gap: 4px; }
+        .rating-star { color: #ffd700; }
+        .loading-screen { position: fixed; inset: 0; z-index: 9999; background: var(--bg-main); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+        .loading-screen .logo-load { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 800; background: linear-gradient(135deg, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .spinner { width: 40px; height: 40px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        #embyPlayer { position: fixed; inset: 0; background: #000; z-index: 10000; display: none; }
+        #embyPlayer.activo { display: block; }
+        .emby-top-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 10002; display: flex; align-items: center; padding: 20px 30px; background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); gap: 15px; }
+        .emby-back-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 18px; cursor: pointer; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .emby-back-btn:hover { background: var(--emby-green); transform: scale(1.1); }
+        .emby-title { font-size: 20px; font-weight: 700; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+        .emby-live-badge { background: var(--accent); color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+        .emby-top-right { margin-left: auto; display: flex; gap: 10px; }
+        .top-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 16px; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .top-btn:hover { background: var(--emby-green); transform: scale(1.1); }
+        .video-js { width: 100% !important; height: 100vh !important; position: relative; z-index: 1; }
+        .vjs-theme-emby .vjs-big-play-button { background: rgba(255,255,255,0.2); border: 3px solid rgba(255,255,255,0.5); border-radius: 50%; width: 100px; height: 100px; line-height: 94px; font-size: 48px; top: 50%; left: 50%; transform: translate(-50%, -50%); backdrop-filter: blur(10px); }
+        .vjs-theme-emby .vjs-big-play-button:hover { background: var(--emby-green); border-color: var(--emby-green); }
+        .vjs-theme-emby .vjs-play-progress, .vjs-theme-emby .vjs-volume-level { background-color: var(--emby-green); }
+        .vjs-theme-emby .vjs-slider { background-color: rgba(255,255,255,0.2); }
+        #peliculaIframe { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; border: none; z-index: 1; display: none; }
+        .emby-loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; border: 5px solid rgba(255,255,255,0.1); border-top-color: var(--emby-green); border-radius: 50%; animation: spin 1s linear infinite; display: none; z-index: 10003; }
+        .emby-loading.visible { display: block; }
+        .toast { position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; z-index: 10007; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+        .toast.visible { opacity: 1; }
+        @media (max-width: 768px) { .peliculas-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); } .nav-links { display: none; } }
     </style>
 </head>
 <body>
-    <nav class="navbar" id="navbar">
+    <div class="loading-screen" id="loadingScreen">
+        <div class="logo-load">NubaraPlay</div>
+        <div class="spinner"></div>
+    </div>
+    <nav class="navbar">
         <div class="navbar-left">
             <a href="index.html" class="logo">NUBARAPLAY</a>
             <ul class="nav-links">
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="ver-canales.html">Canales TV</a></li>
+                <li><a href="ver-series.html">Series</a></li>
                 <li><a href="genero.html" class="active">Películas</a></li>
             </ul>
         </div>
@@ -148,212 +82,123 @@
             <button class="logout-btn" onclick="cerrarSesion()">Salir</button>
         </div>
     </nav>
-
-    <div class="page-header">
+    <div class="peliculas-home" id="peliculasHome">
         <h1 class="page-title">🎬 Películas</h1>
-        <p class="page-subtitle">Explora nuestro catálogo organizado por género</p>
-        <p class="scroll-indicator"> Usa las flechas ← → del teclado o los botones para navegar</p>
+        <div class="peliculas-grid" id="peliculasGrid">
+            <div style="text-align:center;padding:60px;color:var(--text-muted);grid-column:1/-1"><i class="fas fa-spinner fa-spin" style="font-size:32px;margin-bottom:15px;display:block"></i>Cargando películas...</div>
+        </div>
     </div>
-
-    <div class="content-section" id="contenido">
-        <div class="loading">Cargando catálogo de películas...</div>
+    <div id="embyPlayer">
+        <div class="emby-top-bar">
+            <button class="emby-back-btn" onclick="cerrarReproductor()" title="Volver (Esc)"><i class="fas fa-arrow-left"></i></button>
+            <div class="emby-title" id="embyTitle">PELÍCULA</div>
+            <div class="emby-live-badge" id="embyBadge">PELÍCULA</div>
+            <div class="emby-top-right">
+                <button class="top-btn" onclick="togglePiP()" title="Picture in Picture"><i class="fas fa-clone"></i></button>
+                <button class="top-btn" onclick="cerrarReproductor()" title="Cerrar (Esc)"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="emby-loading" id="embyLoading"></div>
+        <video id="embyVideo" class="video-js vjs-theme-emby" controls preload="auto" playsinline style="display:none;"></video>
+        <iframe id="peliculaIframe" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>
+        <div class="toast" id="toast"></div>
     </div>
-
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script>
-        // 1. Verificar sesión
-        const savedUser = localStorage.getItem('nubaraPlayUser');
-        if (!savedUser) { 
-            window.location.href = 'index.html'; 
-        } else { 
-            const userData = JSON.parse(savedUser);
-            document.getElementById('userInfo').textContent = `${userData.tipo === 'demo' ? 'DEMO' : 'PREMIUM'} - ${userData.nombre}`; 
+        const firebaseConfig = { apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ", authDomain: "nubaraplay.firebaseapp.com", projectId: "nubaraplay", storageBucket: "nubaraplay.firebasestorage.app", messagingSenderId: "873822057409", appId: "1:873822057409:web:f854a974f457eedd0c7540" };
+        let db = null;
+        try { firebase.initializeApp(firebaseConfig); db = firebase.firestore(); } catch (e) { console.error('❌ Error Firebase:', e); }
+
+        let todasLasPeliculas = [];
+        let player = null;
+
+        // ✅ DETECTAR ID DE PELÍCULA EN LA URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const peliIdFromUrl = urlParams.get('id');
+
+        const user = localStorage.getItem('nubaraPlayUser');
+        if (!user) { window.location.href = 'login.html'; }
+        else { const userData = JSON.parse(user); document.getElementById('userInfo').textContent = `${userData.tipo === 'demo' ? 'DEMO' : 'PREMIUM'} - ${userData.nombre || 'Usuario'}`; }
+
+        function cerrarSesion() { localStorage.removeItem('nubaraPlayUser'); window.location.href = 'login.html'; }
+
+        function cargarPeliculas() {
+            if (!db) { document.getElementById('loadingScreen').style.display = 'none'; document.getElementById('peliculasGrid').innerHTML = '<div style="text-align:center;padding:60px;color:var(--text-muted);grid-column:1/-1"><i class="fas fa-exclamation-triangle" style="font-size:48px;opacity:0.3;margin-bottom:15px;display:block"></i>Error de conexión</div>'; return; }
+            db.collection("peliculas").get()
+                .then(snapshot => {
+                    todasLasPeliculas = [];
+                    snapshot.forEach(doc => { todasLasPeliculas.push({ id: doc.id, ...doc.data() }); });
+                    document.getElementById('loadingScreen').style.display = 'none';
+                    renderizarLista();
+                    // ✅ Si hay ID en la URL, reproducir automáticamente
+                    if (peliIdFromUrl) {
+                        setTimeout(() => {
+                            const peli = todasLasPeliculas.find(p => p.id === peliIdFromUrl);
+                            if (peli) abrirReproductorPelicula(peli);
+                        }, 500);
+                    }
+                })
+                .catch(error => { document.getElementById('loadingScreen').style.display = 'none'; document.getElementById('peliculasGrid').innerHTML = `<div style="text-align:center;padding:60px;color:var(--text-muted);grid-column:1/-1"><i class="fas fa-exclamation-triangle" style="font-size:48px;opacity:0.3;margin-bottom:15px;display:block"></i>Error: ${error.message}</div>`; });
         }
 
-        function cerrarSesion() { 
-            localStorage.removeItem('nubaraPlayUser'); 
-            localStorage.removeItem('nubaraPlayUserExpiry'); 
-            window.location.href = 'index.html'; 
+        function renderizarLista() {
+            const grid = document.getElementById('peliculasGrid');
+            if (todasLasPeliculas.length === 0) { grid.innerHTML = '<div style="text-align:center;padding:60px;color:var(--text-muted);grid-column:1/-1"><i class="fas fa-film" style="font-size:48px;opacity:0.3;margin-bottom:15px;display:block"></i>No hay películas disponibles</div>'; return; }
+            grid.innerHTML = todasLasPeliculas.map(peli => {
+                return `<div class="pelicula-card" onclick="abrirReproductorPeliculaPorId('${peli.id}')"><img src="${peli.poster || peli.logo}" class="pelicula-poster" onerror="this.src='https://via.placeholder.com/180x270/141414/888?text=Movie'"><div class="pelicula-info"><div class="pelicula-name">${peli.titulo || peli.nombre}</div><div class="pelicula-meta"><span><i class="fas fa-calendar"></i> ${peli.anio || 'N/A'}</span><span><i class="fas fa-star rating-star"></i> ${peli.rating || '0'}</span></div></div></div>`;
+            }).join('');
         }
 
-        // 2. Firebase Config
-        const firebaseConfig = {
-            apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
-            authDomain: "nubaraplay.firebaseapp.com",
-            projectId: "nubaraplay",
-            storageBucket: "nubaraplay.firebasestorage.app",
-            messagingSenderId: "873822057409",
-            appId: "1:873822057409:web:f854a974f457eedd0c7540"
-        };
-        
-        try {
-            firebase.initializeApp(firebaseConfig);
-        } catch (e) {
-            console.log("Firebase ya inicializado");
-        }
-        
-        const db = firebase.firestore();
-
-        window.addEventListener('scroll', () => {
-            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
-        });
-
-        const iconosGenero = {
-            'Acción': '💥', 'Aventura': '🗺️', 'Animación': '', 'Comedia': '😂',
-            'Crimen': '🔫', 'Documental': '🎥', 'Drama': '🎭', 'Familia': '‍👩‍👧👦',
-            'Fantasía': '🧙', 'Historia': '', 'Terror': '👻', 'Música': '🎵',
-            'Misterio': '🔍', 'Romance': '❤️', 'Ciencia Ficción': '', 'TV Movie': '📺',
-            'Thriller': '😱', 'Bélica': '⚔️', 'Western': '🤠', 'Default': ''
-        };
-
-        // 3. Cargar y agrupar películas
-        db.collection("peliculas").orderBy("fecha", "desc").onSnapshot((snapshot) => {
-            const contenido = document.getElementById('contenido');
-            console.log("Películas cargadas:", snapshot.size);
-            
-            if (snapshot.empty) {
-                contenido.innerHTML = '<div class="no-results">Aún no hay películas en el catálogo</div>';
-                return;
-            }
-
-            const generosMap = {};
-            snapshot.forEach((doc) => {
-                const peli = doc.data();
-                const listaGeneros = (peli.generos && peli.generos.trim() !== '') 
-                    ? peli.generos.split(',').map(g => g.trim()) 
-                    : ['Sin género'];
-                
-                listaGeneros.forEach(genero => {
-                    if (!generosMap[genero]) generosMap[genero] = [];
-                    generosMap[genero].push({ id: doc.id, ...peli });
-                });
-            });
-
-            contenido.innerHTML = '';
-            const generosOrdenados = Object.keys(generosMap).sort((a, b) => {
-                if (a === 'Sin género') return 1;
-                if (b === 'Sin género') return -1;
-                return a.localeCompare(b);
-            });
-
-            generosOrdenados.forEach(genero => {
-                const peliculas = generosMap[genero];
-                const icono = iconosGenero[genero] || '🎬';
-                
-                const section = document.createElement('div');
-                section.className = 'genero-section';
-                section.innerHTML = `
-                    <div class="genero-header">
-                        <span class="genero-icon">${icono}</span>
-                        <h2 class="genero-title">${genero}</h2>
-                        <span class="genero-count">${peliculas.length} películas</span>
-                    </div>
-                    <div class="row-container">
-                        <button class="nav-btn left" onclick="scrollSlider(this, -1)">‹</button>
-                        <div class="row-slider" id="slider-${genero.replace(/\s+/g, '')}"></div>
-                        <button class="nav-btn right" onclick="scrollSlider(this, 1)">›</button>
-                    </div>
-                `;
-                contenido.appendChild(section);
-
-                const slider = section.querySelector('.row-slider');
-                
-                peliculas.forEach(peli => {
-                    const favoritos = JSON.parse(localStorage.getItem('nubaraPlayFavoritos') || '[]');
-                    const esFav = favoritos.includes(peli.id);
-                    
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    card.innerHTML = `
-                        <img src="${peli.logo}" alt="${peli.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/180x270/181818/808080?text=Sin+Imagen'">
-                        <button class="fav-btn ${esFav ? 'active' : ''}" onclick="toggleFavorito('${peli.id}', event)" title="Agregar a Mi Lista">
-                            ${esFav ? '★' : '☆'}
-                        </button>
-                        <div class="card-overlay">
-                            <div class="card-title">${peli.nombre}</div>
-                            <div class="card-info">
-                                <span>${peli.anio || 'N/A'}</span>
-                                <span class="card-rating">⭐ ${peli.rating || '0'}</span>
-                            </div>
-                        </div>
-                    `;
-                    
-                    card.onclick = (e) => {
-                        if (!e.target.classList.contains('fav-btn')) {
-                            window.location.href = `detalle.html?id=${peli.id}`;
-                        }
-                    };
-                    
-                    slider.appendChild(card);
-                });
-            });
-
-            // ✅ Agregar scroll con rueda del mouse
-            setTimeout(() => {
-                document.querySelectorAll('.row-slider').forEach(slider => {
-                    slider.addEventListener('wheel', (e) => {
-                        if (e.deltaY !== 0) {
-                            e.preventDefault();
-                            slider.scrollBy({ left: e.deltaY * 3, behavior: 'smooth' });
-                        }
-                    });
-                });
-            }, 500);
-        }, (error) => {
-            console.error("Error al cargar películas:", error);
-            document.getElementById('contenido').innerHTML = `<div class="no-results">Error al cargar: ${error.message}</div>`;
-        });
-
-        // ✅ FUNCIÓN DE SCROLL PARA BOTONES
-        function scrollSlider(btn, direction) {
-            const container = btn.parentElement;
-            const slider = container.querySelector('.row-slider');
-            const scrollAmount = 600; // Distancia de scroll
-            
-            slider.scrollBy({ 
-                left: direction * scrollAmount, 
-                behavior: 'smooth' 
-            });
+        function abrirReproductorPeliculaPorId(peliId) {
+            const peli = todasLasPeliculas.find(p => p.id === peliId);
+            if (peli) abrirReproductorPelicula(peli);
         }
 
-        // ✅ NAVEGACIÓN CON FLECHAS DEL TECLADO/CONTROL REMOTO
-        document.addEventListener('keydown', (e) => {
-            const focusedSlider = document.querySelector('.row-slider:hover');
-            if (!focusedSlider) return;
-            
-            if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                focusedSlider.scrollBy({ left: 200, behavior: 'smooth' });
-            } else if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                focusedSlider.scrollBy({ left: -200, behavior: 'smooth' });
-            }
-        });
+        function esUrlEmbed(url) { if (!url) return false; const lower = url.toLowerCase(); return lower.includes('vidsrc') || lower.includes('iframe') || lower.includes('embed') || lower.includes('multiembed') || lower.includes('2embed') || lower.includes('autoembed') || lower.includes('moviesapi') || lower.includes('player.'); }
 
-        // 4. Función de Favoritos
-        function toggleFavorito(id, event) {
-            event.stopPropagation();
-            let favoritos = JSON.parse(localStorage.getItem('nubaraPlayFavoritos') || '[]');
-            const index = favoritos.indexOf(id);
-            
-            if (index > -1) {
-                favoritos.splice(index, 1);
+        function abrirReproductorPelicula(peli) {
+            if (!peli.url && !peli.trailer) { showToast('Esta película no tiene URL de reproducción'); return; }
+            const url = peli.url || peli.trailer;
+            const embyPlayer = document.getElementById('embyPlayer');
+            const loading = document.getElementById('embyLoading');
+            const video = document.getElementById('embyVideo');
+            const iframe = document.getElementById('peliculaIframe');
+            document.getElementById('embyTitle').textContent = peli.titulo || peli.nombre || 'Película';
+            embyPlayer.classList.add('activo');
+            document.body.style.overflow = 'hidden';
+            loading.classList.add('visible');
+            const esEmbed = esUrlEmbed(url);
+            if (esEmbed) {
+                video.style.display = 'none';
+                iframe.style.display = 'block';
+                iframe.src = url;
+                iframe.onload = () => loading.classList.remove('visible');
+                setTimeout(() => loading.classList.remove('visible'), 3000);
             } else {
-                favoritos.push(id);
+                iframe.style.display = 'none';
+                iframe.src = '';
+                video.style.display = 'block';
+                if (!player) { player = videojs('embyVideo', { controls: true, autoplay: true, preload: 'auto', fluid: false, width: '100%', height: '100vh', playbackRates: [0.5, 1, 1.25, 1.5, 2], html5: { vhs: { overrideNative: true } } }); }
+                const tipo = url.includes('.m3u8') ? 'application/x-mpegURL' : 'video/mp4';
+                player.src({ src: url, type: tipo });
+                player.ready(() => { player.play().catch(() => showToast('👆 Presiona play')); });
+                player.on('loadedmetadata', () => loading.classList.remove('visible'));
+                player.on('error', () => { loading.classList.remove('visible'); showToast('❌ Error al cargar'); });
+                player.on('playing', () => loading.classList.remove('visible'));
             }
-            
-            localStorage.setItem('nubaraPlayFavoritos', JSON.stringify(favoritos));
-            
-            const btn = event.target.closest('.fav-btn');
-            if (index > -1) {
-                btn.classList.remove('active');
-                btn.innerHTML = '☆';
-            } else {
-                btn.classList.add('active');
-                btn.innerHTML = '★';
-            }
+            const userData = JSON.parse(localStorage.getItem('nubaraPlayUser'));
+            if (db && userData) { db.collection('reproducciones').add({ contenidoId: peli.id, contenidoNombre: peli.titulo || peli.nombre, tipo: 'pelicula', userId: userData.codigo || userData.nombre || 'anonimo', fecha: new Date() }).catch(() => {}); }
+            if (peli.id && db) { db.collection("peliculas").doc(peli.id).update({ visitas: (peli.visitas || 0) + 1 }).catch(() => {}); }
         }
+
+        function cerrarReproductor() { const embyPlayer = document.getElementById('embyPlayer'); embyPlayer.classList.remove('activo'); document.body.style.overflow = 'auto'; const iframe = document.getElementById('peliculaIframe'); iframe.src = ''; iframe.style.display = 'none'; if (player) player.pause(); document.getElementById('embyVideo').style.display = 'none'; if (document.fullscreenElement) document.exitFullscreen(); }
+        function togglePiP() { const iframe = document.getElementById('peliculaIframe'); if (iframe.style.display === 'block') { showToast('PiP no disponible en embeds'); return; } const video = document.getElementById('embyVideo'); if (document.pictureInPictureElement) document.exitPictureInPicture(); else if (document.pictureInPictureEnabled) video.requestPictureInPicture(); }
+        function showToast(msg) { const toast = document.getElementById('toast'); toast.textContent = msg; toast.classList.add('visible'); setTimeout(() => toast.classList.remove('visible'), 2000); }
+
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('embyPlayer').classList.contains('activo')) cerrarReproductor(); });
+
+        if (db) cargarPeliculas();
     </script>
 </body>
 </html>
