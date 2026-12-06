@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Búsqueda - NubaraPlay</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --bg-main: #0a0a0f; --bg-card: rgba(26, 26, 35, 0.8); --text: #ffffff; --text-muted: #8a8a9a; --accent: #e50914; --emby-green: #52b54b; --border: rgba(255,255,255,0.08); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-main); color: var(--text); min-height: 100vh; }
+        .navbar { position: fixed; top: 0; width: 100%; padding: 16px 4%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(10,10,15,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+        .logo { font-family: 'Space Grotesk', sans-serif; color: var(--accent); font-size: 24px; font-weight: 800; text-decoration: none; }
+        .nav-links { display: flex; gap: 6px; list-style: none; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 10px; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(229,9,20,0.15); }
+        .user-info { background: linear-gradient(135deg, var(--accent), #ff416c); padding: 6px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+        .logout-btn { background: transparent; border: 1px solid var(--border); color: #fff; padding: 8px 16px; border-radius: 10px; cursor: pointer; }
+        .content { padding: 100px 5% 60px; max-width: 1200px; margin: 0 auto; }
+        .search-container { position: relative; margin-bottom: 40px; }
+        .search-input { width: 100%; padding: 20px 60px 20px 24px; background: var(--bg-card); border: 2px solid var(--border); border-radius: 16px; color: #fff; font-size: 18px; outline: none; transition: all 0.3s; }
+        .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(229,9,20,0.1); }
+        .search-icon { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 20px; }
+        .filters { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .filter-btn { padding: 10px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; color: var(--text-muted); cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.2s; }
+        .filter-btn:hover, .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .results-section { margin-bottom: 40px; }
+        .section-title { font-size: 22px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+        .card { background: var(--bg-card); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; border: 1px solid var(--border); }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 15px 40px rgba(229,9,20,0.3); }
+        .card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; }
+        .card-info { padding: 12px; }
+        .card-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+        .card-meta { font-size: 12px; color: var(--text-muted); }
+        .empty-state { text-align: center; padding: 60px; color: var(--text-muted); }
+        .empty-state i { font-size: 64px; opacity: 0.3; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div style="display:flex;align-items:center;gap:30px">
+            <a href="index.html" class="logo">NUBARAPLAY</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="ver-canales.html">Canales</a></li>
+                <li><a href="ver-series.html">Series</a></li>
+                <li><a href="genero.html">Películas</a></li>
+                <li><a href="busqueda.html" class="active">Búsqueda</a></li>
+            </ul>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+            <span class="user-info" id="userInfo">Usuario</span>
+            <button class="logout-btn" onclick="cerrarSesion()">Salir</button>
+        </div>
+    </nav>
+
+    <div class="content">
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="Buscar series, películas, canales..." autofocus>
+            <i class="fas fa-search search-icon"></i>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="todos">Todos</button>
+            <button class="filter-btn" data-filter="series">Series</button>
+            <button class="filter-btn" data-filter="peliculas">Películas</button>
+            <button class="filter-btn" data-filter="canales">Canales</button>
+        </div>
+
+        <div id="resultsContainer">
+            <div class="empty-state">
+                <i class="fas fa-search"></i>
+                <p>Escribe para buscar contenido</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="nubara-core.js"></script>
+    <script>
+        const user = localStorage.getItem('nubaraPlayUser');
+        if (!user) { window.location.href = 'login.html'; }
+        else { const userData = JSON.parse(user); document.getElementById('userInfo').textContent = `${userData.tipo === 'demo' ? 'DEMO' : 'PREMIUM'} - ${userData.nombre || 'Usuario'}`; }
+
+        function cerrarSesion() { localStorage.removeItem('nubaraPlayUser'); window.location.href = 'login.html'; }
+
+        let currentFilter = 'todos';
+        let searchTimeout = null;
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => realizarBusqueda(e.target.value), 300);
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                realizarBusqueda(document.getElementById('searchInput').value);
+            });
+        });
+
+        async function realizarBusqueda(query) {
+            const container = document.getElementById('resultsContainer');
+
+            if (!query || query.length < 2) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-search"></i><p>Escribe al menos 2 caracteres</p></div>';
+                return;
+            }
+
+            const resultados = await NubaraCore.buscarGlobal(query);
+            let html = '';
+
+            if (currentFilter === 'todos' || currentFilter === 'series') {
+                if (resultados.series.length > 0) {
+                    html += `<div class="results-section"><h2 class="section-title">🎬 Series (${resultados.series.length})</h2><div class="grid">`;
+                    html += resultados.series.map(s => `
+                        <div class="card" onclick="window.location.href='ver-series.html?id=${s.id}'">
+                            <img src="${s.poster || 'https://via.placeholder.com/180x270/141414/888?text=?'}">
+                            <div class="card-info">
+                                <div class="card-title">${s.nombre}</div>
+                                <div class="card-meta">${s.anio || 'N/A'} • ⭐${s.rating || '0'}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                    html += '</div></div>';
+                }
+            }
+
+            if (currentFilter === 'todos' || currentFilter === 'peliculas') {
+                if (resultados.peliculas.length > 0) {
+                    html += `<div class="results-section"><h2 class="section-title">🎥 Películas (${resultados.peliculas.length})</h2><div class="grid">`;
+                    html += resultados.peliculas.map(p => `
+                        <div class="card" onclick="window.location.href='genero.html?id=${p.id}'">
+                            <img src="${p.poster || p.logo || 'https://via.placeholder.com/180x270/141414/888?text=?'}">
+                            <div class="card-info">
+                                <div class="card-title">${p.titulo || p.nombre}</div>
+                                <div class="card-meta">${p.anio || 'N/A'} • ⭐${p.rating || '0'}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                    html += '</div></div>';
+                }
+            }
+
+            if (currentFilter === 'todos' || currentFilter === 'canales') {
+                if (resultados.canales.length > 0) {
+                    html += `<div class="results-section"><h2 class="section-title">📺 Canales (${resultados.canales.length})</h2><div class="grid">`;
+                    html += resultados.canales.map(c => `
+                        <div class="card" onclick="window.location.href='ver-canales.html'">
+                            <img src="${c.logo || 'https://via.placeholder.com/180x270/141414/888?text=?'}">
+                            <div class="card-info">
+                                <div class="card-title">${c.nombre}</div>
+                                <div class="card-meta">${c.categoria || 'TV'}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                    html += '</div></div>';
+                }
+            }
+
+            if (html === '') {
+                html = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>No se encontraron resultados</p></div>';
+            }
+
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
