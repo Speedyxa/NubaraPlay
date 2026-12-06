@@ -10,16 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --bg-main: #0a0a0f;
-            --bg-card: rgba(26, 26, 35, 0.8);
-            --text: #ffffff;
-            --text-muted: #8a8a9a;
-            --accent: #e50914;
-            --accent-glow: rgba(229, 9, 20, 0.5);
-            --emby-green: #52b54b;
-            --border: rgba(255,255,255,0.08);
-        }
+        :root { --bg-main: #0a0a0f; --bg-card: rgba(26, 26, 35, 0.8); --text: #ffffff; --text-muted: #8a8a9a; --accent: #e50914; --accent-glow: rgba(229, 9, 20, 0.5); --emby-green: #52b54b; --border: rgba(255,255,255,0.08); }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background: var(--bg-main); color: var(--text); min-height: 100vh; overflow-x: hidden; }
         .bg-animation { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -93,18 +84,6 @@
         .movie-card { width: 180px; height: 270px; }
         #embyPlayer { position: fixed; inset: 0; background: #000; z-index: 10000; display: none; }
         #embyPlayer.activo { display: block; }
-        .ambient-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
-        .ambient-bg.visible { opacity: 1; }
-        .ambient-bg canvas { width: 100%; height: 100%; object-fit: cover; filter: blur(80px) brightness(0.3) saturate(1.8); transform: scale(1.3); }
-        #embyPlayer.theater-mode .emby-top-bar { opacity: 0; transition: opacity 0.3s; }
-        #embyPlayer.theater-mode:hover .emby-top-bar { opacity: 1; }
-        #embyPlayer.mini-mode { position: fixed; bottom: 20px; right: 20px; width: 380px; height: 230px; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.9); border: 2px solid rgba(255,255,255,0.15); z-index: 9998; cursor: move; transition: all 0.3s; }
-        #embyPlayer.mini-mode:hover { border-color: var(--emby-green); }
-        #embyPlayer.mini-mode .emby-top-bar { padding: 8px 12px; }
-        #embyPlayer.mini-mode .emby-title { font-size: 12px; }
-        #embyPlayer.mini-mode .top-btn { width: 28px; height: 28px; font-size: 11px; }
-        #embyPlayer.mini-mode .video-js { height: calc(100% - 50px) !important; }
-        #embyPlayer.mini-mode .ambient-bg, #embyPlayer.mini-mode .channel-transition, #embyPlayer.mini-mode .shortcuts-overlay { display: none !important; }
         .emby-top-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 10002; display: flex; align-items: center; padding: 20px 30px; background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); gap: 15px; }
         .emby-back-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 18px; cursor: pointer; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
         .emby-back-btn:hover { background: var(--emby-green); transform: scale(1.1); }
@@ -132,18 +111,22 @@
         .shortcut-row:last-child { border-bottom: none; }
         .shortcut-key { background: rgba(255,255,255,0.1); color: #fff; padding: 5px 12px; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 12px; font-weight: 700; border: 1px solid rgba(255,255,255,0.2); }
         .shortcut-desc { color: rgba(255,255,255,0.8); font-size: 14px; }
-        .quality-float { position: absolute; top: 80px; right: 30px; background: rgba(0,0,0,0.8); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; z-index: 10003; backdrop-filter: blur(10px); border: 1px solid var(--emby-green); display: none; animation: fadeIn 0.3s; }
-        .quality-float.visible { display: block; }
-        .buffer-indicator { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: none; flex-direction: column; align-items: center; gap: 12px; z-index: 10004; }
-        .buffer-indicator.visible { display: flex; }
-        .buffer-spinner { width: 50px; height: 50px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--emby-green); border-radius: 50%; animation: spin 0.8s linear infinite; }
-        .buffer-text { color: #fff; font-size: 13px; font-weight: 600; }
         .emby-loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; border: 5px solid rgba(255,255,255,0.1); border-top-color: var(--emby-green); border-radius: 50%; animation: spin 1s linear infinite; display: none; z-index: 10003; }
         .emby-loading.visible { display: block; }
         .toast { position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; z-index: 10007; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
         .toast.visible { opacity: 1; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes scaleIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+        .global-search { position: fixed; top: 80px; right: 20px; z-index: 999; }
+        .global-search input { padding: 10px 16px; background: rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; color: #fff; font-size: 14px; width: 220px; backdrop-filter: blur(10px); outline: none; transition: all 0.3s; }
+        .global-search input:focus { border-color: var(--accent); width: 280px; }
+        .search-results { position: fixed; top: 130px; right: 20px; z-index: 999; background: rgba(0,0,0,0.95); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; max-width: 400px; max-height: 500px; overflow-y: auto; display: none; backdrop-filter: blur(20px); box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+        .search-results.visible { display: block; }
+        .search-results h4 { color: var(--emby-green); font-size: 13px; margin: 12px 0 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .search-results h4:first-child { margin-top: 0; }
+        .search-item { padding: 10px 12px; border-radius: 8px; cursor: pointer; margin-bottom: 4px; background: rgba(255,255,255,0.05); transition: all 0.2s; font-size: 14px; }
+        .search-item:hover { background: rgba(229,9,20,0.2); }
+        .search-empty { text-align: center; color: var(--text-muted); padding: 20px; }
         @media (max-width: 768px) {
             .hero, .hero-fallback { height: 60vh; min-height: 380px; }
             .hero-title { font-size: 32px; }
@@ -151,7 +134,9 @@
             .card { width: 160px; height: 90px; }
             .movie-card { width: 120px; height: 180px; }
             .nav-links { display: none; }
-            #embyPlayer.mini-mode { width: 280px; height: 170px; bottom: 10px; right: 10px; }
+            .global-search { top: 70px; right: 10px; }
+            .global-search input { width: 160px; }
+            .search-results { right: 10px; left: 10px; max-width: none; }
         }
     </style>
 </head>
@@ -171,6 +156,7 @@
                 <li><a href="ver-canales.html">Canales TV</a></li>
                 <li><a href="ver-series.html">Series</a></li>
                 <li><a href="genero.html">Películas</a></li>
+                <li><a href="mi-lista.html">Mi Lista</a></li>
             </ul>
         </div>
         <div class="navbar-right">
@@ -178,115 +164,75 @@
             <button class="logout-btn" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> Salir</button>
         </div>
     </nav>
+    <div class="global-search">
+        <input type="text" id="globalSearch" placeholder="🔍 Buscar..." oninput="buscarGlobal(this.value)" onfocus="this.parentElement.style.zIndex=1001">
+    </div>
+    <div class="search-results" id="searchResults"></div>
     <div id="heroCarousel"></div>
     <div class="content-section">
+        <div class="row" id="continuarViendoRow" style="display:none">
+            <div class="row-header"><h2 class="row-title">⏯️ Continuar Viendo</h2></div>
+            <div class="row-slider" id="rowContinuarViendo"></div>
+        </div>
+        <div class="row" id="miListaRow" style="display:none">
+            <div class="row-header"><h2 class="row-title">❤️ Mi Lista</h2><a class="ver-mas" href="mi-lista.html">Ver todo <i class="fas fa-arrow-right"></i></a></div>
+            <div class="row-slider" id="rowMiLista"></div>
+        </div>
         <div class="row" id="eventosDelDiaRow" style="display:none">
-            <div class="row-header">
-                <h2 class="row-title">⭐ Eventos Destacados</h2>
-                <a class="ver-mas" href="agenda.html">Ver todo <i class="fas fa-arrow-right"></i></a>
-            </div>
+            <div class="row-header"><h2 class="row-title">⭐ Eventos Destacados</h2><a class="ver-mas" href="agenda.html">Ver todo <i class="fas fa-arrow-right"></i></a></div>
             <div class="row-slider" id="rowEventos"></div>
         </div>
         <div class="row" id="seriesRecientesRow" style="display:none">
-            <div class="row-header">
-                <h2 class="row-title">⭐ Series Destacadas</h2>
-                <a class="ver-mas" href="ver-series.html">Ver todo <i class="fas fa-arrow-right"></i></a>
-            </div>
+            <div class="row-header"><h2 class="row-title">⭐ Series Destacadas</h2><a class="ver-mas" href="ver-series.html">Ver todo <i class="fas fa-arrow-right"></i></a></div>
             <div class="row-slider" id="rowSeriesRecientes"></div>
         </div>
         <div class="row" id="peliculasRecientesRow" style="display:none">
-            <div class="row-header">
-                <h2 class="row-title">⭐ Películas Destacadas</h2>
-                <a class="ver-mas" href="genero.html">Ver todo <i class="fas fa-arrow-right"></i></a>
-            </div>
+            <div class="row-header"><h2 class="row-title">⭐ Películas Destacadas</h2><a class="ver-mas" href="genero.html">Ver todo <i class="fas fa-arrow-right"></i></a></div>
             <div class="row-slider" id="rowPeliculasRecientes"></div>
         </div>
         <div class="row" id="canalesRecientesRow" style="display:none">
-            <div class="row-header">
-                <h2 class="row-title">📺 Canales Agregados</h2>
-                <a class="ver-mas" href="ver-canales.html">Ver todo <i class="fas fa-arrow-right"></i></a>
-            </div>
+            <div class="row-header"><h2 class="row-title">📺 Canales Agregados</h2><a class="ver-mas" href="ver-canales.html">Ver todo <i class="fas fa-arrow-right"></i></a></div>
             <div class="row-slider" id="rowCanalesRecientes"></div>
         </div>
     </div>
     <div id="embyPlayer">
-        <div class="ambient-bg" id="ambientBg"><canvas id="ambientCanvas"></canvas></div>
         <div class="emby-top-bar">
-            <button class="emby-back-btn" onclick="cerrarReproductor()" title="Volver (Esc)"><i class="fas fa-arrow-left"></i></button>
+            <button class="emby-back-btn" onclick="cerrarReproductor()"><i class="fas fa-arrow-left"></i></button>
             <div class="emby-title" id="embyTitle">CANAL</div>
             <div class="emby-live-badge" id="embyBadge">EN VIVO</div>
             <div class="emby-top-right">
-                <button class="top-btn" onclick="toggleTheaterMode()" title="Theater mode (T)"><i class="fas fa-tv" id="theaterIcon"></i></button>
-                <button class="top-btn" onclick="toggleMiniPlayer()" title="Mini player (I)"><i class="fas fa-compress-alt" id="miniIcon"></i></button>
-                <button class="top-btn" onclick="toggleShortcuts()" title="Atajos (?)"><i class="fas fa-keyboard"></i></button>
-                <button class="top-btn" onclick="togglePiP()" title="Picture in Picture"><i class="fas fa-clone"></i></button>
-                <button class="top-btn" onclick="cerrarReproductor()" title="Cerrar (Esc)"><i class="fas fa-times"></i></button>
+                <button class="top-btn" onclick="toggleShortcuts()"><i class="fas fa-keyboard"></i></button>
+                <button class="top-btn" onclick="togglePiP()"><i class="fas fa-clone"></i></button>
+                <button class="top-btn" onclick="cerrarReproductor()"><i class="fas fa-times"></i></button>
             </div>
         </div>
         <div class="emby-loading" id="embyLoading"></div>
-        <div class="buffer-indicator" id="bufferIndicator">
-            <div class="buffer-spinner"></div>
-            <div class="buffer-text">Cargando stream...</div>
-        </div>
         <div class="channel-transition" id="channelTransition">
             <img class="channel-logo" id="transitionLogo" src="" alt="">
             <div class="channel-name" id="transitionName">CANAL</div>
             <div class="channel-category" id="transitionCategory">Categoría</div>
         </div>
-        <div class="quality-float" id="qualityFloat">HD</div>
         <div class="shortcuts-overlay" id="shortcutsOverlay">
-            <h3><i class="fas fa-keyboard"></i> Atajos de teclado</h3>
-            <div class="shortcut-row"><span class="shortcut-desc">Play/Pause</span><span class="shortcut-key">Espacio / K</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Adelantar 10s</span><span class="shortcut-key">→</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Retroceder 10s</span><span class="shortcut-key">←</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Subir volumen</span><span class="shortcut-key">↑</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Bajar volumen</span><span class="shortcut-key">↓</span></div>
+            <h3><i class="fas fa-keyboard"></i> Atajos</h3>
+            <div class="shortcut-row"><span class="shortcut-desc">Play/Pause</span><span class="shortcut-key">Espacio</span></div>
             <div class="shortcut-row"><span class="shortcut-desc">Pantalla completa</span><span class="shortcut-key">F</span></div>
             <div class="shortcut-row"><span class="shortcut-desc">Silenciar</span><span class="shortcut-key">M</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Theater mode</span><span class="shortcut-key">T</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Mini player</span><span class="shortcut-key">I</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Atajos</span><span class="shortcut-key">?</span></div>
             <div class="shortcut-row"><span class="shortcut-desc">Cerrar</span><span class="shortcut-key">Esc</span></div>
         </div>
         <div class="toast" id="toast"></div>
-        <video id="embyVideo" class="video-js vjs-theme-emby" controls preload="auto" playsinline>
-            <p class="vjs-no-js">Necesitas habilitar JavaScript.</p>
-        </video>
+        <video id="embyVideo" class="video-js vjs-theme-emby" controls preload="auto" playsinline></video>
     </div>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="nubara-core.js"></script>
     <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
-            authDomain: "nubaraplay.firebaseapp.com",
-            projectId: "nubaraplay",
-            storageBucket: "nubaraplay.firebasestorage.app",
-            messagingSenderId: "873822057409",
-            appId: "1:873822057409:web:f854a974f457eedd0c7540"
-        };
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.firestore();
-
-        let todosLosCanales = [];
-        let todasLasPeliculas = [];
-        let todasLasSeries = [];
-        let eventosHoy = [];
-        let currentSlide = 0;
-        let slideInterval = null;
-        let player = null;
-        let ambientAnimFrame = null;
-
-        const CORS_PROXIES = [
-            url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
-            url => `https://cors.bridged.cc/${url}`,
-            url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
-            url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
-        ];
+        let todosLosCanales = [], todasLasPeliculas = [], todasLasSeries = [], eventosHoy = [];
+        let currentSlide = 0, slideInterval = null, player = null;
 
         window.addEventListener('DOMContentLoaded', () => {
             const admin = localStorage.getItem('nubaraPlayAdmin');
             const user = localStorage.getItem('nubaraPlayUser');
-            if (admin && admin !== 'null' && admin !== 'false') { window.location.href = 'admin.html'; return; }
+            if (admin && admin !== 'null') { window.location.href = 'admin.html'; return; }
             if (user && user !== 'null') {
                 const userData = JSON.parse(user);
                 document.getElementById('userInfo').textContent = `${userData.tipo === 'demo' ? 'DEMO' : 'PREMIUM'} - ${userData.nombre || 'Usuario'}`;
@@ -296,10 +242,11 @@
         });
 
         window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); });
-
-        function cerrarSesion() { localStorage.removeItem('nubaraPlayUser'); localStorage.removeItem('nubaraPlayUserExpiry'); window.location.href = 'login.html'; }
+        function cerrarSesion() { localStorage.removeItem('nubaraPlayUser'); window.location.href = 'login.html'; }
 
         function cargarTodo() {
+            NubaraCore.init();
+            const db = NubaraCore.db;
             db.collection("canales").onSnapshot(s => { todosLosCanales = []; s.forEach(d => todosLosCanales.push({ id: d.id, ...d.data() })); renderizar(); });
             db.collection("peliculas").onSnapshot(s => { todasLasPeliculas = []; s.forEach(d => todasLasPeliculas.push({ id: d.id, ...d.data() })); renderizar(); });
             db.collection("series").onSnapshot(s => { todasLasSeries = []; s.forEach(d => todasLasSeries.push({ id: d.id, ...d.data() })); renderizar(); });
@@ -307,14 +254,53 @@
                 eventosHoy = [];
                 s.forEach(d => { const data = d.data(); if (data.dia === 'HOY') eventosHoy.push({ id: d.id, ...data }); });
                 eventosHoy.sort((a, b) => (a.horaInicio || '').localeCompare(b.horaInicio || ''));
-                renderizarHero(); renderizar();
+                renderizarHero(); renderizar(); cargarSeccionesEspeciales();
             });
+        }
+
+        async function cargarSeccionesEspeciales() {
+            // Continuar viendo
+            const cv = await NubaraCore.obtenerContinuarViendo();
+            const cvRow = document.getElementById('continuarViendoRow');
+            const cvContainer = document.getElementById('rowContinuarViendo');
+            if (cv.length > 0) {
+                cvRow.style.display = 'block';
+                cvContainer.innerHTML = '';
+                cv.forEach(item => {
+                    const card = NubaraCore.crearCardContinuarViendo(item, () => {
+                        if (item.tipo === 'canal') { const c = todosLosCanales.find(x => x.id === item.contenidoId); if (c) abrirReproductor(c); }
+                        else if (item.tipo === 'serie') window.location.href = `ver-series.html?id=${item.contenidoId}`;
+                        else if (item.tipo === 'pelicula') window.location.href = `genero.html?id=${item.contenidoId}`;
+                    });
+                    cvContainer.appendChild(card);
+                });
+            } else cvRow.style.display = 'none';
+
+            // Mi Lista
+            const ml = await NubaraCore.obtenerMiLista();
+            const mlRow = document.getElementById('miListaRow');
+            const mlContainer = document.getElementById('rowMiLista');
+            if (ml.length > 0) {
+                mlRow.style.display = 'block';
+                mlContainer.innerHTML = '';
+                ml.forEach(item => {
+                    const card = NubaraCore.crearCardMiLista(item, () => {
+                        if (item.tipo === 'canal') { const c = todosLosCanales.find(x => x.id === item.contenidoId); if (c) abrirReproductor(c); }
+                        else if (item.tipo === 'serie') window.location.href = `ver-series.html?id=${item.contenidoId}`;
+                        else if (item.tipo === 'pelicula') window.location.href = `genero.html?id=${item.contenidoId}`;
+                    }, async (it) => {
+                        await NubaraCore.toggleMiLista(it.contenidoId, it.tipo, it.nombre);
+                        cargarSeccionesEspeciales();
+                    });
+                    mlContainer.appendChild(card);
+                });
+            } else mlRow.style.display = 'none';
         }
 
         function renderizarHero() {
             const container = document.getElementById('heroCarousel');
             if (eventosHoy.length === 0) {
-                container.innerHTML = `<div class="hero-fallback"><div class="hero-fallback-bg"></div><div class="hero-fallback-content"><div class="hero-badge"><i class="fas fa-bolt"></i> Streaming Premium</div><h1 class="hero-title">Bienvenido a <span>NubaraPlay</span></h1><p class="hero-description">Disfruta de los mejores canales de TV en vivo, series y películas en la mejor calidad.</p><div class="hero-buttons"><button class="btn-play" onclick="reproducirDestacado()"><i class="fas fa-play"></i> Reproducir</button><button class="btn-info" onclick="window.location.href='ver-canales.html'"><i class="fas fa-tv"></i> Ver Canales</button></div></div></div>`;
+                container.innerHTML = `<div class="hero-fallback"><div class="hero-fallback-bg"></div><div class="hero-fallback-content"><div class="hero-badge"><i class="fas fa-bolt"></i> Streaming Premium</div><h1 class="hero-title">Bienvenido a <span>NubaraPlay</span></h1><p class="hero-description">Disfruta de los mejores canales, series y películas.</p><div class="hero-buttons"><button class="btn-play" onclick="reproducirDestacado()"><i class="fas fa-play"></i> Reproducir</button><button class="btn-info" onclick="window.location.href='ver-canales.html'"><i class="fas fa-tv"></i> Ver Canales</button></div></div></div>`;
                 return;
             }
             const slidesHTML = eventosHoy.map((evento, index) => {
@@ -322,27 +308,23 @@
                 const esEnVivo = esEventoEnVivo(evento);
                 const badgeClass = esEnVivo ? 'live' : '';
                 const badgeText = esEnVivo ? '🔴 EN VIVO AHORA' : `📅 ${evento.dia} • ${evento.horaInicio || ''}`;
-                return `<div class="hero-slide ${index === 0 ? 'active' : ''}" data-index="${index}"><div class="hero-slide-bg" style="background-image: url('${bgImage}')"></div><div class="hero-slide-overlay"></div><div class="hero-slide-content"><div class="hero-slide-info"><div class="hero-badge ${badgeClass}"><i class="fas fa-${esEnVivo ? 'broadcast-tower' : 'calendar'}"></i> ${badgeText}</div><h1 class="hero-title">${evento.nombre || 'Evento'}</h1><div class="hero-meta">${evento.horaInicio ? `<span class="hero-meta-item time"><i class="fas fa-clock"></i> ${evento.horaInicio}${evento.horaFin ? ' - ' + evento.horaFin : ''}</span>` : ''}${evento.canal ? `<span class="hero-meta-item channel"><i class="fas fa-tv"></i> ${evento.canal}</span>` : ''}${evento.liga ? `<span class="hero-meta-item"><i class="fas fa-trophy"></i> ${evento.liga}</span>` : ''}</div><div class="hero-buttons">${evento.url ? `<button class="btn-play" onclick="abrirReproductorDesdeEvento('${evento.id}')"><i class="fas fa-play"></i> Ver Ahora</button>` : ''}<button class="btn-info" onclick="window.location.href='ver-canales.html'"><i class="fas fa-tv"></i> Ver Canales</button></div></div></div></div>`;
+                return `<div class="hero-slide ${index === 0 ? 'active' : ''}"><div class="hero-slide-bg" style="background-image:url('${bgImage}')"></div><div class="hero-slide-overlay"></div><div class="hero-slide-content"><div class="hero-slide-info"><div class="hero-badge ${badgeClass}"><i class="fas fa-${esEnVivo?'broadcast-tower':'calendar'}"></i> ${badgeText}</div><h1 class="hero-title">${evento.nombre||'Evento'}</h1><div class="hero-meta">${evento.horaInicio?`<span class="hero-meta-item time"><i class="fas fa-clock"></i> ${evento.horaInicio}${evento.horaFin?' - '+evento.horaFin:''}</span>`:''}${evento.canal?`<span class="hero-meta-item channel"><i class="fas fa-tv"></i> ${evento.canal}</span>`:''}${evento.liga?`<span class="hero-meta-item"><i class="fas fa-trophy"></i> ${evento.liga}</span>`:''}</div><div class="hero-buttons">${evento.url?`<button class="btn-play" onclick="abrirReproductorDesdeEvento('${evento.id}')"><i class="fas fa-play"></i> Ver Ahora</button>`:''}<button class="btn-info" onclick="window.location.href='ver-canales.html'"><i class="fas fa-tv"></i> Ver Canales</button></div></div></div></div>`;
             }).join('');
-            const dotsHTML = eventosHoy.map((_, i) => `<button class="hero-dot ${i === 0 ? 'active' : ''}" onclick="irASlide(${i})"></button>`).join('');
-            container.innerHTML = `<div class="hero">${slidesHTML}<div class="hero-dots">${dotsHTML}</div>${eventosHoy.length > 1 ? `<div class="hero-arrows"><button class="hero-arrow" onclick="slideAnterior()"><i class="fas fa-chevron-left"></i></button><button class="hero-arrow" onclick="slideSiguiente()"><i class="fas fa-chevron-right"></i></button></div>` : ''}</div>`;
+            const dotsHTML = eventosHoy.map((_, i) => `<button class="hero-dot ${i===0?'active':''}" onclick="irASlide(${i})"></button>`).join('');
+            container.innerHTML = `<div class="hero">${slidesHTML}<div class="hero-dots">${dotsHTML}</div>${eventosHoy.length>1?`<div class="hero-arrows"><button class="hero-arrow" onclick="slideAnterior()"><i class="fas fa-chevron-left"></i></button><button class="hero-arrow" onclick="slideSiguiente()"><i class="fas fa-chevron-right"></i></button></div>`:''}</div>`;
             if (slideInterval) clearInterval(slideInterval);
             if (eventosHoy.length > 1) slideInterval = setInterval(() => slideSiguiente(), 6000);
         }
 
         function irASlide(index) {
-            const slides = document.querySelectorAll('.hero-slide');
-            const dots = document.querySelectorAll('.hero-dot');
+            const slides = document.querySelectorAll('.hero-slide'), dots = document.querySelectorAll('.hero-dot');
             if (slides.length === 0) return;
-            slides[currentSlide].classList.remove('active');
-            dots[currentSlide].classList.remove('active');
+            slides[currentSlide].classList.remove('active'); dots[currentSlide].classList.remove('active');
             currentSlide = index;
-            slides[currentSlide].classList.add('active');
-            dots[currentSlide].classList.add('active');
+            slides[currentSlide].classList.add('active'); dots[currentSlide].classList.add('active');
             if (slideInterval) clearInterval(slideInterval);
             if (eventosHoy.length > 1) slideInterval = setInterval(() => slideSiguiente(), 6000);
         }
-
         function slideSiguiente() { irASlide((currentSlide + 1) % eventosHoy.length); }
         function slideAnterior() { irASlide((currentSlide - 1 + eventosHoy.length) % eventosHoy.length); }
 
@@ -353,50 +335,61 @@
             const inicio = new Date(); inicio.setHours(h, m, 0, 0);
             const fin = evento.horaFin ? new Date() : null;
             if (fin) { const [hf, mf] = evento.horaFin.split(':').map(Number); fin.setHours(hf, mf, 0, 0); }
-            if (ahora >= inicio && (!fin || ahora <= fin)) return true;
-            return false;
+            return ahora >= inicio && (!fin || ahora <= fin);
         }
 
         function renderizar() {
+            // Eventos
             const eventosRow = document.getElementById('eventosDelDiaRow');
             const eventosContainer = document.getElementById('rowEventos');
             if (eventosHoy.length > 0) {
                 eventosRow.style.display = 'block';
                 eventosContainer.innerHTML = '';
-                eventosHoy.forEach(evento => { const card = crearCardEvento(evento); if (card) eventosContainer.appendChild(card); });
-            } else { eventosRow.style.display = 'none'; }
+                eventosHoy.forEach(evento => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    const esEnVivo = esEventoEnVivo(evento);
+                    card.innerHTML = `${esEnVivo?'<div style="position:absolute;top:8px;left:8px;background:var(--accent);color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;z-index:5"><i class="fas fa-circle" style="font-size:6px"></i> EN VIVO</div>':''}<div style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.85);color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;z-index:5"><i class="fas fa-clock"></i> ${evento.horaInicio||''}</div><img src="${evento.poster||'https://via.placeholder.com/240x135/141414/fff?text=Evento'}" onerror="this.src='https://via.placeholder.com/240x135/141414/fff?text=Evento'"><div class="card-overlay"><div class="card-title">${evento.nombre||'Evento'}</div><div class="card-info"><i class="fas fa-tv"></i> ${evento.canal||'Sin canal'}</div></div>`;
+                    card.onclick = () => { if (evento.url) abrirReproductorDesdeEvento(evento.id); else window.location.href = 'ver-canales.html'; };
+                    eventosContainer.appendChild(card);
+                });
+            } else eventosRow.style.display = 'none';
 
+            // Series
             const seriesRow = document.getElementById('seriesRecientesRow');
             const seriesContainer = document.getElementById('rowSeriesRecientes');
             const seriesDestacadas = [...todasLasSeries].sort((a, b) => { const fa = a.fechaAgregado?.toDate ? a.fechaAgregado.toDate() : new Date(0); const fb = b.fechaAgregado?.toDate ? b.fechaAgregado.toDate() : new Date(0); return fb - fa; }).slice(0, 10);
-            if (seriesDestacadas.length > 0) { seriesRow.style.display = 'block'; seriesContainer.innerHTML = ''; seriesDestacadas.forEach(x => seriesContainer.appendChild(crearCardSerie(x))); } else { seriesRow.style.display = 'none'; }
+            if (seriesDestacadas.length > 0) {
+                seriesRow.style.display = 'block';
+                seriesContainer.innerHTML = '';
+                seriesDestacadas.forEach(x => seriesContainer.appendChild(crearCardSerie(x)));
+            } else seriesRow.style.display = 'none';
 
+            // Películas
             const pelisRow = document.getElementById('peliculasRecientesRow');
             const pelisContainer = document.getElementById('rowPeliculasRecientes');
             const pelisDestacadas = [...todasLasPeliculas].sort((a, b) => { const fa = a.fechaAgregado?.toDate ? a.fechaAgregado.toDate() : new Date(0); const fb = b.fechaAgregado?.toDate ? b.fechaAgregado.toDate() : new Date(0); return fb - fa; }).slice(0, 10);
-            if (pelisDestacadas.length > 0) { pelisRow.style.display = 'block'; pelisContainer.innerHTML = ''; pelisDestacadas.forEach(x => pelisContainer.appendChild(crearCardPelicula(x))); } else { pelisRow.style.display = 'none'; }
+            if (pelisDestacadas.length > 0) {
+                pelisRow.style.display = 'block';
+                pelisContainer.innerHTML = '';
+                pelisDestacadas.forEach(x => pelisContainer.appendChild(crearCardPelicula(x)));
+            } else pelisRow.style.display = 'none';
 
+            // Canales
             const canalesRow = document.getElementById('canalesRecientesRow');
             const canalesContainer = document.getElementById('rowCanalesRecientes');
             const canalesDestacados = [...todosLosCanales].sort((a, b) => { const fa = a.fechaAgregado?.toDate ? a.fechaAgregado.toDate() : new Date(0); const fb = b.fechaAgregado?.toDate ? b.fechaAgregado.toDate() : new Date(0); return fb - fa; }).slice(0, 15);
-            if (canalesDestacados.length > 0) { canalesRow.style.display = 'block'; canalesContainer.innerHTML = ''; canalesDestacados.forEach(x => canalesContainer.appendChild(crearCardCanal(x))); } else { canalesRow.style.display = 'none'; }
-        }
-
-        function crearCardEvento(evento) {
-            const card = document.createElement('div');
-            card.className = 'card';
-            const esEnVivo = esEventoEnVivo(evento);
-            const liveBadge = esEnVivo ? '<div style="position:absolute;top:8px;left:8px;background:var(--accent);color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;z-index:5"><i class="fas fa-circle" style="font-size:6px"></i> EN VIVO</div>' : '';
-            const horaBadge = `<div style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.85);color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;z-index:5"><i class="fas fa-clock"></i> ${evento.horaInicio || ''}</div>`;
-            card.innerHTML = `${liveBadge}${horaBadge}<img src="${evento.poster || 'https://via.placeholder.com/240x135/141414/fff?text=Evento'}" onerror="this.src='https://via.placeholder.com/240x135/141414/fff?text=Evento'"><div class="card-overlay"><div class="card-title">${evento.nombre || 'Evento'}</div><div class="card-info"><span><i class="fas fa-tv"></i> ${evento.canal || 'Sin canal'}</span></div></div>`;
-            card.onclick = () => { if (evento.url) abrirReproductorDesdeEvento(evento.id); else window.location.href = 'ver-canales.html'; };
-            return card;
+            if (canalesDestacados.length > 0) {
+                canalesRow.style.display = 'block';
+                canalesContainer.innerHTML = '';
+                canalesDestacados.forEach(x => canalesContainer.appendChild(crearCardCanal(x)));
+            } else canalesRow.style.display = 'none';
         }
 
         function crearCardCanal(canal) {
             const card = document.createElement('div');
             card.className = 'card';
-            card.innerHTML = `<img src="${canal.logo}" onerror="this.src='https://via.placeholder.com/240x135/141414/fff?text=TV'"><div class="card-overlay"><div class="card-title">${canal.nombre}</div><div class="card-info"><i class="fas fa-eye"></i> ${canal.visitas || 0} vistas</div></div>`;
+            card.innerHTML = `<img src="${canal.logo}" onerror="this.src='https://via.placeholder.com/240x135/141414/fff?text=TV'"><div class="card-overlay"><div class="card-title">${canal.nombre}</div><div class="card-info"><i class="fas fa-eye"></i> ${canal.visitas||0} vistas</div></div>`;
             card.onclick = () => abrirReproductor(canal);
             return card;
         }
@@ -404,8 +397,7 @@
         function crearCardPelicula(peli) {
             const card = document.createElement('div');
             card.className = 'card movie-card';
-            card.innerHTML = `<img src="${peli.poster || peli.logo}" onerror="this.src='https://via.placeholder.com/180x270/141414/fff?text=Movie'"><div class="card-overlay"><div class="card-title">${peli.titulo || peli.nombre}</div><div class="card-info"><span>${peli.anio || 'N/A'}</span><span>⭐${peli.rating || '0'}</span></div></div>`;
-            // ✅ REDIRIGE A genero.html CON ID
+            card.innerHTML = `<img src="${peli.poster||peli.logo}" onerror="this.src='https://via.placeholder.com/180x270/141414/fff?text=Movie'"><div class="card-overlay"><div class="card-title">${peli.titulo||peli.nombre}</div><div class="card-info"><span>${peli.anio||'N/A'}</span><span>⭐${peli.rating||'0'}</span></div></div>`;
             card.onclick = () => { window.location.href = `genero.html?id=${peli.id}`; };
             return card;
         }
@@ -413,105 +405,68 @@
         function crearCardSerie(serie) {
             const card = document.createElement('div');
             card.className = 'card movie-card';
-            card.innerHTML = `<img src="${serie.poster}" onerror="this.src='https://via.placeholder.com/180x270/141414/fff?text=Series'"><div class="card-overlay"><div class="card-title">${serie.nombre}</div><div class="card-info"><span>${serie.anio || 'N/A'}</span><span>⭐${serie.rating || '0'}</span><span>${(serie.temporadas || []).length}T</span></div></div>`;
-            // ✅ REDIRIGE A ver-series.html CON ID
+            card.innerHTML = `<img src="${serie.poster}" onerror="this.src='https://via.placeholder.com/180x270/141414/fff?text=Series'"><div class="card-overlay"><div class="card-title">${serie.nombre}</div><div class="card-info"><span>${serie.anio||'N/A'}</span><span>⭐${serie.rating||'0'}</span><span>${(serie.temporadas||[]).length}T</span></div></div>`;
             card.onclick = () => { window.location.href = `ver-series.html?id=${serie.id}`; };
             return card;
         }
 
-        // 🎬 REPRODUCTOR EMBY
+        // 🎬 REPRODUCTOR
         function esYouTube(url, tipo) {
             if (!url) return false;
             const lower = String(url).toLowerCase();
-            const clean = String(url).trim();
-            if (lower.includes('youtube.com') || lower.includes('youtu.be') || lower.includes('youtube-nocookie.com')) return true;
-            if (String(tipo || '').toLowerCase() === 'youtube') return true;
-            if (/^UC[a-zA-Z0-9_-]{22}$/.test(clean)) return true;
-            if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return true;
+            if (lower.includes('youtube.com') || lower.includes('youtu.be')) return true;
+            if (String(tipo||'').toLowerCase() === 'youtube') return true;
             return false;
         }
 
         function construirYouTubeUrl(url) {
-            const clean = String(url || '').trim();
+            const clean = String(url||'').trim();
             if (clean.includes('/embed/')) return clean;
-            const channelMatch = clean.match(/channel=([a-zA-Z0-9_-]+)/);
-            if (channelMatch) return `https://www.youtube.com/embed/live_stream?channel=${channelMatch[1]}`;
             const videoMatch = clean.match(/(?:v=|youtu\.be\/|\/shorts\/|\/live\/)([a-zA-Z0-9_-]{11})/);
             if (videoMatch) return `https://www.youtube.com/embed/${videoMatch[1]}?autoplay=1`;
-            if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return `https://www.youtube.com/embed/${clean}?autoplay=1`;
-            if (/^UC[a-zA-Z0-9_-]{22}$/.test(clean)) return `https://www.youtube.com/embed/live_stream?channel=${clean}`;
             return clean;
         }
 
         function detectarTipoStream(url) {
-            const lower = String(url || '').toLowerCase();
+            const lower = String(url||'').toLowerCase();
             if (lower.includes('.m3u8')) return 'hls';
             if (lower.includes('.mpd') || lower.includes('dash')) return 'dash';
             if (lower.includes('.mp4')) return 'mp4';
-            if (lower.includes('.webm')) return 'webm';
-            if (lower.includes('.ogg') || lower.includes('.ogv')) return 'ogg';
             return 'hls';
         }
 
         function reproducirDirecto(streamUrl) {
             const loading = document.getElementById('embyLoading');
-            const buffer = document.getElementById('bufferIndicator');
-            const esProtegida = streamUrl.includes('akamaized.net') || streamUrl.includes('hdntl=') || streamUrl.includes('token=') || streamUrl.includes('secure.');
-            if (!esProtegida) {
-                const tipo = detectarTipoStream(streamUrl);
-                let mimeType = 'application/x-mpegURL';
-                if (tipo === 'dash') mimeType = 'application/dash+xml';
-                else if (tipo === 'mp4') mimeType = 'video/mp4';
-                else if (tipo === 'webm') mimeType = 'video/webm';
-                player.src({ src: streamUrl, type: mimeType });
-                player.ready(() => player.play().catch(() => showToast('👆 Presiona play')));
-                player.on('loadedmetadata', () => { loading.classList.remove('visible'); });
-                player.on('error', () => { loading.classList.remove('visible'); showToast('❌ Error al cargar'); });
-                player.on('waiting', () => buffer.classList.add('visible'));
-                player.on('playing', () => { buffer.classList.remove('visible'); loading.classList.remove('visible'); });
-                return;
-            }
-            let proxyIndex = 0;
-            function intentarConProxy() {
-                if (proxyIndex >= CORS_PROXIES.length) { loading.classList.remove('visible'); showToast('❌ Stream no disponible'); return; }
-                const proxyUrl = CORS_PROXIES[proxyIndex](streamUrl);
-                const tipo = detectarTipoStream(proxyUrl);
-                let mimeType = 'application/x-mpegURL';
-                if (tipo === 'dash') mimeType = 'application/dash+xml';
-                else if (tipo === 'mp4') mimeType = 'video/mp4';
-                player.src({ src: proxyUrl, type: mimeType });
-                player.ready(() => { player.play().catch(() => showToast('👆 Presiona play')); });
-                player.off('error');
-                player.on('error', () => { proxyIndex++; intentarConProxy(); });
-                player.on('playing', () => { buffer.classList.remove('visible'); loading.classList.remove('visible'); });
-                player.on('waiting', () => buffer.classList.add('visible'));
-                player.on('loadedmetadata', () => { loading.classList.remove('visible'); });
-            }
-            intentarConProxy();
+            const tipo = detectarTipoStream(streamUrl);
+            let mimeType = 'application/x-mpegURL';
+            if (tipo === 'dash') mimeType = 'application/dash+xml';
+            else if (tipo === 'mp4') mimeType = 'video/mp4';
+            player.src({ src: streamUrl, type: mimeType });
+            player.ready(() => player.play().catch(() => showToast('👆 Presiona play')));
+            player.on('loadedmetadata', () => { loading.classList.remove('visible'); });
+            player.on('error', () => { loading.classList.remove('visible'); showToast('❌ Error al cargar'); });
+            player.on('playing', () => loading.classList.remove('visible'));
         }
 
         function initPlayer() {
-            player = videojs('embyVideo', { controls: true, autoplay: true, preload: 'auto', fluid: false, width: '100%', height: '100vh', playbackRates: [0.5, 1, 1.25, 1.5, 2], html5: { vhs: { overrideNative: true, limitRenditionByPlayerDimensions: true, useDevicePixelRatio: true } } });
+            player = videojs('embyVideo', { controls: true, autoplay: true, preload: 'auto', fluid: false, width: '100%', height: '100vh', playbackRates: [0.5, 1, 1.25, 1.5, 2] });
         }
 
         function abrirReproductor(canal) {
             const embyPlayer = document.getElementById('embyPlayer');
             const loading = document.getElementById('embyLoading');
-            const buffer = document.getElementById('bufferIndicator');
             document.getElementById('embyTitle').textContent = canal.nombre;
             document.getElementById('embyBadge').textContent = 'EN VIVO';
-            document.getElementById('embyBadge').className = 'emby-live-badge';
             embyPlayer.classList.add('activo');
             document.body.style.overflow = 'hidden';
             loading.classList.add('visible');
-            buffer.classList.remove('visible');
             showChannelTransition(canal);
             if (!player) initPlayer();
             const url = String(canal.url || '');
             const urlLower = url.toLowerCase();
             const tipoGuardado = String(canal.tipo || '').toLowerCase();
             const esYT = esYouTube(url, tipoGuardado);
-            const esEmbed = tipoGuardado === 'iframe' || urlLower.includes('.php') || urlLower.includes('embed') || urlLower.includes('dailymotion') || urlLower.includes('vimeo') || urlLower.includes('twitch');
+            const esEmbed = tipoGuardado === 'iframe' || urlLower.includes('.php') || urlLower.includes('embed') || urlLower.includes('dailymotion') || urlLower.includes('vimeo') || urlLower.includes('twitch') || urlLower.includes('vidsrc');
             if (esYT) {
                 loading.classList.remove('visible');
                 player.pause();
@@ -535,14 +490,16 @@
                 reproducirDirecto(url);
             }
             const userData = JSON.parse(localStorage.getItem('nubaraPlayUser'));
-            if (db && userData) { db.collection('reproducciones').add({ contenidoId: canal.id, contenidoNombre: canal.nombre, tipo: 'canal', userId: userData.codigo || userData.nombre || 'anonimo', fecha: new Date(), dispositivo: /Mobi|Android/i.test(navigator.userAgent) ? 'Móvil' : 'Escritorio' }).catch(() => {}); }
-            if (canal.id && db) { db.collection("canales").doc(canal.id).update({ visitas: (canal.visitas || 0) + 1 }).catch(() => {}); }
+            if (NubaraCore.db && userData) {
+                NubaraCore.db.collection('reproducciones').add({ contenidoId: canal.id, contenidoNombre: canal.nombre, tipo: 'canal', userId: userData.codigo || userData.nombre || 'anonimo', fecha: new Date() }).catch(() => {});
+            }
+            if (canal.id && NubaraCore.db) { NubaraCore.db.collection("canales").doc(canal.id).update({ visitas: (canal.visitas||0)+1 }).catch(() => {}); }
         }
 
         function abrirReproductorDesdeEvento(eventoId) {
             const evento = eventosHoy.find(e => e.id === eventoId);
             if (!evento) return;
-            abrirReproductor({ id: evento.id, nombre: evento.nombre || 'Evento', url: evento.url || '', tipo: 'iframe', logo: evento.poster || '', categoria: evento.liga || 'Evento', visitas: 0 });
+            abrirReproductor({ id: evento.id, nombre: evento.nombre||'Evento', url: evento.url||'', tipo: 'iframe', logo: evento.poster||'', categoria: evento.liga||'Evento', visitas: 0 });
         }
 
         function showChannelTransition(canal) {
@@ -556,64 +513,53 @@
 
         function cerrarReproductor() {
             const embyPlayer = document.getElementById('embyPlayer');
-            embyPlayer.classList.remove('activo', 'mini-mode', 'theater-mode');
+            embyPlayer.classList.remove('activo');
             document.body.style.overflow = 'auto';
-            stopAmbientMode();
             if (player) player.pause();
             const iframe = document.getElementById('embyIframe');
             if (iframe) iframe.src = '';
             if (document.fullscreenElement) document.exitFullscreen();
-            document.getElementById('theaterIcon').className = 'fas fa-tv';
-            document.getElementById('miniIcon').className = 'fas fa-compress-alt';
-        }
-
-        function toggleTheaterMode() {
-            const p = document.getElementById('embyPlayer');
-            const icon = document.getElementById('theaterIcon');
-            p.classList.toggle('theater-mode');
-            if (p.classList.contains('theater-mode')) { icon.className = 'fas fa-compress'; startAmbientMode(); showToast('🎭 Theater mode activado'); } else { icon.className = 'fas fa-tv'; stopAmbientMode(); showToast('Theater mode desactivado'); }
-        }
-
-        function toggleMiniPlayer() {
-            const p = document.getElementById('embyPlayer');
-            const icon = document.getElementById('miniIcon');
-            p.classList.toggle('mini-mode');
-            if (p.classList.contains('mini-mode')) { icon.className = 'fas fa-expand-alt'; stopAmbientMode(); showToast('📺 Mini player'); } else { icon.className = 'fas fa-compress-alt'; showToast('Mini player desactivado'); }
         }
 
         function toggleShortcuts() { const overlay = document.getElementById('shortcutsOverlay'); overlay.classList.toggle('visible'); if (overlay.classList.contains('visible')) setTimeout(() => overlay.classList.remove('visible'), 5000); }
         function togglePiP() { const video = document.getElementById('embyVideo'); if (document.pictureInPictureElement) document.exitPictureInPicture(); else if (document.pictureInPictureEnabled) video.requestPictureInPicture(); }
-        function startAmbientMode() { const video = document.getElementById('embyVideo'); const bg = document.getElementById('ambientBg'); const canvas = document.getElementById('ambientCanvas'); const ctx = canvas.getContext('2d'); canvas.width = window.innerWidth; canvas.height = window.innerHeight; bg.classList.add('visible'); function draw() { if (video.readyState >= 2 && !video.paused) ctx.drawImage(video, 0, 0, canvas.width, canvas.height); ambientAnimFrame = requestAnimationFrame(draw); } draw(); }
-        function stopAmbientMode() { document.getElementById('ambientBg').classList.remove('visible'); if (ambientAnimFrame) cancelAnimationFrame(ambientAnimFrame); }
         function showToast(msg) { const toast = document.getElementById('toast'); toast.textContent = msg; toast.classList.add('visible'); setTimeout(() => toast.classList.remove('visible'), 2000); }
-        function saltarTiempo(segundos) { if (player) { const t = player.currentTime(); if (!isNaN(t)) player.currentTime(t + segundos); } }
 
         document.addEventListener('keydown', (e) => {
             if (!document.getElementById('embyPlayer').classList.contains('activo')) return;
-            switch(e.key) {
-                case ' ': case 'k': case 'K': e.preventDefault(); if (player) player.paused() ? player.play() : player.pause(); break;
-                case 'ArrowLeft': e.preventDefault(); saltarTiempo(-10); showToast('⏪ -10s'); break;
-                case 'ArrowRight': e.preventDefault(); saltarTiempo(10); showToast('⏩ +10s'); break;
-                case 'ArrowUp': e.preventDefault(); if (player) player.volume(Math.min(1, player.volume() + 0.1)); showToast('🔊 ' + Math.round((player?.volume() || 0) * 100) + '%'); break;
-                case 'ArrowDown': e.preventDefault(); if (player) player.volume(Math.max(0, player.volume() - 0.1)); showToast('🔉 ' + Math.round((player?.volume() || 0) * 100) + '%'); break;
-                case 'f': case 'F': if (player) player.isFullscreen() ? player.exitFullscreen() : player.requestFullscreen(); break;
-                case 'm': case 'M': if (player) { player.muted(!player.muted()); showToast(player.muted() ? '🔇 Mute' : '🔊 Unmute'); } break;
-                case 't': case 'T': toggleTheaterMode(); break;
-                case 'i': case 'I': toggleMiniPlayer(); break;
-                case '?': toggleShortcuts(); break;
-                case 'Escape': const shortcuts = document.getElementById('shortcutsOverlay'); if (shortcuts.classList.contains('visible')) shortcuts.classList.remove('visible'); else if (document.getElementById('embyPlayer').classList.contains('mini-mode')) toggleMiniPlayer(); else if (document.getElementById('embyPlayer').classList.contains('theater-mode')) toggleTheaterMode(); else cerrarReproductor(); break;
-            }
+            if (e.key === 'Escape') cerrarReproductor();
+            if (e.key === 'f' || e.key === 'F') { if (player) player.isFullscreen() ? player.exitFullscreen() : player.requestFullscreen(); }
+            if (e.key === 'm' || e.key === 'M') { if (player) { player.muted(!player.muted()); showToast(player.muted() ? '🔇 Mute' : '🔊 Unmute'); } }
         });
 
-        (function() {
-            let isDragging = false, startX, startY, initialX, initialY;
-            document.addEventListener('mousedown', (e) => {
-                const p = document.getElementById('embyPlayer');
-                if (p.classList.contains('mini-mode') && e.target.closest('#embyPlayer') && !e.target.closest('.top-btn, .emby-back-btn, .video-js')) { isDragging = true; startX = e.clientX; startY = e.clientY; const rect = p.getBoundingClientRect(); initialX = rect.left; initialY = rect.top; p.style.transition = 'none'; e.preventDefault(); }
-            });
-            document.addEventListener('mousemove', (e) => { if (!isDragging) return; const p = document.getElementById('embyPlayer'); p.style.left = (initialX + e.clientX - startX) + 'px'; p.style.top = (initialY + e.clientY - startY) + 'px'; p.style.right = 'auto'; p.style.bottom = 'auto'; });
-            document.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; document.getElementById('embyPlayer').style.transition = ''; } });
-        })();
+        // Búsqueda global
+        async function buscarGlobal(query) {
+            const resultsDiv = document.getElementById('searchResults');
+            if (!query || query.length < 2) { resultsDiv.classList.remove('visible'); return; }
+            const resultados = await NubaraCore.buscarGlobal(query);
+            let html = '';
+            if (resultados.canales.length > 0) {
+                html += '<h4>📺 Canales</h4>';
+                resultados.canales.slice(0, 3).forEach(c => { html += `<div class="search-item" onclick="abrirReproductor(todosLosCanales.find(x=>x.id==='${c.id}'));document.getElementById('searchResults').classList.remove('visible')">${c.nombre} <small style="color:var(--text-muted)">(${c.categoria||''})</small></div>`; });
+            }
+            if (resultados.series.length > 0) {
+                html += '<h4>🎬 Series</h4>';
+                resultados.series.slice(0, 3).forEach(s => { html += `<div class="search-item" onclick="window.location.href='ver-series.html?id=${s.id}'">${s.nombre} <small style="color:var(--text-muted)">(${s.anio||''})</small></div>`; });
+            }
+            if (resultados.peliculas.length > 0) {
+                html += '<h4>🎥 Películas</h4>';
+                resultados.peliculas.slice(0, 3).forEach(p => { html += `<div class="search-item" onclick="window.location.href='genero.html?id=${p.id}'">${p.titulo||p.nombre} <small style="color:var(--text-muted)">(${p.anio||''})</small></div>`; });
+            }
+            if (html === '') html = '<div class="search-empty">Sin resultados</div>';
+            resultsDiv.innerHTML = html;
+            resultsDiv.classList.add('visible');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.global-search') && !e.target.closest('.search-results')) {
+                document.getElementById('searchResults').classList.remove('visible');
+            }
+        });
 
         function reproducirDestacado() { if (todosLosCanales.length > 0) abrirReproductor(todosLosCanales[0]); }
     </script>
