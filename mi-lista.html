@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Lista - NubaraPlay</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --bg-main: #0a0a0f; --bg-card: rgba(26, 26, 35, 0.8); --text: #ffffff; --text-muted: #8a8a9a; --accent: #e50914; --emby-green: #52b54b; --border: rgba(255,255,255,0.08); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-main); color: var(--text); min-height: 100vh; }
+        .navbar { position: fixed; top: 0; width: 100%; padding: 16px 4%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(10,10,15,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+        .logo { font-family: 'Space Grotesk', sans-serif; color: var(--accent); font-size: 24px; font-weight: 800; text-decoration: none; }
+        .nav-links { display: flex; gap: 6px; list-style: none; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 10px; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(229,9,20,0.15); }
+        .user-info { background: linear-gradient(135deg, var(--accent), #ff416c); padding: 6px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+        .logout-btn { background: transparent; border: 1px solid var(--border); color: #fff; padding: 8px 16px; border-radius: 10px; cursor: pointer; }
+        .content { padding: 100px 5% 60px; }
+        .page-title { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 800; margin-bottom: 30px; }
+        .section-title { font-size: 22px; font-weight: 700; margin: 30px 0 20px; display: flex; align-items: center; gap: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+        .card { background: var(--bg-card); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; border: 1px solid var(--border); position: relative; }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 15px 40px rgba(229,9,20,0.3); }
+        .card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; }
+        .card-info { padding: 12px; }
+        .card-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+        .card-meta { font-size: 12px; color: var(--text-muted); }
+        .remove-btn { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.8); border: none; color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; z-index: 10; }
+        .remove-btn:hover { background: var(--accent); }
+        .progress-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: rgba(0,0,0,0.5); }
+        .progress-fill { height: 100%; background: var(--accent); transition: width 0.3s; }
+        .empty-state { text-align: center; padding: 60px; color: var(--text-muted); }
+        .empty-state i { font-size: 64px; opacity: 0.3; margin-bottom: 20px; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 1px solid var(--border); }
+        .tab { padding: 12px 24px; cursor: pointer; font-weight: 600; color: var(--text-muted); border-bottom: 2px solid transparent; transition: all 0.2s; }
+        .tab:hover { color: #fff; }
+        .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div style="display:flex;align-items:center;gap:30px">
+            <a href="index.html" class="logo">NUBARAPLAY</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="ver-canales.html">Canales</a></li>
+                <li><a href="ver-series.html">Series</a></li>
+                <li><a href="genero.html">Películas</a></li>
+                <li><a href="mi-lista.html" class="active">Mi Lista</a></li>
+            </ul>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+            <span class="user-info" id="userInfo">Usuario</span>
+            <button class="logout-btn" onclick="cerrarSesion()">Salir</button>
+        </div>
+    </nav>
+
+    <div class="content">
+        <h1 class="page-title">❤️ Mi Lista</h1>
+
+        <div class="tabs">
+            <div class="tab active" onclick="cambiarTab('milista')">Mi Lista</div>
+            <div class="tab" onclick="cambiarTab('continuar')">Continuar Viendo</div>
+            <div class="tab" onclick="cambiarTab('historial')">Historial</div>
+        </div>
+
+        <div id="tabContent"></div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="nubara-core.js"></script>
+    <script>
+        let currentTab = 'milista';
+        let miListaData = [];
+        let continuarViendoData = [];
+
+        const user = localStorage.getItem('nubaraPlayUser');
+        if (!user) { window.location.href = 'login.html'; }
+        else {
+            const userData = JSON.parse(user);
+            document.getElementById('userInfo').textContent = `${userData.tipo === 'demo' ? 'DEMO' : 'PREMIUM'} - ${userData.nombre || 'Usuario'}`;
+        }
+
+        function cerrarSesion() { localStorage.removeItem('nubaraPlayUser'); window.location.href = 'login.html'; }
+
+        async function cargarDatos() {
+            miListaData = await NubaraCore.obtenerMiLista();
+            continuarViendoData = await NubaraCore.obtenerContinuarViendo();
+            renderizarTab();
+        }
+
+        function cambiarTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            renderizarTab();
+        }
+
+        function renderizarTab() {
+            const container = document.getElementById('tabContent');
+
+            if (currentTab === 'milista') {
+                if (miListaData.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><i class="fas fa-heart"></i><p>Tu lista está vacía. Agrega contenido desde el botón ❤️</p></div>';
+                    return;
+                }
+                container.innerHTML = '<div class="grid">' + miListaData.map(item => `
+                    <div class="card" onclick="irAContenido('${item.contenidoId}', '${item.tipo}')">
+                        <button class="remove-btn" onclick="event.stopPropagation();quitarDeLista('${item.id}', '${item.tipo}', '${item.nombre}')"><i class="fas fa-times"></i></button>
+                        <img src="${item.poster || 'https://via.placeholder.com/180x270/141414/888?text=?'}">
+                        <div class="card-info">
+                            <div class="card-title">${item.nombre}</div>
+                            <div class="card-meta"><i class="fas fa-${item.tipo === 'pelicula' ? 'film' : item.tipo === 'serie' ? 'tv' : 'broadcast-tower'}"></i> ${item.tipo}</div>
+                        </div>
+                    </div>
+                `).join('') + '</div>';
+            } else if (currentTab === 'continuar') {
+                if (continuarViendoData.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><i class="fas fa-play-circle"></i><p>No hay contenido en progreso</p></div>';
+                    return;
+                }
+                container.innerHTML = '<div class="grid">' + continuarViendoData.map(item => `
+                    <div class="card" onclick="irAContenido('${item.contenidoId}', '${item.tipo}')">
+                        <div style="position:absolute;top:8px;left:8px;background:var(--accent);color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;z-index:5">
+                            <i class="fas fa-play-circle"></i> ${item.porcentaje}%
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" style="width:${item.porcentaje}%"></div></div>
+                        <img src="${item.poster || 'https://via.placeholder.com/180x270/141414/888?text=?'}">
+                        <div class="card-info">
+                            <div class="card-title">${item.nombre}</div>
+                            <div class="card-meta"><i class="fas fa-clock"></i> ${Math.floor(item.timestamp / 60)}min vistos</div>
+                        </div>
+                    </div>
+                `).join('') + '</div>';
+            } else if (currentTab === 'historial') {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-history"></i><p>Historial próximamente</p></div>';
+            }
+        }
+
+        async function quitarDeLista(id, tipo, nombre) {
+            await NubaraCore.toggleMiLista(id, tipo, nombre);
+            miListaData = miListaData.filter(item => item.id !== id);
+            renderizarTab();
+        }
+
+        function irAContenido(id, tipo) {
+            if (tipo === 'serie') window.location.href = `ver-series.html?id=${id}`;
+            else if (tipo === 'pelicula') window.location.href = `genero.html?id=${id}`;
+            else if (tipo === 'canal') window.location.href = `ver-canales.html`;
+        }
+
+        cargarDatos();
+    </script>
+</body>
+</html>
