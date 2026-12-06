@@ -9,15 +9,14 @@
     <style>
         :root {
             --bg-main: #0a0a0f;
-            --bg-card: rgba(26, 26, 35, 0.6);
-            --bg-card-hover: rgba(37, 37, 50, 0.8);
+            --bg-card: rgba(26, 26, 35, 0.8);
+            --bg-card-hover: rgba(37, 37, 50, 0.9);
             --text: #ffffff;
             --text-muted: #8a8a9a;
             --accent: #e50914;
             --accent-glow: rgba(229, 9, 20, 0.5);
-            --green: #52b54b;
+            --emby-green: #52b54b;
             --border: rgba(255,255,255,0.08);
-            --glass: rgba(20, 20, 30, 0.6);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -28,7 +27,6 @@
             color: var(--text);
             min-height: 100vh;
             overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
         }
 
         .bg-animation { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -71,7 +69,7 @@
             display: flex; justify-content: space-between; align-items: center;
             z-index: 1000;
             background: rgba(10,10,15,0.75);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
             transition: all 0.3s;
         }
@@ -107,19 +105,32 @@
         }
         .logout-btn:hover { background: rgba(229,9,20,0.15); border-color: var(--accent); }
 
+        /* 🎠 HERO CARRUSEL */
         .hero {
             position: relative; height: 75vh; min-height: 480px;
-            display: flex; align-items: center; padding: 0 5%;
             overflow: hidden;
         }
-        .hero-bg {
-            position: absolute; inset: 0; z-index: 0;
-            background: linear-gradient(to top, var(--bg-main) 0%, transparent 50%),
-                        linear-gradient(to right, rgba(10,10,15,0.95) 0%, rgba(10,10,15,0.4) 50%, transparent 100%),
-                        url('https://image.tmdb.org/t/p/original/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg');
-            background-size: cover; background-position: center;
+        .hero-slide {
+            position: absolute; inset: 0;
+            opacity: 0; transition: opacity 1s ease-in-out;
         }
-        .hero-content { position: relative; z-index: 2; max-width: 620px; margin-top: 60px; }
+        .hero-slide.active { opacity: 1; }
+        .hero-slide-bg {
+            position: absolute; inset: 0;
+            background-size: cover; background-position: center;
+            filter: blur(2px) brightness(0.4);
+            transform: scale(1.1);
+        }
+        .hero-slide-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, var(--bg-main) 0%, rgba(10,10,15,0.7) 50%, rgba(10,10,15,0.3) 100%);
+        }
+        .hero-slide-content {
+            position: relative; z-index: 2;
+            height: 100%; display: flex; align-items: flex-end;
+            padding: 0 5% 60px;
+        }
+        .hero-slide-info { max-width: 620px; }
         .hero-badge {
             display: inline-flex; align-items: center; gap: 8px;
             background: rgba(255,255,255,0.1);
@@ -129,18 +140,29 @@
             letter-spacing: 1.5px; margin-bottom: 20px;
             backdrop-filter: blur(10px);
         }
+        .hero-badge.live { background: rgba(229,9,20,0.2); border-color: var(--accent); color: #ff6b7a; }
         .hero-title {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 56px; font-weight: 800; line-height: 1.1;
-            margin-bottom: 20px; letter-spacing: -1px;
+            font-size: 52px; font-weight: 800; line-height: 1.1;
+            margin-bottom: 16px; letter-spacing: -1px;
             text-shadow: 0 4px 30px rgba(0,0,0,0.8);
         }
         .hero-title span {
             background: linear-gradient(135deg, #fff, #e50914);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
+        .hero-meta {
+            display: flex; gap: 15px; align-items: center;
+            margin-bottom: 16px; flex-wrap: wrap;
+        }
+        .hero-meta-item {
+            font-size: 14px; font-weight: 600;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .hero-meta-item.time { color: var(--emby-green); }
+        .hero-meta-item.channel { color: #ffd700; }
         .hero-description {
-            font-size: 17px; line-height: 1.6; margin-bottom: 30px;
+            font-size: 16px; line-height: 1.6; margin-bottom: 25px;
             color: rgba(255,255,255,0.85);
             text-shadow: 0 2px 10px rgba(0,0,0,0.8);
         }
@@ -164,7 +186,56 @@
         }
         .btn-info:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); }
 
-        .content-section { padding: 20px 5% 60px; position: relative; z-index: 10; margin-top: -80px; }
+        /* Carrusel controls */
+        .hero-dots {
+            position: absolute; bottom: 20px; left: 50%;
+            transform: translateX(-50%);
+            display: flex; gap: 8px; z-index: 10;
+        }
+        .hero-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            border: none; cursor: pointer;
+            transition: all 0.3s;
+        }
+        .hero-dot.active {
+            background: var(--accent);
+            width: 30px; border-radius: 5px;
+        }
+        .hero-arrows {
+            position: absolute; top: 50%; width: 100%;
+            display: flex; justify-content: space-between;
+            padding: 0 20px; z-index: 10;
+            transform: translateY(-50%);
+        }
+        .hero-arrow {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff; width: 45px; height: 45px;
+            border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; transition: all 0.2s;
+        }
+        .hero-arrow:hover { background: var(--accent); border-color: var(--accent); }
+
+        /* Hero fallback cuando no hay eventos */
+        .hero-fallback {
+            position: relative; height: 75vh; min-height: 480px;
+            display: flex; align-items: center; padding: 0 5%;
+            overflow: hidden;
+        }
+        .hero-fallback-bg {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, var(--bg-main) 0%, transparent 50%),
+                        linear-gradient(to right, rgba(10,10,15,0.95) 0%, rgba(10,10,15,0.4) 50%, transparent 100%),
+                        url('https://image.tmdb.org/t/p/original/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg');
+            background-size: cover; background-position: center;
+        }
+        .hero-fallback-content { position: relative; z-index: 2; max-width: 620px; margin-top: 60px; }
+
+        /* 📺 CONTENIDO */
+        .content-section { padding: 20px 5% 60px; position: relative; z-index: 10; }
         .row { margin-bottom: 45px; }
         .row-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
         .row-title {
@@ -208,10 +279,11 @@
         }
         .card:hover .card-overlay { opacity: 1; }
         .card-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-        .card-info { font-size: 11px; color: var(--green); display: flex; gap: 10px; align-items: center; }
+        .card-info { font-size: 11px; color: var(--emby-green); display: flex; gap: 10px; align-items: center; }
 
         .movie-card { width: 180px; height: 270px; }
 
+        /* 🎭 MODAL */
         #canalModal {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.95); z-index: 9999;
@@ -258,8 +330,11 @@
         .modal-video { position: relative; width: 100%; padding-bottom: 56.25%; background: #000; }
         .modal-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
 
+        /* Sección oculta */
+        .section-hidden { display: none !important; }
+
         @media (max-width: 768px) {
-            .hero { height: 60vh; min-height: 380px; }
+            .hero, .hero-fallback { height: 60vh; min-height: 380px; }
             .hero-title { font-size: 32px; }
             .hero-description { font-size: 15px; }
             .card { width: 160px; height: 90px; }
@@ -295,20 +370,20 @@
         </div>
     </nav>
 
-    <div class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-content">
-            <div class="hero-badge"><i class="fas fa-bolt"></i> Streaming Premium</div>
-            <h1 class="hero-title">Bienvenido a <span>NubaraPlay</span></h1>
-            <p class="hero-description">Disfruta de los mejores canales de TV en vivo, series y películas en la mejor calidad. Tu entretenimiento sin límites.</p>
-            <div class="hero-buttons">
-                <button class="btn-play" onclick="reproducirDestacado()"><i class="fas fa-play"></i> Reproducir</button>
-                <button class="btn-info" onclick="window.location.href='ver-canales.html'"><i class="fas fa-tv"></i> Ver Canales</button>
-            </div>
-        </div>
-    </div>
+    <!-- 🎠 HERO CARRUSEL (Eventos del día) -->
+    <div id="heroCarousel"></div>
 
+    <!-- 📺 CONTENIDO -->
     <div class="content-section">
+        <!-- ✅ SECCIÓN EVENTOS DEL DÍA (se oculta si no hay eventos) -->
+        <div class="row" id="eventosDelDiaRow" style="display:none">
+            <div class="row-header">
+                <h2 class="row-title">📅 Eventos del Día</h2>
+                <a class="ver-mas" href="agenda.html">Ver todo <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="row-slider" id="rowEventos"></div>
+        </div>
+
         <div class="row">
             <div class="row-header">
                 <h2 class="row-title">⚽ Deportes en Vivo</h2>
@@ -346,10 +421,11 @@
         </div>
     </div>
 
+    <!-- 🎭 MODAL -->
     <div id="canalModal" onclick="cerrarModalCanal(event)">
         <div class="modal-box" onclick="event.stopPropagation()">
             <div class="modal-top">
-                <h3 id="modalCanalTitulo">Canal en Vivo</h3>
+                <h3 id="modalCanalTitulo">Evento en Vivo</h3>
                 <div class="modal-actions">
                     <button class="btn-volver" onclick="irACanales()"><i class="fas fa-arrow-left"></i> Ver Canales</button>
                     <button class="modal-close" onclick="cerrarModalCanal()"><i class="fas fa-times"></i></button>
@@ -378,6 +454,9 @@
         let todosLosCanales = [];
         let todasLasPeliculas = [];
         let todasLasSeries = [];
+        let eventosHoy = [];
+        let currentSlide = 0;
+        let slideInterval = null;
 
         window.addEventListener('DOMContentLoaded', () => {
             const admin = localStorage.getItem('nubaraPlayAdmin');
@@ -413,24 +492,172 @@
         }
 
         function cargarTodo() {
+            // Cargar canales
             db.collection("canales").onSnapshot(s => {
                 todosLosCanales = [];
                 s.forEach(d => todosLosCanales.push({ id: d.id, ...d.data() }));
                 renderizar();
             });
+            // Cargar películas
             db.collection("peliculas").onSnapshot(s => {
                 todasLasPeliculas = [];
                 s.forEach(d => todasLasPeliculas.push({ id: d.id, ...d.data() }));
                 renderizar();
             });
+            // Cargar series
             db.collection("series").onSnapshot(s => {
                 todasLasSeries = [];
                 s.forEach(d => todasLasSeries.push({ id: d.id, ...d.data() }));
                 renderizar();
             });
+            // ✅ Cargar eventos de HOY
+            db.collection("agenda").onSnapshot(s => {
+                eventosHoy = [];
+                s.forEach(d => {
+                    const data = d.data();
+                    if (data.dia === 'HOY') {
+                        eventosHoy.push({ id: d.id, ...data });
+                    }
+                });
+                // Ordenar por hora
+                eventosHoy.sort((a, b) => (a.horaInicio || '').localeCompare(b.horaInicio || ''));
+                renderizarHero();
+                renderizar();
+            });
+        }
+
+        // 🎠 RENDERIZAR HERO CARRUSEL
+        function renderizarHero() {
+            const container = document.getElementById('heroCarousel');
+
+            if (eventosHoy.length === 0) {
+                // Sin eventos → hero fallback
+                container.innerHTML = `
+                    <div class="hero-fallback">
+                        <div class="hero-fallback-bg"></div>
+                        <div class="hero-fallback-content">
+                            <div class="hero-badge"><i class="fas fa-bolt"></i> Streaming Premium</div>
+                            <h1 class="hero-title">Bienvenido a <span>NubaraPlay</span></h1>
+                            <p class="hero-description">Disfruta de los mejores canales de TV en vivo, series y películas en la mejor calidad. Tu entretenimiento sin límites.</p>
+                            <div class="hero-buttons">
+                                <button class="btn-play" onclick="window.location.href='ver-canales.html'"><i class="fas fa-play"></i> Reproducir</button>
+                                <button class="btn-info" onclick="window.location.href='ver-canales.html'"><i class="fas fa-tv"></i> Ver Canales</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // Con eventos → carrusel
+            const slidesHTML = eventosHoy.map((evento, index) => {
+                const bgImage = evento.poster || 'https://via.placeholder.com/1920x1080/1a1a1a/888?text=Evento';
+                const esEnVivo = esEventoEnVivo(evento);
+                const badgeClass = esEnVivo ? 'live' : '';
+                const badgeText = esEnVivo ? '🔴 EN VIVO AHORA' : `📅 ${evento.dia} • ${evento.horaInicio || ''}`;
+
+                return `
+                    <div class="hero-slide ${index === 0 ? 'active' : ''}" data-index="${index}">
+                        <div class="hero-slide-bg" style="background-image: url('${bgImage}')"></div>
+                        <div class="hero-slide-overlay"></div>
+                        <div class="hero-slide-content">
+                            <div class="hero-slide-info">
+                                <div class="hero-badge ${badgeClass}"><i class="fas fa-${esEnVivo ? 'broadcast-tower' : 'calendar'}"></i> ${badgeText}</div>
+                                <h1 class="hero-title">${evento.nombre || 'Evento'}</h1>
+                                <div class="hero-meta">
+                                    ${evento.horaInicio ? `<span class="hero-meta-item time"><i class="fas fa-clock"></i> ${evento.horaInicio}${evento.horaFin ? ' - ' + evento.horaFin : ''}</span>` : ''}
+                                    ${evento.canal ? `<span class="hero-meta-item channel"><i class="fas fa-tv"></i> ${evento.canal}</span>` : ''}
+                                    ${evento.liga ? `<span class="hero-meta-item"><i class="fas fa-trophy"></i> ${evento.liga}</span>` : ''}
+                                </div>
+                                <div class="hero-buttons">
+                                    ${evento.url ? `<button class="btn-play" onclick="abrirModalEvento('${evento.id}')"><i class="fas fa-play"></i> Ver Ahora</button>` : ''}
+                                    <button class="btn-info" onclick="window.location.href='ver-canales.html'"><i class="fas fa-tv"></i> Ver Canales</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const dotsHTML = eventosHoy.map((_, i) => 
+                `<button class="hero-dot ${i === 0 ? 'active' : ''}" onclick="irASlide(${i})"></button>`
+            ).join('');
+
+            container.innerHTML = `
+                <div class="hero">
+                    ${slidesHTML}
+                    <div class="hero-dots">${dotsHTML}</div>
+                    ${eventosHoy.length > 1 ? `
+                    <div class="hero-arrows">
+                        <button class="hero-arrow" onclick="slideAnterior()"><i class="fas fa-chevron-left"></i></button>
+                        <button class="hero-arrow" onclick="slideSiguiente()"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+
+            // Auto-play carrusel
+            if (slideInterval) clearInterval(slideInterval);
+            if (eventosHoy.length > 1) {
+                slideInterval = setInterval(() => slideSiguiente(), 6000);
+            }
+        }
+
+        function irASlide(index) {
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.hero-dot');
+            if (slides.length === 0) return;
+
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+
+            // Reiniciar timer
+            if (slideInterval) clearInterval(slideInterval);
+            if (eventosHoy.length > 1) {
+                slideInterval = setInterval(() => slideSiguiente(), 6000);
+            }
+        }
+
+        function slideSiguiente() {
+            const next = (currentSlide + 1) % eventosHoy.length;
+            irASlide(next);
+        }
+
+        function slideAnterior() {
+            const prev = (currentSlide - 1 + eventosHoy.length) % eventosHoy.length;
+            irASlide(prev);
+        }
+
+        function esEventoEnVivo(evento) {
+            if (evento.dia !== 'HOY' || !evento.horaInicio) return false;
+            const ahora = new Date();
+            const [h, m] = evento.horaInicio.split(':').map(Number);
+            const inicio = new Date(); inicio.setHours(h, m, 0, 0);
+            const fin = evento.horaFin ? new Date() : null;
+            if (fin) { const [hf, mf] = evento.horaFin.split(':').map(Number); fin.setHours(hf, mf, 0, 0); }
+            if (ahora >= inicio && (!fin || ahora <= fin)) return true;
+            return false;
         }
 
         function renderizar() {
+            // ✅ Eventos del día (sección abajo)
+            const eventosRow = document.getElementById('eventosDelDiaRow');
+            const eventosContainer = document.getElementById('rowEventos');
+            if (eventosHoy.length > 0) {
+                eventosRow.style.display = 'block';
+                eventosContainer.innerHTML = '';
+                eventosHoy.forEach(evento => {
+                    const card = crearCardEvento(evento);
+                    if (card) eventosContainer.appendChild(card);
+                });
+            } else {
+                eventosRow.style.display = 'none';
+            }
+
+            // Canales por categoría
             ['Deportes', 'Noticias', 'Entretenimiento'].forEach(cat => {
                 const c = document.getElementById(`row${cat}`);
                 if (c) {
@@ -438,16 +665,47 @@
                     todosLosCanales.filter(x => x.categoria === cat).forEach(x => c.appendChild(crearCardCanal(x)));
                 }
             });
+            // Películas
             const cp = document.getElementById('rowPeliculas');
             if (cp) {
                 cp.innerHTML = '';
                 todasLasPeliculas.slice(0, 10).forEach(x => cp.appendChild(crearCardPelicula(x)));
             }
+            // Series
             const cs = document.getElementById('rowSeries');
             if (cs) {
                 cs.innerHTML = '';
                 todasLasSeries.slice(0, 10).forEach(x => cs.appendChild(crearCardSerie(x)));
             }
+        }
+
+        function crearCardEvento(evento) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            const esEnVivo = esEventoEnVivo(evento);
+            const liveBadge = esEnVivo ? '<div style="position:absolute;top:8px;left:8px;background:var(--accent);color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;z-index:5"><i class="fas fa-circle" style="font-size:6px"></i> EN VIVO</div>' : '';
+            const horaBadge = `<div style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.85);color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;z-index:5"><i class="fas fa-clock"></i> ${evento.horaInicio || ''}</div>`;
+            
+            card.innerHTML = `
+                ${liveBadge}
+                ${horaBadge}
+                <img src="${evento.poster || 'https://via.placeholder.com/240x135/141414/fff?text=Evento'}" onerror="this.src='https://via.placeholder.com/240x135/141414/fff?text=Evento'">
+                <div class="card-overlay">
+                    <div class="card-title">${evento.nombre || 'Evento'}</div>
+                    <div class="card-info">
+                        <span><i class="fas fa-tv"></i> ${evento.canal || 'Sin canal'}</span>
+                    </div>
+                </div>
+            `;
+            card.onclick = () => {
+                if (evento.url) {
+                    abrirModalEvento(evento.id);
+                } else {
+                    // Sin URL, ir a ver canales
+                    window.location.href = 'ver-canales.html';
+                }
+            };
+            return card;
         }
 
         function crearCardCanal(canal) {
@@ -500,6 +758,15 @@
             db.collection("canales").doc(canal.id).update({ visitas: (canal.visitas || 0) + 1 }).catch(() => {});
         }
 
+        function abrirModalEvento(eventoId) {
+            const evento = eventosHoy.find(e => e.id === eventoId);
+            if (!evento) return;
+            document.getElementById('modalCanalTitulo').textContent = evento.nombre || 'Evento';
+            document.getElementById('modalCanalIframe').src = evento.url || '';
+            document.getElementById('canalModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
         function cerrarModalCanal(e) {
             if (e && e.target !== e.currentTarget && e.type === 'click') return;
             document.getElementById('canalModal').classList.remove('active');
@@ -510,10 +777,6 @@
         function irACanales() {
             cerrarModalCanal();
             window.location.href = 'ver-canales.html';
-        }
-
-        function reproducirDestacado() {
-            if (todosLosCanales.length > 0) abrirModalCanal(todosLosCanales[0]);
         }
     </script>
 </body>
