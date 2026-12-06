@@ -13,7 +13,6 @@
         :root {
             --bg-main: #0a0a0f;
             --bg-card: rgba(26, 26, 35, 0.8);
-            --bg-card-hover: rgba(37, 37, 50, 0.9);
             --text: #ffffff;
             --text-muted: #8a8a9a;
             --accent: #e50914;
@@ -21,498 +20,130 @@
             --emby-green: #52b54b;
             --border: rgba(255,255,255,0.08);
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-main);
-            color: var(--text);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
+        body { font-family: 'Inter', sans-serif; background: var(--bg-main); color: var(--text); min-height: 100vh; overflow-x: hidden; }
         .bg-animation { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-        .bg-animation::before {
-            content: ''; position: absolute; inset: -50%;
-            background:
-                radial-gradient(circle at 20% 30%, rgba(229, 9, 20, 0.12) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
-            animation: rotateBg 25s linear infinite;
-        }
-        .grid-overlay {
-            position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            background-image:
-                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
-            background-size: 50px 50px;
-        }
+        .bg-animation::before { content: ''; position: absolute; inset: -50%; background: radial-gradient(circle at 20% 30%, rgba(229, 9, 20, 0.12) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(102, 126, 234, 0.1) 0%, transparent 50%); animation: rotateBg 25s linear infinite; }
+        .grid-overlay { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px); background-size: 50px 50px; }
         @keyframes rotateBg { to { transform: rotate(360deg); } }
-
-        #loadingScreen {
-            position: fixed; inset: 0; z-index: 9999;
-            background: var(--bg-main);
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center; gap: 24px;
-        }
-        #loadingScreen .logo-anim {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 44px; font-weight: 800;
-            background: linear-gradient(135deg, #fff, #e50914);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            animation: pulse 2s infinite;
-        }
+        #loadingScreen { position: fixed; inset: 0; z-index: 9999; background: var(--bg-main); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+        #loadingScreen .logo-anim { font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 800; background: linear-gradient(135deg, #fff, #e50914); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: pulse 2s infinite; }
         .spinner { width: 36px; height: 36px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
-
-        .navbar {
-            position: fixed; top: 0; width: 100%;
-            padding: 16px 4%;
-            display: flex; justify-content: space-between; align-items: center;
-            z-index: 1000;
-            background: rgba(10,10,15,0.75);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border);
-            transition: all 0.3s;
-        }
+        .navbar { position: fixed; top: 0; width: 100%; padding: 16px 4%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(10,10,15,0.75); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); transition: all 0.3s; }
         .navbar.scrolled { background: rgba(10,10,15,0.98); padding: 12px 4%; }
         .navbar-left { display: flex; align-items: center; gap: 30px; }
-        .logo {
-            font-family: 'Space Grotesk', sans-serif;
-            color: var(--accent); font-size: 24px; font-weight: 800;
-            text-decoration: none; letter-spacing: -0.5px;
-            display: flex; align-items: center; gap: 10px;
-        }
-        .logo i { font-size: 20px; }
+        .logo { font-family: 'Space Grotesk', sans-serif; color: var(--accent); font-size: 24px; font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 10px; }
         .nav-links { display: flex; gap: 6px; list-style: none; }
-        .nav-links a {
-            color: var(--text-muted); text-decoration: none;
-            font-size: 14px; font-weight: 500;
-            padding: 8px 16px; border-radius: 10px; transition: all 0.2s;
-        }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 10px; transition: all 0.2s; }
         .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.05); }
         .nav-links a.active { color: #fff; background: rgba(229,9,20,0.15); }
         .navbar-right { display: flex; align-items: center; gap: 14px; }
-        .user-info {
-            background: linear-gradient(135deg, var(--accent), #ff416c);
-            padding: 6px 14px; border-radius: 10px;
-            font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
-            box-shadow: 0 4px 15px var(--accent-glow);
-        }
-        .logout-btn {
-            background: transparent; border: 1px solid var(--border);
-            color: #fff; padding: 8px 16px; border-radius: 10px;
-            cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.2s;
-            display: flex; align-items: center; gap: 8px;
-        }
+        .user-info { background: linear-gradient(135deg, var(--accent), #ff416c); padding: 6px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+        .logout-btn { background: transparent; border: 1px solid var(--border); color: #fff; padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
         .logout-btn:hover { background: rgba(229,9,20,0.15); border-color: var(--accent); }
-
-        /* 🎠 HERO CARRUSEL */
-        .hero {
-            position: relative; height: 75vh; min-height: 480px;
-            overflow: hidden;
-        }
-        .hero-slide {
-            position: absolute; inset: 0;
-            opacity: 0; transition: opacity 1s ease-in-out;
-        }
+        .hero { position: relative; height: 75vh; min-height: 480px; overflow: hidden; }
+        .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease-in-out; }
         .hero-slide.active { opacity: 1; }
-        .hero-slide-bg {
-            position: absolute; inset: 0;
-            background-size: cover; background-position: center;
-            filter: blur(2px) brightness(0.4);
-            transform: scale(1.1);
-        }
-        .hero-slide-overlay {
-            position: absolute; inset: 0;
-            background: linear-gradient(to top, var(--bg-main) 0%, rgba(10,10,15,0.7) 50%, rgba(10,10,15,0.3) 100%);
-        }
-        .hero-slide-content {
-            position: relative; z-index: 2;
-            height: 100%; display: flex; align-items: flex-end;
-            padding: 0 5% 80px;
-        }
+        .hero-slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(2px) brightness(0.4); transform: scale(1.1); }
+        .hero-slide-overlay { position: absolute; inset: 0; background: linear-gradient(to top, var(--bg-main) 0%, rgba(10,10,15,0.7) 50%, rgba(10,10,15,0.3) 100%); }
+        .hero-slide-content { position: relative; z-index: 2; height: 100%; display: flex; align-items: flex-end; padding: 0 5% 80px; }
         .hero-slide-info { max-width: 620px; }
-        .hero-badge {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            padding: 6px 16px; border-radius: 30px;
-            font-size: 11px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 1.5px; margin-bottom: 20px;
-            backdrop-filter: blur(10px);
-        }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 6px 16px; border-radius: 30px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 20px; backdrop-filter: blur(10px); }
         .hero-badge.live { background: rgba(229,9,20,0.2); border-color: var(--accent); color: #ff6b7a; }
-        .hero-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 52px; font-weight: 800; line-height: 1.1;
-            margin-bottom: 16px; letter-spacing: -1px;
-            text-shadow: 0 4px 30px rgba(0,0,0,0.8);
-        }
-        .hero-title span {
-            background: linear-gradient(135deg, #fff, #e50914);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .hero-meta {
-            display: flex; gap: 15px; align-items: center;
-            margin-bottom: 16px; flex-wrap: wrap;
-        }
-        .hero-meta-item {
-            font-size: 14px; font-weight: 600;
-            display: flex; align-items: center; gap: 6px;
-        }
+        .hero-title { font-family: 'Space Grotesk', sans-serif; font-size: 52px; font-weight: 800; line-height: 1.1; margin-bottom: 16px; text-shadow: 0 4px 30px rgba(0,0,0,0.8); }
+        .hero-title span { background: linear-gradient(135deg, #fff, #e50914); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-meta { display: flex; gap: 15px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+        .hero-meta-item { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
         .hero-meta-item.time { color: var(--emby-green); }
         .hero-meta-item.channel { color: #ffd700; }
-        .hero-description {
-            font-size: 16px; line-height: 1.6; margin-bottom: 25px;
-            color: rgba(255,255,255,0.85);
-            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
-        }
+        .hero-description { font-size: 16px; line-height: 1.6; margin-bottom: 25px; color: rgba(255,255,255,0.85); text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
         .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
-        .btn-play, .btn-info {
-            padding: 14px 30px; border: none; border-radius: 12px;
-            font-size: 15px; font-weight: 700; cursor: pointer;
-            display: flex; align-items: center; gap: 10px;
-            transition: all 0.3s; font-family: 'Inter', sans-serif;
-        }
-        .btn-play {
-            background: linear-gradient(135deg, var(--accent), #ff416c);
-            color: #fff;
-            box-shadow: 0 10px 30px var(--accent-glow);
-        }
+        .btn-play, .btn-info { padding: 14px 30px; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.3s; font-family: 'Inter', sans-serif; }
+        .btn-play { background: linear-gradient(135deg, var(--accent), #ff416c); color: #fff; box-shadow: 0 10px 30px var(--accent-glow); }
         .btn-play:hover { transform: translateY(-3px); box-shadow: 0 15px 40px var(--accent-glow); }
-        .btn-info {
-            background: rgba(255,255,255,0.1);
-            color: #fff; border: 1px solid rgba(255,255,255,0.2);
-            backdrop-filter: blur(10px);
-        }
+        .btn-info { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); }
         .btn-info:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); }
-
-        .hero-dots {
-            position: absolute; bottom: 20px; left: 50%;
-            transform: translateX(-50%);
-            display: flex; gap: 8px; z-index: 10;
-        }
-        .hero-dot {
-            width: 10px; height: 10px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.3);
-            border: none; cursor: pointer;
-            transition: all 0.3s;
-        }
-        .hero-dot.active {
-            background: var(--accent);
-            width: 30px; border-radius: 5px;
-        }
-        .hero-arrows {
-            position: absolute; top: 50%; width: 100%;
-            display: flex; justify-content: space-between;
-            padding: 0 20px; z-index: 10;
-            transform: translateY(-50%);
-            pointer-events: none;
-        }
-        .hero-arrow {
-            background: rgba(0,0,0,0.5);
-            border: 1px solid rgba(255,255,255,0.2);
-            color: #fff; width: 45px; height: 45px;
-            border-radius: 50%; cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 18px; transition: all 0.2s;
-            pointer-events: auto;
-        }
+        .hero-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+        .hero-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.3); border: none; cursor: pointer; transition: all 0.3s; }
+        .hero-dot.active { background: var(--accent); width: 30px; border-radius: 5px; }
+        .hero-arrows { position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between; padding: 0 20px; z-index: 10; transform: translateY(-50%); pointer-events: none; }
+        .hero-arrow { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all 0.2s; pointer-events: auto; }
         .hero-arrow:hover { background: var(--accent); border-color: var(--accent); }
-
-        /* Hero fallback */
-        .hero-fallback {
-            position: relative; height: 75vh; min-height: 480px;
-            display: flex; align-items: center; padding: 0 5%;
-            overflow: hidden;
-        }
-        .hero-fallback-bg {
-            position: absolute; inset: 0;
-            background: linear-gradient(to top, var(--bg-main) 0%, transparent 50%),
-                        linear-gradient(to right, rgba(10,10,15,0.95) 0%, rgba(10,10,15,0.4) 50%, transparent 100%),
-                        url('https://image.tmdb.org/t/p/original/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg');
-            background-size: cover; background-position: center;
-        }
+        .hero-fallback { position: relative; height: 75vh; min-height: 480px; display: flex; align-items: center; padding: 0 5%; overflow: hidden; }
+        .hero-fallback-bg { position: absolute; inset: 0; background: linear-gradient(to top, var(--bg-main) 0%, transparent 50%), linear-gradient(to right, rgba(10,10,15,0.95) 0%, rgba(10,10,15,0.4) 50%, transparent 100%), url('https://image.tmdb.org/t/p/original/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg'); background-size: cover; background-position: center; }
         .hero-fallback-content { position: relative; z-index: 2; max-width: 620px; margin-top: 60px; }
-
-        /* 📺 CONTENIDO */
         .content-section { padding: 20px 5% 60px; position: relative; z-index: 10; }
         .row { margin-bottom: 45px; }
         .row-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-        .row-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 22px; font-weight: 700; color: #fff;
-            display: flex; align-items: center; gap: 10px;
-        }
-        .ver-mas {
-            color: #54b9c5; font-size: 13px; font-weight: 600;
-            text-decoration: none; transition: all 0.2s;
-        }
+        .row-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 10px; }
+        .ver-mas { color: #54b9c5; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
         .ver-mas:hover { color: #7dd3de; transform: translateX(4px); }
-        .row-slider {
-            display: flex; gap: 14px;
-            overflow-x: auto; overflow-y: hidden;
-            padding: 20px 0; scroll-behavior: smooth;
-            scrollbar-width: none;
-        }
+        .row-slider { display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden; padding: 20px 0; scroll-behavior: smooth; scrollbar-width: none; }
         .row-slider::-webkit-scrollbar { display: none; }
-
-        .card {
-            flex: 0 0 auto; width: 240px; height: 135px;
-            border-radius: 12px; overflow: hidden;
-            cursor: pointer; transition: all 0.3s;
-            position: relative; background: var(--bg-card);
-            border: 1px solid var(--border);
-            backdrop-filter: blur(10px);
-        }
-        .card:hover {
-            transform: scale(1.08) translateY(-5px);
-            z-index: 100;
-            border-color: var(--accent);
-            box-shadow: 0 15px 40px rgba(229,9,20,0.3);
-        }
+        .card { flex: 0 0 auto; width: 240px; height: 135px; border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s; position: relative; background: var(--bg-card); border: 1px solid var(--border); }
+        .card:hover { transform: scale(1.08) translateY(-5px); z-index: 100; border-color: var(--accent); box-shadow: 0 15px 40px rgba(229,9,20,0.3); }
         .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
         .card:hover img { transform: scale(1.05); }
-        .card-overlay {
-            position: absolute; bottom: 0; left: 0; right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 60%, transparent 100%);
-            padding: 12px; opacity: 0; transition: opacity 0.3s;
-        }
+        .card-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 60%, transparent 100%); padding: 12px; opacity: 0; transition: opacity 0.3s; }
         .card:hover .card-overlay { opacity: 1; }
         .card-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
         .card-info { font-size: 11px; color: var(--emby-green); display: flex; gap: 10px; align-items: center; }
-
         .movie-card { width: 180px; height: 270px; }
-
-        /* ============================================
-           🎬 REPRODUCTOR EMBY (idéntico a ver-canales.html)
-           ============================================ */
-        #embyPlayer {
-            position: fixed; inset: 0;
-            background: #000; z-index: 10000;
-            display: none;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+        #embyPlayer { position: fixed; inset: 0; background: #000; z-index: 10000; display: none; }
         #embyPlayer.activo { display: block; }
-
-        .ambient-bg {
-            position: absolute; inset: 0; z-index: 0;
-            pointer-events: none; opacity: 0;
-            transition: opacity 0.5s;
-        }
+        .ambient-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
         .ambient-bg.visible { opacity: 1; }
-        .ambient-bg canvas {
-            width: 100%; height: 100%;
-            object-fit: cover;
-            filter: blur(80px) brightness(0.3) saturate(1.8);
-            transform: scale(1.3);
-        }
-
+        .ambient-bg canvas { width: 100%; height: 100%; object-fit: cover; filter: blur(80px) brightness(0.3) saturate(1.8); transform: scale(1.3); }
         #embyPlayer.theater-mode .emby-top-bar { opacity: 0; transition: opacity 0.3s; }
         #embyPlayer.theater-mode:hover .emby-top-bar { opacity: 1; }
-
-        #embyPlayer.mini-mode {
-            position: fixed; bottom: 20px; right: 20px;
-            width: 380px; height: 230px;
-            border-radius: 12px; overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.9);
-            border: 2px solid rgba(255,255,255,0.15);
-            z-index: 9998; cursor: move;
-            transition: all 0.3s;
-        }
-        #embyPlayer.mini-mode:hover {
-            border-color: var(--emby-green);
-            box-shadow: 0 25px 70px rgba(82, 181, 75, 0.3);
-        }
+        #embyPlayer.mini-mode { position: fixed; bottom: 20px; right: 20px; width: 380px; height: 230px; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.9); border: 2px solid rgba(255,255,255,0.15); z-index: 9998; cursor: move; transition: all 0.3s; }
+        #embyPlayer.mini-mode:hover { border-color: var(--emby-green); }
         #embyPlayer.mini-mode .emby-top-bar { padding: 8px 12px; }
         #embyPlayer.mini-mode .emby-title { font-size: 12px; }
-        #embyPlayer.mini-mode .emby-live-badge { font-size: 9px; padding: 2px 6px; }
         #embyPlayer.mini-mode .top-btn { width: 28px; height: 28px; font-size: 11px; }
         #embyPlayer.mini-mode .video-js { height: calc(100% - 50px) !important; }
-        #embyPlayer.mini-mode .ambient-bg,
-        #embyPlayer.mini-mode .channel-transition,
-        #embyPlayer.mini-mode .shortcuts-overlay { display: none !important; }
-
-        .emby-top-bar {
-            position: absolute; top: 0; left: 0; right: 0;
-            z-index: 10002;
-            display: flex; align-items: center;
-            padding: 20px 30px;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
-            gap: 15px;
-        }
-        .emby-back-btn {
-            background: rgba(255,255,255,0.15); border: none;
-            color: #fff; font-size: 18px; cursor: pointer;
-            width: 45px; height: 45px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            transition: all 0.2s;
-        }
+        #embyPlayer.mini-mode .ambient-bg, #embyPlayer.mini-mode .channel-transition, #embyPlayer.mini-mode .shortcuts-overlay { display: none !important; }
+        .emby-top-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 10002; display: flex; align-items: center; padding: 20px 30px; background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); gap: 15px; }
+        .emby-back-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 18px; cursor: pointer; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
         .emby-back-btn:hover { background: var(--emby-green); transform: scale(1.1); }
-        .emby-title {
-            font-size: 20px; font-weight: 700; color: #fff;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
-        }
-        .emby-live-badge {
-            background: var(--accent); color: #fff;
-            padding: 4px 12px; border-radius: 4px;
-            font-size: 11px; font-weight: 700;
-        }
-        .emby-live-badge.vidsrc { background: #01b4e4; color: #000; }
+        .emby-title { font-size: 20px; font-weight: 700; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+        .emby-live-badge { background: var(--accent); color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; }
         .emby-top-right { margin-left: auto; display: flex; gap: 10px; }
-        .top-btn {
-            background: rgba(255,255,255,0.15); border: none;
-            color: #fff; font-size: 16px; cursor: pointer;
-            width: 40px; height: 40px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            transition: all 0.2s;
-        }
+        .top-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 16px; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
         .top-btn:hover { background: var(--emby-green); transform: scale(1.1); }
-
         .video-js { width: 100% !important; height: 100vh !important; position: relative; z-index: 1; }
-        .vjs-theme-emby .vjs-big-play-button {
-            background: rgba(255,255,255,0.2);
-            border: 3px solid rgba(255,255,255,0.5);
-            border-radius: 50%;
-            width: 100px; height: 100px; line-height: 94px;
-            font-size: 48px;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            backdrop-filter: blur(10px);
-        }
-        .vjs-theme-emby .vjs-big-play-button:hover {
-            background: var(--emby-green); border-color: var(--emby-green);
-        }
-        .vjs-theme-emby .vjs-play-progress,
-        .vjs-theme-emby .vjs-volume-level { background-color: var(--emby-green); }
+        .vjs-theme-emby .vjs-big-play-button { background: rgba(255,255,255,0.2); border: 3px solid rgba(255,255,255,0.5); border-radius: 50%; width: 100px; height: 100px; line-height: 94px; font-size: 48px; top: 50%; left: 50%; transform: translate(-50%, -50%); backdrop-filter: blur(10px); }
+        .vjs-theme-emby .vjs-big-play-button:hover { background: var(--emby-green); border-color: var(--emby-green); }
+        .vjs-theme-emby .vjs-play-progress, .vjs-theme-emby .vjs-volume-level { background-color: var(--emby-green); }
         .vjs-theme-emby .vjs-slider { background-color: rgba(255,255,255,0.2); }
-
-        #embyIframe {
-            position: absolute; top: 0; left: 0;
-            width: 100%; height: 100vh;
-            border: none; z-index: 1;
-            display: none;
-        }
-
-        .channel-transition {
-            position: absolute; inset: 0;
-            background: rgba(0,0,0,0.95);
-            z-index: 10006;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            opacity: 0; pointer-events: none;
-            transition: opacity 0.3s;
-        }
+        #embyIframe { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; border: none; z-index: 1; display: none; }
+        .channel-transition { position: absolute; inset: 0; background: rgba(0,0,0,0.95); z-index: 10006; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
         .channel-transition.visible { opacity: 1; pointer-events: auto; }
-        .channel-transition .channel-logo {
-            width: 120px; height: 120px;
-            object-fit: contain; margin-bottom: 20px;
-            animation: scaleIn 0.4s; border-radius: 12px;
-        }
-        .channel-transition .channel-name {
-            color: #fff; font-size: 28px; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 2px;
-            animation: fadeIn 0.4s;
-        }
-        .channel-transition .channel-category {
-            color: var(--emby-green); font-size: 14px;
-            margin-top: 10px; font-weight: 600;
-            animation: fadeIn 0.5s;
-        }
-
-        .shortcuts-overlay {
-            position: absolute; top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(10,10,10,0.95);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 16px; padding: 30px 40px;
-            z-index: 10005; display: none;
-            backdrop-filter: blur(20px);
-            min-width: 340px;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
-        }
+        .channel-transition .channel-logo { width: 120px; height: 120px; object-fit: contain; margin-bottom: 20px; animation: scaleIn 0.4s; border-radius: 12px; }
+        .channel-transition .channel-name { color: #fff; font-size: 28px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; animation: fadeIn 0.4s; }
+        .channel-transition .channel-category { color: var(--emby-green); font-size: 14px; margin-top: 10px; font-weight: 600; animation: fadeIn 0.5s; }
+        .shortcuts-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(10,10,10,0.95); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 30px 40px; z-index: 10005; display: none; backdrop-filter: blur(20px); min-width: 340px; box-shadow: 0 25px 60px rgba(0,0,0,0.8); }
         .shortcuts-overlay.visible { display: block; animation: fadeIn 0.3s; }
-        .shortcuts-overlay h3 {
-            color: #fff; margin-bottom: 20px; font-size: 18px;
-            display: flex; align-items: center; gap: 10px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 15px;
-        }
+        .shortcuts-overlay h3 { color: #fff; margin-bottom: 20px; font-size: 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; }
         .shortcuts-overlay h3 i { color: var(--emby-green); }
-        .shortcut-row {
-            display: flex; justify-content: space-between;
-            align-items: center; padding: 10px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
+        .shortcut-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
         .shortcut-row:last-child { border-bottom: none; }
-        .shortcut-key {
-            background: rgba(255,255,255,0.1); color: #fff;
-            padding: 5px 12px; border-radius: 6px;
-            font-family: 'Courier New', monospace;
-            font-size: 12px; font-weight: 700;
-            border: 1px solid rgba(255,255,255,0.2);
-        }
+        .shortcut-key { background: rgba(255,255,255,0.1); color: #fff; padding: 5px 12px; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 12px; font-weight: 700; border: 1px solid rgba(255,255,255,0.2); }
         .shortcut-desc { color: rgba(255,255,255,0.8); font-size: 14px; }
-
-        .quality-float {
-            position: absolute; top: 80px; right: 30px;
-            background: rgba(0,0,0,0.8); color: #fff;
-            padding: 8px 14px; border-radius: 8px;
-            font-size: 13px; font-weight: 700;
-            z-index: 10003; backdrop-filter: blur(10px);
-            border: 1px solid var(--emby-green);
-            display: none; animation: fadeIn 0.3s;
-        }
+        .quality-float { position: absolute; top: 80px; right: 30px; background: rgba(0,0,0,0.8); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; z-index: 10003; backdrop-filter: blur(10px); border: 1px solid var(--emby-green); display: none; animation: fadeIn 0.3s; }
         .quality-float.visible { display: block; }
-
-        .buffer-indicator {
-            position: absolute; top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            display: none; flex-direction: column;
-            align-items: center; gap: 12px;
-            z-index: 10004;
-        }
+        .buffer-indicator { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: none; flex-direction: column; align-items: center; gap: 12px; z-index: 10004; }
         .buffer-indicator.visible { display: flex; }
-        .buffer-spinner {
-            width: 50px; height: 50px;
-            border: 3px solid rgba(255,255,255,0.1);
-            border-top-color: var(--emby-green);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
+        .buffer-spinner { width: 50px; height: 50px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--emby-green); border-radius: 50%; animation: spin 0.8s linear infinite; }
         .buffer-text { color: #fff; font-size: 13px; font-weight: 600; }
-
-        .emby-loading {
-            position: absolute; top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 70px; height: 70px;
-            border: 5px solid rgba(255,255,255,0.1);
-            border-top-color: var(--emby-green);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            display: none; z-index: 10003;
-        }
+        .emby-loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; border: 5px solid rgba(255,255,255,0.1); border-top-color: var(--emby-green); border-radius: 50%; animation: spin 1s linear infinite; display: none; z-index: 10003; }
         .emby-loading.visible { display: block; }
-
-        .toast {
-            position: absolute; bottom: 100px; left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0,0,0,0.85); color: #fff;
-            padding: 10px 20px; border-radius: 8px;
-            font-size: 13px; font-weight: 600;
-            z-index: 10007; backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.1);
-            opacity: 0; transition: opacity 0.3s;
-            pointer-events: none;
-        }
+        .toast { position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; z-index: 10007; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
         .toast.visible { opacity: 1; }
-
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes scaleIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
-
         @media (max-width: 768px) {
             .hero, .hero-fallback { height: 60vh; min-height: 380px; }
             .hero-title { font-size: 32px; }
@@ -527,13 +158,11 @@
 <body>
     <div class="bg-animation"></div>
     <div class="grid-overlay"></div>
-
     <div id="loadingScreen">
         <div class="logo-anim">NubaraPlay</div>
         <div class="spinner"></div>
         <div style="color: var(--text-muted); font-size: 14px;">Verificando sesión...</div>
     </div>
-
     <nav class="navbar" id="navbar">
         <div class="navbar-left">
             <a href="index.html" class="logo"><i class="fas fa-tv"></i> NUBARAPLAY</a>
@@ -549,13 +178,8 @@
             <button class="logout-btn" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> Salir</button>
         </div>
     </nav>
-
-    <!-- 🎠 HERO CARRUSEL -->
     <div id="heroCarousel"></div>
-
-    <!-- 📺 CONTENIDO -->
     <div class="content-section">
-        <!-- 1️⃣ EVENTOS DESTACADOS -->
         <div class="row" id="eventosDelDiaRow" style="display:none">
             <div class="row-header">
                 <h2 class="row-title">⭐ Eventos Destacados</h2>
@@ -563,8 +187,6 @@
             </div>
             <div class="row-slider" id="rowEventos"></div>
         </div>
-
-        <!-- 2️⃣ SERIES DESTACADAS -->
         <div class="row" id="seriesRecientesRow" style="display:none">
             <div class="row-header">
                 <h2 class="row-title">⭐ Series Destacadas</h2>
@@ -572,8 +194,6 @@
             </div>
             <div class="row-slider" id="rowSeriesRecientes"></div>
         </div>
-
-        <!-- 3️⃣ PELÍCULAS DESTACADAS -->
         <div class="row" id="peliculasRecientesRow" style="display:none">
             <div class="row-header">
                 <h2 class="row-title">⭐ Películas Destacadas</h2>
@@ -581,8 +201,6 @@
             </div>
             <div class="row-slider" id="rowPeliculasRecientes"></div>
         </div>
-
-        <!-- 4️⃣ CANALES AGREGADOS -->
         <div class="row" id="canalesRecientesRow" style="display:none">
             <div class="row-header">
                 <h2 class="row-title">📺 Canales Agregados</h2>
@@ -591,11 +209,8 @@
             <div class="row-slider" id="rowCanalesRecientes"></div>
         </div>
     </div>
-
-    <!-- 🎬 REPRODUCTOR EMBY (idéntico a ver-canales.html) -->
     <div id="embyPlayer">
         <div class="ambient-bg" id="ambientBg"><canvas id="ambientCanvas"></canvas></div>
-
         <div class="emby-top-bar">
             <button class="emby-back-btn" onclick="cerrarReproductor()" title="Volver (Esc)"><i class="fas fa-arrow-left"></i></button>
             <div class="emby-title" id="embyTitle">CANAL</div>
@@ -608,21 +223,17 @@
                 <button class="top-btn" onclick="cerrarReproductor()" title="Cerrar (Esc)"><i class="fas fa-times"></i></button>
             </div>
         </div>
-
         <div class="emby-loading" id="embyLoading"></div>
         <div class="buffer-indicator" id="bufferIndicator">
             <div class="buffer-spinner"></div>
             <div class="buffer-text">Cargando stream...</div>
         </div>
-
         <div class="channel-transition" id="channelTransition">
             <img class="channel-logo" id="transitionLogo" src="" alt="">
             <div class="channel-name" id="transitionName">CANAL</div>
             <div class="channel-category" id="transitionCategory">Categoría</div>
         </div>
-
         <div class="quality-float" id="qualityFloat">HD</div>
-
         <div class="shortcuts-overlay" id="shortcutsOverlay">
             <h3><i class="fas fa-keyboard"></i> Atajos de teclado</h3>
             <div class="shortcut-row"><span class="shortcut-desc">Play/Pause</span><span class="shortcut-key">Espacio / K</span></div>
@@ -637,14 +248,11 @@
             <div class="shortcut-row"><span class="shortcut-desc">Atajos</span><span class="shortcut-key">?</span></div>
             <div class="shortcut-row"><span class="shortcut-desc">Cerrar</span><span class="shortcut-key">Esc</span></div>
         </div>
-
         <div class="toast" id="toast"></div>
-
         <video id="embyVideo" class="video-js vjs-theme-emby" controls preload="auto" playsinline>
             <p class="vjs-no-js">Necesitas habilitar JavaScript.</p>
         </video>
     </div>
-
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script>
@@ -668,7 +276,6 @@
         let player = null;
         let ambientAnimFrame = null;
 
-        // ✅ PROXIES CORS (idéntico a ver-canales.html)
         const CORS_PROXIES = [
             url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
             url => `https://cors.bridged.cc/${url}`,
@@ -679,162 +286,65 @@
         window.addEventListener('DOMContentLoaded', () => {
             const admin = localStorage.getItem('nubaraPlayAdmin');
             const user = localStorage.getItem('nubaraPlayUser');
-
-            if (admin && admin !== 'null' && admin !== 'false') {
-                window.location.href = 'admin.html';
-                return;
-            }
-
+            if (admin && admin !== 'null' && admin !== 'false') { window.location.href = 'admin.html'; return; }
             if (user && user !== 'null') {
                 const userData = JSON.parse(user);
                 document.getElementById('userInfo').textContent = `${userData.tipo === 'demo' ? 'DEMO' : 'PREMIUM'} - ${userData.nombre || 'Usuario'}`;
                 document.getElementById('loadingScreen').style.display = 'none';
                 cargarTodo();
-            } else {
-                window.location.href = 'login.html';
-            }
+            } else { window.location.href = 'login.html'; }
         });
 
-        window.addEventListener('scroll', () => {
-            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
-        });
+        window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); });
 
-        function cerrarSesion() {
-            localStorage.removeItem('nubaraPlayUser');
-            localStorage.removeItem('nubaraPlayUserExpiry');
-            window.location.href = 'login.html';
-        }
+        function cerrarSesion() { localStorage.removeItem('nubaraPlayUser'); localStorage.removeItem('nubaraPlayUserExpiry'); window.location.href = 'login.html'; }
 
         function cargarTodo() {
-            db.collection("canales").onSnapshot(s => {
-                todosLosCanales = [];
-                s.forEach(d => todosLosCanales.push({ id: d.id, ...d.data() }));
-                renderizar();
-            });
-            db.collection("peliculas").onSnapshot(s => {
-                todasLasPeliculas = [];
-                s.forEach(d => todasLasPeliculas.push({ id: d.id, ...d.data() }));
-                renderizar();
-            });
-            db.collection("series").onSnapshot(s => {
-                todasLasSeries = [];
-                s.forEach(d => todasLasSeries.push({ id: d.id, ...d.data() }));
-                renderizar();
-            });
+            db.collection("canales").onSnapshot(s => { todosLosCanales = []; s.forEach(d => todosLosCanales.push({ id: d.id, ...d.data() })); renderizar(); });
+            db.collection("peliculas").onSnapshot(s => { todasLasPeliculas = []; s.forEach(d => todasLasPeliculas.push({ id: d.id, ...d.data() })); renderizar(); });
+            db.collection("series").onSnapshot(s => { todasLasSeries = []; s.forEach(d => todasLasSeries.push({ id: d.id, ...d.data() })); renderizar(); });
             db.collection("agenda").onSnapshot(s => {
                 eventosHoy = [];
-                s.forEach(d => {
-                    const data = d.data();
-                    if (data.dia === 'HOY') {
-                        eventosHoy.push({ id: d.id, ...data });
-                    }
-                });
+                s.forEach(d => { const data = d.data(); if (data.dia === 'HOY') eventosHoy.push({ id: d.id, ...data }); });
                 eventosHoy.sort((a, b) => (a.horaInicio || '').localeCompare(b.horaInicio || ''));
-                renderizarHero();
-                renderizar();
+                renderizarHero(); renderizar();
             });
         }
 
-        // 🎠 HERO CARRUSEL
         function renderizarHero() {
             const container = document.getElementById('heroCarousel');
-
             if (eventosHoy.length === 0) {
-                container.innerHTML = `
-                    <div class="hero-fallback">
-                        <div class="hero-fallback-bg"></div>
-                        <div class="hero-fallback-content">
-                            <div class="hero-badge"><i class="fas fa-bolt"></i> Streaming Premium</div>
-                            <h1 class="hero-title">Bienvenido a <span>NubaraPlay</span></h1>
-                            <p class="hero-description">Disfruta de los mejores canales de TV en vivo, series y películas en la mejor calidad. Tu entretenimiento sin límites.</p>
-                            <div class="hero-buttons">
-                                <button class="btn-play" onclick="reproducirDestacado()"><i class="fas fa-play"></i> Reproducir</button>
-                                <button class="btn-info" onclick="window.location.href='ver-canales.html'"><i class="fas fa-tv"></i> Ver Canales</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
+                container.innerHTML = `<div class="hero-fallback"><div class="hero-fallback-bg"></div><div class="hero-fallback-content"><div class="hero-badge"><i class="fas fa-bolt"></i> Streaming Premium</div><h1 class="hero-title">Bienvenido a <span>NubaraPlay</span></h1><p class="hero-description">Disfruta de los mejores canales de TV en vivo, series y películas en la mejor calidad.</p><div class="hero-buttons"><button class="btn-play" onclick="reproducirDestacado()"><i class="fas fa-play"></i> Reproducir</button><button class="btn-info" onclick="window.location.href='ver-canales.html'"><i class="fas fa-tv"></i> Ver Canales</button></div></div></div>`;
                 return;
             }
-
             const slidesHTML = eventosHoy.map((evento, index) => {
                 const bgImage = evento.poster || 'https://via.placeholder.com/1920x1080/1a1a1a/888?text=Evento';
                 const esEnVivo = esEventoEnVivo(evento);
                 const badgeClass = esEnVivo ? 'live' : '';
                 const badgeText = esEnVivo ? '🔴 EN VIVO AHORA' : `📅 ${evento.dia} • ${evento.horaInicio || ''}`;
-
-                return `
-                    <div class="hero-slide ${index === 0 ? 'active' : ''}" data-index="${index}">
-                        <div class="hero-slide-bg" style="background-image: url('${bgImage}')"></div>
-                        <div class="hero-slide-overlay"></div>
-                        <div class="hero-slide-content">
-                            <div class="hero-slide-info">
-                                <div class="hero-badge ${badgeClass}"><i class="fas fa-${esEnVivo ? 'broadcast-tower' : 'calendar'}"></i> ${badgeText}</div>
-                                <h1 class="hero-title">${evento.nombre || 'Evento'}</h1>
-                                <div class="hero-meta">
-                                    ${evento.horaInicio ? `<span class="hero-meta-item time"><i class="fas fa-clock"></i> ${evento.horaInicio}${evento.horaFin ? ' - ' + evento.horaFin : ''}</span>` : ''}
-                                    ${evento.canal ? `<span class="hero-meta-item channel"><i class="fas fa-tv"></i> ${evento.canal}</span>` : ''}
-                                    ${evento.liga ? `<span class="hero-meta-item"><i class="fas fa-trophy"></i> ${evento.liga}</span>` : ''}
-                                </div>
-                                <div class="hero-buttons">
-                                    ${evento.url ? `<button class="btn-play" onclick="abrirReproductorDesdeEvento('${evento.id}')"><i class="fas fa-play"></i> Ver Ahora</button>` : ''}
-                                    <button class="btn-info" onclick="window.location.href='ver-canales.html'"><i class="fas fa-tv"></i> Ver Canales</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
+                return `<div class="hero-slide ${index === 0 ? 'active' : ''}" data-index="${index}"><div class="hero-slide-bg" style="background-image: url('${bgImage}')"></div><div class="hero-slide-overlay"></div><div class="hero-slide-content"><div class="hero-slide-info"><div class="hero-badge ${badgeClass}"><i class="fas fa-${esEnVivo ? 'broadcast-tower' : 'calendar'}"></i> ${badgeText}</div><h1 class="hero-title">${evento.nombre || 'Evento'}</h1><div class="hero-meta">${evento.horaInicio ? `<span class="hero-meta-item time"><i class="fas fa-clock"></i> ${evento.horaInicio}${evento.horaFin ? ' - ' + evento.horaFin : ''}</span>` : ''}${evento.canal ? `<span class="hero-meta-item channel"><i class="fas fa-tv"></i> ${evento.canal}</span>` : ''}${evento.liga ? `<span class="hero-meta-item"><i class="fas fa-trophy"></i> ${evento.liga}</span>` : ''}</div><div class="hero-buttons">${evento.url ? `<button class="btn-play" onclick="abrirReproductorDesdeEvento('${evento.id}')"><i class="fas fa-play"></i> Ver Ahora</button>` : ''}<button class="btn-info" onclick="window.location.href='ver-canales.html'"><i class="fas fa-tv"></i> Ver Canales</button></div></div></div></div>`;
             }).join('');
-
-            const dotsHTML = eventosHoy.map((_, i) => 
-                `<button class="hero-dot ${i === 0 ? 'active' : ''}" onclick="irASlide(${i})"></button>`
-            ).join('');
-
-            container.innerHTML = `
-                <div class="hero">
-                    ${slidesHTML}
-                    <div class="hero-dots">${dotsHTML}</div>
-                    ${eventosHoy.length > 1 ? `
-                    <div class="hero-arrows">
-                        <button class="hero-arrow" onclick="slideAnterior()"><i class="fas fa-chevron-left"></i></button>
-                        <button class="hero-arrow" onclick="slideSiguiente()"><i class="fas fa-chevron-right"></i></button>
-                    </div>
-                    ` : ''}
-                </div>
-            `;
-
+            const dotsHTML = eventosHoy.map((_, i) => `<button class="hero-dot ${i === 0 ? 'active' : ''}" onclick="irASlide(${i})"></button>`).join('');
+            container.innerHTML = `<div class="hero">${slidesHTML}<div class="hero-dots">${dotsHTML}</div>${eventosHoy.length > 1 ? `<div class="hero-arrows"><button class="hero-arrow" onclick="slideAnterior()"><i class="fas fa-chevron-left"></i></button><button class="hero-arrow" onclick="slideSiguiente()"><i class="fas fa-chevron-right"></i></button></div>` : ''}</div>`;
             if (slideInterval) clearInterval(slideInterval);
-            if (eventosHoy.length > 1) {
-                slideInterval = setInterval(() => slideSiguiente(), 6000);
-            }
+            if (eventosHoy.length > 1) slideInterval = setInterval(() => slideSiguiente(), 6000);
         }
 
         function irASlide(index) {
             const slides = document.querySelectorAll('.hero-slide');
             const dots = document.querySelectorAll('.hero-dot');
             if (slides.length === 0) return;
-
             slides[currentSlide].classList.remove('active');
             dots[currentSlide].classList.remove('active');
             currentSlide = index;
             slides[currentSlide].classList.add('active');
             dots[currentSlide].classList.add('active');
-
             if (slideInterval) clearInterval(slideInterval);
-            if (eventosHoy.length > 1) {
-                slideInterval = setInterval(() => slideSiguiente(), 6000);
-            }
+            if (eventosHoy.length > 1) slideInterval = setInterval(() => slideSiguiente(), 6000);
         }
 
-        function slideSiguiente() {
-            const next = (currentSlide + 1) % eventosHoy.length;
-            irASlide(next);
-        }
-
-        function slideAnterior() {
-            const prev = (currentSlide - 1 + eventosHoy.length) % eventosHoy.length;
-            irASlide(prev);
-        }
+        function slideSiguiente() { irASlide((currentSlide + 1) % eventosHoy.length); }
+        function slideAnterior() { irASlide((currentSlide - 1 + eventosHoy.length) % eventosHoy.length); }
 
         function esEventoEnVivo(evento) {
             if (evento.dia !== 'HOY' || !evento.horaInicio) return false;
@@ -848,70 +358,28 @@
         }
 
         function renderizar() {
-            // 1️⃣ EVENTOS DESTACADOS
             const eventosRow = document.getElementById('eventosDelDiaRow');
             const eventosContainer = document.getElementById('rowEventos');
             if (eventosHoy.length > 0) {
                 eventosRow.style.display = 'block';
                 eventosContainer.innerHTML = '';
-                eventosHoy.forEach(evento => {
-                    const card = crearCardEvento(evento);
-                    if (card) eventosContainer.appendChild(card);
-                });
-            } else {
-                eventosRow.style.display = 'none';
-            }
+                eventosHoy.forEach(evento => { const card = crearCardEvento(evento); if (card) eventosContainer.appendChild(card); });
+            } else { eventosRow.style.display = 'none'; }
 
-            // 2️⃣ SERIES DESTACADAS
             const seriesRow = document.getElementById('seriesRecientesRow');
             const seriesContainer = document.getElementById('rowSeriesRecientes');
-            const seriesDestacadas = [...todasLasSeries].sort((a, b) => {
-                const fa = a.fechaAgregado?.toDate ? a.fechaAgregado.toDate() : new Date(0);
-                const fb = b.fechaAgregado?.toDate ? b.fechaAgregado.toDate() : new Date(0);
-                return fb - fa;
-            }).slice(0, 10);
-            
-            if (seriesDestacadas.length > 0) {
-                seriesRow.style.display = 'block';
-                seriesContainer.innerHTML = '';
-                seriesDestacadas.forEach(x => seriesContainer.appendChild(crearCardSerie(x)));
-            } else {
-                seriesRow.style.display = 'none';
-            }
+            const seriesDestacadas = [...todasLasSeries].sort((a, b) => { const fa = a.fechaAgregado?.toDate ? a.fechaAgregado.toDate() : new Date(0); const fb = b.fechaAgregado?.toDate ? b.fechaAgregado.toDate() : new Date(0); return fb - fa; }).slice(0, 10);
+            if (seriesDestacadas.length > 0) { seriesRow.style.display = 'block'; seriesContainer.innerHTML = ''; seriesDestacadas.forEach(x => seriesContainer.appendChild(crearCardSerie(x))); } else { seriesRow.style.display = 'none'; }
 
-            // 3️⃣ PELÍCULAS DESTACADAS
             const pelisRow = document.getElementById('peliculasRecientesRow');
             const pelisContainer = document.getElementById('rowPeliculasRecientes');
-            const pelisDestacadas = [...todasLasPeliculas].sort((a, b) => {
-                const fa = a.fechaAgregado?.toDate ? a.fechaAgregado.toDate() : new Date(0);
-                const fb = b.fechaAgregado?.toDate ? b.fechaAgregado.toDate() : new Date(0);
-                return fb - fa;
-            }).slice(0, 10);
-            
-            if (pelisDestacadas.length > 0) {
-                pelisRow.style.display = 'block';
-                pelisContainer.innerHTML = '';
-                pelisDestacadas.forEach(x => pelisContainer.appendChild(crearCardPelicula(x)));
-            } else {
-                pelisRow.style.display = 'none';
-            }
+            const pelisDestacadas = [...todasLasPeliculas].sort((a, b) => { const fa = a.fechaAgregado?.toDate ? a.fechaAgregado.toDate() : new Date(0); const fb = b.fechaAgregado?.toDate ? b.fechaAgregado.toDate() : new Date(0); return fb - fa; }).slice(0, 10);
+            if (pelisDestacadas.length > 0) { pelisRow.style.display = 'block'; pelisContainer.innerHTML = ''; pelisDestacadas.forEach(x => pelisContainer.appendChild(crearCardPelicula(x))); } else { pelisRow.style.display = 'none'; }
 
-            // 4️⃣ CANALES AGREGADOS
             const canalesRow = document.getElementById('canalesRecientesRow');
             const canalesContainer = document.getElementById('rowCanalesRecientes');
-            const canalesDestacados = [...todosLosCanales].sort((a, b) => {
-                const fa = a.fechaAgregado?.toDate ? a.fechaAgregado.toDate() : new Date(0);
-                const fb = b.fechaAgregado?.toDate ? b.fechaAgregado.toDate() : new Date(0);
-                return fb - fa;
-            }).slice(0, 15);
-            
-            if (canalesDestacados.length > 0) {
-                canalesRow.style.display = 'block';
-                canalesContainer.innerHTML = '';
-                canalesDestacados.forEach(x => canalesContainer.appendChild(crearCardCanal(x)));
-            } else {
-                canalesRow.style.display = 'none';
-            }
+            const canalesDestacados = [...todosLosCanales].sort((a, b) => { const fa = a.fechaAgregado?.toDate ? a.fechaAgregado.toDate() : new Date(0); const fb = b.fechaAgregado?.toDate ? b.fechaAgregado.toDate() : new Date(0); return fb - fa; }).slice(0, 15);
+            if (canalesDestacados.length > 0) { canalesRow.style.display = 'block'; canalesContainer.innerHTML = ''; canalesDestacados.forEach(x => canalesContainer.appendChild(crearCardCanal(x))); } else { canalesRow.style.display = 'none'; }
         }
 
         function crearCardEvento(evento) {
@@ -920,38 +388,15 @@
             const esEnVivo = esEventoEnVivo(evento);
             const liveBadge = esEnVivo ? '<div style="position:absolute;top:8px;left:8px;background:var(--accent);color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;z-index:5"><i class="fas fa-circle" style="font-size:6px"></i> EN VIVO</div>' : '';
             const horaBadge = `<div style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.85);color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;z-index:5"><i class="fas fa-clock"></i> ${evento.horaInicio || ''}</div>`;
-            
-            card.innerHTML = `
-                ${liveBadge}
-                ${horaBadge}
-                <img src="${evento.poster || 'https://via.placeholder.com/240x135/141414/fff?text=Evento'}" onerror="this.src='https://via.placeholder.com/240x135/141414/fff?text=Evento'">
-                <div class="card-overlay">
-                    <div class="card-title">${evento.nombre || 'Evento'}</div>
-                    <div class="card-info">
-                        <span><i class="fas fa-tv"></i> ${evento.canal || 'Sin canal'}</span>
-                    </div>
-                </div>
-            `;
-            card.onclick = () => {
-                if (evento.url) {
-                    abrirReproductorDesdeEvento(evento.id);
-                } else {
-                    window.location.href = 'ver-canales.html';
-                }
-            };
+            card.innerHTML = `${liveBadge}${horaBadge}<img src="${evento.poster || 'https://via.placeholder.com/240x135/141414/fff?text=Evento'}" onerror="this.src='https://via.placeholder.com/240x135/141414/fff?text=Evento'"><div class="card-overlay"><div class="card-title">${evento.nombre || 'Evento'}</div><div class="card-info"><span><i class="fas fa-tv"></i> ${evento.canal || 'Sin canal'}</span></div></div>`;
+            card.onclick = () => { if (evento.url) abrirReproductorDesdeEvento(evento.id); else window.location.href = 'ver-canales.html'; };
             return card;
         }
 
         function crearCardCanal(canal) {
             const card = document.createElement('div');
             card.className = 'card';
-            card.innerHTML = `
-                <img src="${canal.logo}" onerror="this.src='https://via.placeholder.com/240x135/141414/fff?text=TV'">
-                <div class="card-overlay">
-                    <div class="card-title">${canal.nombre}</div>
-                    <div class="card-info"><i class="fas fa-eye"></i> ${canal.visitas || 0} vistas</div>
-                </div>
-            `;
+            card.innerHTML = `<img src="${canal.logo}" onerror="this.src='https://via.placeholder.com/240x135/141414/fff?text=TV'"><div class="card-overlay"><div class="card-title">${canal.nombre}</div><div class="card-info"><i class="fas fa-eye"></i> ${canal.visitas || 0} vistas</div></div>`;
             card.onclick = () => abrirReproductor(canal);
             return card;
         }
@@ -959,35 +404,22 @@
         function crearCardPelicula(peli) {
             const card = document.createElement('div');
             card.className = 'card movie-card';
-            card.innerHTML = `
-                <img src="${peli.poster || peli.logo}" onerror="this.src='https://via.placeholder.com/180x270/141414/fff?text=Movie'">
-                <div class="card-overlay">
-                    <div class="card-title">${peli.titulo || peli.nombre}</div>
-                    <div class="card-info"><span>${peli.anio || 'N/A'}</span><span>⭐${peli.rating || '0'}</span></div>
-                </div>
-            `;
-            card.onclick = () => { window.location.href = 'genero.html'; };
+            card.innerHTML = `<img src="${peli.poster || peli.logo}" onerror="this.src='https://via.placeholder.com/180x270/141414/fff?text=Movie'"><div class="card-overlay"><div class="card-title">${peli.titulo || peli.nombre}</div><div class="card-info"><span>${peli.anio || 'N/A'}</span><span>⭐${peli.rating || '0'}</span></div></div>`;
+            // ✅ REDIRIGE A genero.html CON ID
+            card.onclick = () => { window.location.href = `genero.html?id=${peli.id}`; };
             return card;
         }
 
         function crearCardSerie(serie) {
             const card = document.createElement('div');
             card.className = 'card movie-card';
-            card.innerHTML = `
-                <img src="${serie.poster}" onerror="this.src='https://via.placeholder.com/180x270/141414/fff?text=Series'">
-                <div class="card-overlay">
-                    <div class="card-title">${serie.nombre}</div>
-                    <div class="card-info"><span>${serie.anio || 'N/A'}</span><span>⭐${serie.rating || '0'}</span><span>${(serie.temporadas || []).length}T</span></div>
-                </div>
-            `;
-            card.onclick = () => { window.location.href = 'ver-series.html'; };
+            card.innerHTML = `<img src="${serie.poster}" onerror="this.src='https://via.placeholder.com/180x270/141414/fff?text=Series'"><div class="card-overlay"><div class="card-title">${serie.nombre}</div><div class="card-info"><span>${serie.anio || 'N/A'}</span><span>⭐${serie.rating || '0'}</span><span>${(serie.temporadas || []).length}T</span></div></div>`;
+            // ✅ REDIRIGE A ver-series.html CON ID
+            card.onclick = () => { window.location.href = `ver-series.html?id=${serie.id}`; };
             return card;
         }
 
-        // ============================================
-        // 🎬 REPRODUCTOR EMBY (idéntico a ver-canales.html)
-        // ============================================
-
+        // 🎬 REPRODUCTOR EMBY
         function esYouTube(url, tipo) {
             if (!url) return false;
             const lower = String(url).toLowerCase();
@@ -1024,105 +456,48 @@
         function reproducirDirecto(streamUrl) {
             const loading = document.getElementById('embyLoading');
             const buffer = document.getElementById('bufferIndicator');
-            
-            console.log('🎬 URL original:', streamUrl);
-            
-            const esProtegida = streamUrl.includes('akamaized.net') || 
-                                streamUrl.includes('hdntl=') || 
-                                streamUrl.includes('token=') ||
-                                streamUrl.includes('secure.');
-            
+            const esProtegida = streamUrl.includes('akamaized.net') || streamUrl.includes('hdntl=') || streamUrl.includes('token=') || streamUrl.includes('secure.');
             if (!esProtegida) {
                 const tipo = detectarTipoStream(streamUrl);
                 let mimeType = 'application/x-mpegURL';
                 if (tipo === 'dash') mimeType = 'application/dash+xml';
                 else if (tipo === 'mp4') mimeType = 'video/mp4';
                 else if (tipo === 'webm') mimeType = 'video/webm';
-                else if (tipo === 'ogg') mimeType = 'video/ogg';
-                
-                console.log('🎬 Stream directo:', streamUrl, '| Tipo:', tipo);
-                
                 player.src({ src: streamUrl, type: mimeType });
                 player.ready(() => player.play().catch(() => showToast('👆 Presiona play')));
                 player.on('loadedmetadata', () => { loading.classList.remove('visible'); });
-                player.on('error', () => { 
-                    loading.classList.remove('visible'); 
-                    showToast('❌ Error al cargar'); 
-                });
+                player.on('error', () => { loading.classList.remove('visible'); showToast('❌ Error al cargar'); });
                 player.on('waiting', () => buffer.classList.add('visible'));
                 player.on('playing', () => { buffer.classList.remove('visible'); loading.classList.remove('visible'); });
                 return;
             }
-            
-            console.log('🔄 URL protegida detectada - probando proxies...');
             let proxyIndex = 0;
-            
             function intentarConProxy() {
-                if (proxyIndex >= CORS_PROXIES.length) {
-                    console.log('❌ Todos los proxies fallaron');
-                    loading.classList.remove('visible');
-                    showToast('❌ Stream no disponible. Intenta más tarde.');
-                    return;
-                }
-                
+                if (proxyIndex >= CORS_PROXIES.length) { loading.classList.remove('visible'); showToast('❌ Stream no disponible'); return; }
                 const proxyUrl = CORS_PROXIES[proxyIndex](streamUrl);
-                console.log(`🔄 Probando proxy ${proxyIndex + 1}:`, proxyUrl);
-                
                 const tipo = detectarTipoStream(proxyUrl);
                 let mimeType = 'application/x-mpegURL';
                 if (tipo === 'dash') mimeType = 'application/dash+xml';
                 else if (tipo === 'mp4') mimeType = 'video/mp4';
-                
                 player.src({ src: proxyUrl, type: mimeType });
-                
-                player.ready(() => {
-                    player.play().catch(() => showToast('👆 Presiona play'));
-                });
-                
+                player.ready(() => { player.play().catch(() => showToast('👆 Presiona play')); });
                 player.off('error');
-                player.on('error', () => {
-                    console.log(`❌ Proxy ${proxyIndex + 1} falló, probando siguiente...`);
-                    proxyIndex++;
-                    intentarConProxy();
-                });
-                
-                player.on('playing', () => {
-                    console.log(`✅ Proxy ${proxyIndex + 1} funcionó`);
-                    buffer.classList.remove('visible');
-                    loading.classList.remove('visible');
-                });
-                
+                player.on('error', () => { proxyIndex++; intentarConProxy(); });
+                player.on('playing', () => { buffer.classList.remove('visible'); loading.classList.remove('visible'); });
                 player.on('waiting', () => buffer.classList.add('visible'));
                 player.on('loadedmetadata', () => { loading.classList.remove('visible'); });
             }
-            
             intentarConProxy();
         }
 
         function initPlayer() {
-            player = videojs('embyVideo', {
-                controls: true,
-                autoplay: true,
-                preload: 'auto',
-                fluid: false,
-                width: '100%',
-                height: '100vh',
-                playbackRates: [0.5, 1, 1.25, 1.5, 2],
-                html5: { vhs: { overrideNative: true, limitRenditionByPlayerDimensions: true, useDevicePixelRatio: true } }
-            });
+            player = videojs('embyVideo', { controls: true, autoplay: true, preload: 'auto', fluid: false, width: '100%', height: '100vh', playbackRates: [0.5, 1, 1.25, 1.5, 2], html5: { vhs: { overrideNative: true, limitRenditionByPlayerDimensions: true, useDevicePixelRatio: true } } });
         }
 
         function abrirReproductor(canal) {
-            console.log('═══════════════════════════════════');
-            console.log('🎬 ABRIR REPRODUCTOR:', canal.nombre);
-            console.log('📡 URL:', canal.url);
-            console.log('🏷️ Tipo guardado:', canal.tipo);
-            console.log('═══════════════════════════════════');
-            
             const embyPlayer = document.getElementById('embyPlayer');
             const loading = document.getElementById('embyLoading');
             const buffer = document.getElementById('bufferIndicator');
-            
             document.getElementById('embyTitle').textContent = canal.nombre;
             document.getElementById('embyBadge').textContent = 'EN VIVO';
             document.getElementById('embyBadge').className = 'emby-live-badge';
@@ -1130,101 +505,44 @@
             document.body.style.overflow = 'hidden';
             loading.classList.add('visible');
             buffer.classList.remove('visible');
-            
             showChannelTransition(canal);
             if (!player) initPlayer();
-            
             const url = String(canal.url || '');
             const urlLower = url.toLowerCase();
             const tipoGuardado = String(canal.tipo || '').toLowerCase();
-            
             const esYT = esYouTube(url, tipoGuardado);
             const esEmbed = tipoGuardado === 'iframe' || urlLower.includes('.php') || urlLower.includes('embed') || urlLower.includes('dailymotion') || urlLower.includes('vimeo') || urlLower.includes('twitch');
-            
-            console.log('🔍 esYouTube:', esYT);
-            console.log('🔍 esEmbed:', esEmbed);
-            
             if (esYT) {
-                console.log('✅ YOUTUBE DETECTADO → iframe');
-                const ytUrl = construirYouTubeUrl(url);
-                console.log('🎬 URL final:', ytUrl);
-                
                 loading.classList.remove('visible');
                 player.pause();
                 document.getElementById('embyVideo').style.display = 'none';
-                
                 let iframe = document.getElementById('embyIframe');
-                if (!iframe) {
-                    iframe = document.createElement('iframe');
-                    iframe.id = 'embyIframe';
-                    iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100vh;border:none;z-index:1;';
-                    iframe.allowFullscreen = true;
-                    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-                    embyPlayer.appendChild(iframe);
-                }
-                iframe.src = ytUrl;
+                if (!iframe) { iframe = document.createElement('iframe'); iframe.id = 'embyIframe'; iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100vh;border:none;z-index:1;'; iframe.allowFullscreen = true; iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; embyPlayer.appendChild(iframe); }
+                iframe.src = construirYouTubeUrl(url);
                 iframe.style.display = 'block';
-                
             } else if (esEmbed) {
-                console.log('✅ EMBED DETECTADO → iframe');
                 loading.classList.remove('visible');
                 player.pause();
                 document.getElementById('embyVideo').style.display = 'none';
-                
                 let iframe = document.getElementById('embyIframe');
-                if (!iframe) {
-                    iframe = document.createElement('iframe');
-                    iframe.id = 'embyIframe';
-                    iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100vh;border:none;z-index:1;';
-                    iframe.allowFullscreen = true;
-                    iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
-                    embyPlayer.appendChild(iframe);
-                }
+                if (!iframe) { iframe = document.createElement('iframe'); iframe.id = 'embyIframe'; iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100vh;border:none;z-index:1;'; iframe.allowFullscreen = true; iframe.allow = 'autoplay; encrypted-media; picture-in-picture'; embyPlayer.appendChild(iframe); }
                 iframe.src = url;
                 iframe.style.display = 'block';
-                
             } else {
-                console.log('✅ STREAM DIRECTO → Video.js');
                 document.getElementById('embyVideo').style.display = 'block';
                 const existingIframe = document.getElementById('embyIframe');
                 if (existingIframe) existingIframe.style.display = 'none';
                 reproducirDirecto(url);
             }
-            
-            // Registrar reproducción
             const userData = JSON.parse(localStorage.getItem('nubaraPlayUser'));
-            if (db && userData) {
-                db.collection('reproducciones').add({
-                    contenidoId: canal.id,
-                    contenidoNombre: canal.nombre,
-                    tipo: 'canal',
-                    userId: userData.codigo || userData.nombre || 'anonimo',
-                    fecha: new Date(),
-                    dispositivo: /Mobi|Android/i.test(navigator.userAgent) ? 'Móvil' : 'Escritorio'
-                }).catch(() => {});
-            }
-            
-            // Actualizar visitas
-            if (canal.id && db) {
-                db.collection("canales").doc(canal.id).update({ visitas: (canal.visitas || 0) + 1 }).catch(() => {});
-            }
+            if (db && userData) { db.collection('reproducciones').add({ contenidoId: canal.id, contenidoNombre: canal.nombre, tipo: 'canal', userId: userData.codigo || userData.nombre || 'anonimo', fecha: new Date(), dispositivo: /Mobi|Android/i.test(navigator.userAgent) ? 'Móvil' : 'Escritorio' }).catch(() => {}); }
+            if (canal.id && db) { db.collection("canales").doc(canal.id).update({ visitas: (canal.visitas || 0) + 1 }).catch(() => {}); }
         }
 
         function abrirReproductorDesdeEvento(eventoId) {
             const evento = eventosHoy.find(e => e.id === eventoId);
             if (!evento) return;
-            
-            const canalFake = {
-                id: evento.id,
-                nombre: evento.nombre || 'Evento',
-                url: evento.url || '',
-                tipo: 'iframe',
-                logo: evento.poster || '',
-                categoria: evento.liga || 'Evento',
-                visitas: 0
-            };
-            
-            abrirReproductor(canalFake);
+            abrirReproductor({ id: evento.id, nombre: evento.nombre || 'Evento', url: evento.url || '', tipo: 'iframe', logo: evento.poster || '', categoria: evento.liga || 'Evento', visitas: 0 });
         }
 
         function showChannelTransition(canal) {
@@ -1253,76 +571,22 @@
             const p = document.getElementById('embyPlayer');
             const icon = document.getElementById('theaterIcon');
             p.classList.toggle('theater-mode');
-            if (p.classList.contains('theater-mode')) {
-                icon.className = 'fas fa-compress';
-                startAmbientMode();
-                showToast('🎭 Theater mode activado');
-            } else {
-                icon.className = 'fas fa-tv';
-                stopAmbientMode();
-                showToast('Theater mode desactivado');
-            }
+            if (p.classList.contains('theater-mode')) { icon.className = 'fas fa-compress'; startAmbientMode(); showToast('🎭 Theater mode activado'); } else { icon.className = 'fas fa-tv'; stopAmbientMode(); showToast('Theater mode desactivado'); }
         }
 
         function toggleMiniPlayer() {
             const p = document.getElementById('embyPlayer');
             const icon = document.getElementById('miniIcon');
             p.classList.toggle('mini-mode');
-            if (p.classList.contains('mini-mode')) {
-                icon.className = 'fas fa-expand-alt';
-                stopAmbientMode();
-                showToast('📺 Mini player - Arrástralo');
-            } else {
-                icon.className = 'fas fa-compress-alt';
-                showToast('Mini player desactivado');
-            }
+            if (p.classList.contains('mini-mode')) { icon.className = 'fas fa-expand-alt'; stopAmbientMode(); showToast('📺 Mini player'); } else { icon.className = 'fas fa-compress-alt'; showToast('Mini player desactivado'); }
         }
 
-        function toggleShortcuts() {
-            const overlay = document.getElementById('shortcutsOverlay');
-            overlay.classList.toggle('visible');
-            if (overlay.classList.contains('visible')) setTimeout(() => overlay.classList.remove('visible'), 5000);
-        }
-
-        function togglePiP() {
-            const video = document.getElementById('embyVideo');
-            if (document.pictureInPictureElement) document.exitPictureInPicture();
-            else if (document.pictureInPictureEnabled) video.requestPictureInPicture();
-        }
-
-        function startAmbientMode() {
-            const video = document.getElementById('embyVideo');
-            const bg = document.getElementById('ambientBg');
-            const canvas = document.getElementById('ambientCanvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            bg.classList.add('visible');
-            function draw() {
-                if (video.readyState >= 2 && !video.paused) ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-                ambientAnimFrame = requestAnimationFrame(draw);
-            }
-            draw();
-        }
-
-        function stopAmbientMode() {
-            document.getElementById('ambientBg').classList.remove('visible');
-            if (ambientAnimFrame) cancelAnimationFrame(ambientAnimFrame);
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.textContent = msg;
-            toast.classList.add('visible');
-            setTimeout(() => toast.classList.remove('visible'), 2000);
-        }
-
-        function saltarTiempo(segundos) {
-            if (player) {
-                const t = player.currentTime();
-                if (!isNaN(t)) player.currentTime(t + segundos);
-            }
-        }
+        function toggleShortcuts() { const overlay = document.getElementById('shortcutsOverlay'); overlay.classList.toggle('visible'); if (overlay.classList.contains('visible')) setTimeout(() => overlay.classList.remove('visible'), 5000); }
+        function togglePiP() { const video = document.getElementById('embyVideo'); if (document.pictureInPictureElement) document.exitPictureInPicture(); else if (document.pictureInPictureEnabled) video.requestPictureInPicture(); }
+        function startAmbientMode() { const video = document.getElementById('embyVideo'); const bg = document.getElementById('ambientBg'); const canvas = document.getElementById('ambientCanvas'); const ctx = canvas.getContext('2d'); canvas.width = window.innerWidth; canvas.height = window.innerHeight; bg.classList.add('visible'); function draw() { if (video.readyState >= 2 && !video.paused) ctx.drawImage(video, 0, 0, canvas.width, canvas.height); ambientAnimFrame = requestAnimationFrame(draw); } draw(); }
+        function stopAmbientMode() { document.getElementById('ambientBg').classList.remove('visible'); if (ambientAnimFrame) cancelAnimationFrame(ambientAnimFrame); }
+        function showToast(msg) { const toast = document.getElementById('toast'); toast.textContent = msg; toast.classList.add('visible'); setTimeout(() => toast.classList.remove('visible'), 2000); }
+        function saltarTiempo(segundos) { if (player) { const t = player.currentTime(); if (!isNaN(t)) player.currentTime(t + segundos); } }
 
         document.addEventListener('keydown', (e) => {
             if (!document.getElementById('embyPlayer').classList.contains('activo')) return;
@@ -1337,49 +601,21 @@
                 case 't': case 'T': toggleTheaterMode(); break;
                 case 'i': case 'I': toggleMiniPlayer(); break;
                 case '?': toggleShortcuts(); break;
-                case 'Escape':
-                    const shortcuts = document.getElementById('shortcutsOverlay');
-                    if (shortcuts.classList.contains('visible')) shortcuts.classList.remove('visible');
-                    else if (document.getElementById('embyPlayer').classList.contains('mini-mode')) toggleMiniPlayer();
-                    else if (document.getElementById('embyPlayer').classList.contains('theater-mode')) toggleTheaterMode();
-                    else cerrarReproductor();
-                    break;
+                case 'Escape': const shortcuts = document.getElementById('shortcutsOverlay'); if (shortcuts.classList.contains('visible')) shortcuts.classList.remove('visible'); else if (document.getElementById('embyPlayer').classList.contains('mini-mode')) toggleMiniPlayer(); else if (document.getElementById('embyPlayer').classList.contains('theater-mode')) toggleTheaterMode(); else cerrarReproductor(); break;
             }
         });
 
-        // Mini player arrastrable
         (function() {
             let isDragging = false, startX, startY, initialX, initialY;
             document.addEventListener('mousedown', (e) => {
                 const p = document.getElementById('embyPlayer');
-                if (p.classList.contains('mini-mode') && e.target.closest('#embyPlayer') && !e.target.closest('.top-btn, .emby-back-btn, .video-js')) {
-                    isDragging = true;
-                    startX = e.clientX; startY = e.clientY;
-                    const rect = p.getBoundingClientRect();
-                    initialX = rect.left; initialY = rect.top;
-                    p.style.transition = 'none';
-                    e.preventDefault();
-                }
+                if (p.classList.contains('mini-mode') && e.target.closest('#embyPlayer') && !e.target.closest('.top-btn, .emby-back-btn, .video-js')) { isDragging = true; startX = e.clientX; startY = e.clientY; const rect = p.getBoundingClientRect(); initialX = rect.left; initialY = rect.top; p.style.transition = 'none'; e.preventDefault(); }
             });
-            document.addEventListener('mousemove', (e) => {
-                if (!isDragging) return;
-                const p = document.getElementById('embyPlayer');
-                p.style.left = (initialX + e.clientX - startX) + 'px';
-                p.style.top = (initialY + e.clientY - startY) + 'px';
-                p.style.right = 'auto';
-                p.style.bottom = 'auto';
-            });
-            document.addEventListener('mouseup', () => {
-                if (isDragging) {
-                    isDragging = false;
-                    document.getElementById('embyPlayer').style.transition = '';
-                }
-            });
+            document.addEventListener('mousemove', (e) => { if (!isDragging) return; const p = document.getElementById('embyPlayer'); p.style.left = (initialX + e.clientX - startX) + 'px'; p.style.top = (initialY + e.clientY - startY) + 'px'; p.style.right = 'auto'; p.style.bottom = 'auto'; });
+            document.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; document.getElementById('embyPlayer').style.transition = ''; } });
         })();
 
-        function reproducirDestacado() {
-            if (todosLosCanales.length > 0) abrirReproductor(todosLosCanales[0]);
-        }
+        function reproducirDestacado() { if (todosLosCanales.length > 0) abrirReproductor(todosLosCanales[0]); }
     </script>
 </body>
 </html>
