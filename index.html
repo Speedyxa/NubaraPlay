@@ -103,14 +103,6 @@
         .channel-transition .channel-logo { width: 120px; height: 120px; object-fit: contain; margin-bottom: 20px; animation: scaleIn 0.4s; border-radius: 12px; }
         .channel-transition .channel-name { color: #fff; font-size: 28px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; animation: fadeIn 0.4s; }
         .channel-transition .channel-category { color: var(--emby-green); font-size: 14px; margin-top: 10px; font-weight: 600; animation: fadeIn 0.5s; }
-        .shortcuts-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(10,10,10,0.95); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 30px 40px; z-index: 10005; display: none; backdrop-filter: blur(20px); min-width: 340px; box-shadow: 0 25px 60px rgba(0,0,0,0.8); }
-        .shortcuts-overlay.visible { display: block; animation: fadeIn 0.3s; }
-        .shortcuts-overlay h3 { color: #fff; margin-bottom: 20px; font-size: 18px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; }
-        .shortcuts-overlay h3 i { color: var(--emby-green); }
-        .shortcut-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .shortcut-row:last-child { border-bottom: none; }
-        .shortcut-key { background: rgba(255,255,255,0.1); color: #fff; padding: 5px 12px; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 12px; font-weight: 700; border: 1px solid rgba(255,255,255,0.2); }
-        .shortcut-desc { color: rgba(255,255,255,0.8); font-size: 14px; }
         .emby-loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; border: 5px solid rgba(255,255,255,0.1); border-top-color: var(--emby-green); border-radius: 50%; animation: spin 1s linear infinite; display: none; z-index: 10003; }
         .emby-loading.visible { display: block; }
         .toast { position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; z-index: 10007; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
@@ -146,7 +138,7 @@
     <div id="loadingScreen">
         <div class="logo-anim">NubaraPlay</div>
         <div class="spinner"></div>
-        <div style="color: var(--text-muted); font-size: 14px;">Verificando sesión...</div>
+        <div style="color: var(--text-muted); font-size: 14px;">Cargando...</div>
     </div>
     <nav class="navbar" id="navbar">
         <div class="navbar-left">
@@ -165,7 +157,7 @@
         </div>
     </nav>
     <div class="global-search">
-        <input type="text" id="globalSearch" placeholder="🔍 Buscar..." oninput="buscarGlobal(this.value)" onfocus="this.parentElement.style.zIndex=1001">
+        <input type="text" id="globalSearch" placeholder="🔍 Buscar..." oninput="buscarGlobal(this.value)">
     </div>
     <div class="search-results" id="searchResults"></div>
     <div id="heroCarousel"></div>
@@ -201,7 +193,6 @@
             <div class="emby-title" id="embyTitle">CANAL</div>
             <div class="emby-live-badge" id="embyBadge">EN VIVO</div>
             <div class="emby-top-right">
-                <button class="top-btn" onclick="toggleShortcuts()"><i class="fas fa-keyboard"></i></button>
                 <button class="top-btn" onclick="togglePiP()"><i class="fas fa-clone"></i></button>
                 <button class="top-btn" onclick="cerrarReproductor()"><i class="fas fa-times"></i></button>
             </div>
@@ -212,23 +203,28 @@
             <div class="channel-name" id="transitionName">CANAL</div>
             <div class="channel-category" id="transitionCategory">Categoría</div>
         </div>
-        <div class="shortcuts-overlay" id="shortcutsOverlay">
-            <h3><i class="fas fa-keyboard"></i> Atajos</h3>
-            <div class="shortcut-row"><span class="shortcut-desc">Play/Pause</span><span class="shortcut-key">Espacio</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Pantalla completa</span><span class="shortcut-key">F</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Silenciar</span><span class="shortcut-key">M</span></div>
-            <div class="shortcut-row"><span class="shortcut-desc">Cerrar</span><span class="shortcut-key">Esc</span></div>
-        </div>
         <div class="toast" id="toast"></div>
         <video id="embyVideo" class="video-js vjs-theme-emby" controls preload="auto" playsinline></video>
     </div>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-    <script src="nubara-core.js"></script>
     <script>
+        // 🔥 FIREBASE DIRECTO (sin nubara-core.js)
+        const firebaseConfig = {
+            apiKey: "AIzaSyAEw7jfxJxbF3r5YvftUD6yJwpyEMmg9tQ",
+            authDomain: "nubaraplay.firebaseapp.com",
+            projectId: "nubaraplay",
+            storageBucket: "nubaraplay.firebasestorage.app",
+            messagingSenderId: "873822057409",
+            appId: "1:873822057409:web:f854a974f457eedd0c7540"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
         let todosLosCanales = [], todasLasPeliculas = [], todasLasSeries = [], eventosHoy = [];
         let currentSlide = 0, slideInterval = null, player = null;
 
+        // ✅ VERIFICAR SESIÓN
         window.addEventListener('DOMContentLoaded', () => {
             const admin = localStorage.getItem('nubaraPlayAdmin');
             const user = localStorage.getItem('nubaraPlayUser');
@@ -244,9 +240,14 @@
         window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); });
         function cerrarSesion() { localStorage.removeItem('nubaraPlayUser'); window.location.href = 'login.html'; }
 
+        function getUserId() {
+            const user = localStorage.getItem('nubaraPlayUser');
+            if (!user) return 'anonimo';
+            const u = JSON.parse(user);
+            return u.codigo || u.nombre || 'anonimo';
+        }
+
         function cargarTodo() {
-            NubaraCore.init();
-            const db = NubaraCore.db;
             db.collection("canales").onSnapshot(s => { todosLosCanales = []; s.forEach(d => todosLosCanales.push({ id: d.id, ...d.data() })); renderizar(); });
             db.collection("peliculas").onSnapshot(s => { todasLasPeliculas = []; s.forEach(d => todasLasPeliculas.push({ id: d.id, ...d.data() })); renderizar(); });
             db.collection("series").onSnapshot(s => { todasLasSeries = []; s.forEach(d => todasLasSeries.push({ id: d.id, ...d.data() })); renderizar(); });
@@ -258,43 +259,74 @@
             });
         }
 
+        // ⏯️ CONTINUAR VIENDO
         async function cargarSeccionesEspeciales() {
+            const userId = getUserId();
             // Continuar viendo
-            const cv = await NubaraCore.obtenerContinuarViendo();
-            const cvRow = document.getElementById('continuarViendoRow');
-            const cvContainer = document.getElementById('rowContinuarViendo');
-            if (cv.length > 0) {
-                cvRow.style.display = 'block';
-                cvContainer.innerHTML = '';
-                cv.forEach(item => {
-                    const card = NubaraCore.crearCardContinuarViendo(item, () => {
-                        if (item.tipo === 'canal') { const c = todosLosCanales.find(x => x.id === item.contenidoId); if (c) abrirReproductor(c); }
-                        else if (item.tipo === 'serie') window.location.href = `ver-series.html?id=${item.contenidoId}`;
-                        else if (item.tipo === 'pelicula') window.location.href = `genero.html?id=${item.contenidoId}`;
+            try {
+                const cvSnap = await db.collection('progreso').doc(userId).collection('items').orderBy('fecha', 'desc').limit(20).get();
+                const cv = [];
+                cvSnap.forEach(doc => { const d = doc.data(); if (d.porcentaje < 95 && d.porcentaje > 5) cv.push({ id: doc.id, ...d }); });
+                const cvRow = document.getElementById('continuarViendoRow');
+                const cvContainer = document.getElementById('rowContinuarViendo');
+                if (cv.length > 0) {
+                    cvRow.style.display = 'block';
+                    cvContainer.innerHTML = '';
+                    cv.forEach(item => {
+                        const card = document.createElement('div');
+                        card.className = 'card';
+                        card.style.position = 'relative';
+                        card.innerHTML = `
+                            <div style="position:absolute;top:8px;left:8px;background:var(--accent);color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;z-index:5"><i class="fas fa-play-circle"></i> ${item.porcentaje}%</div>
+                            <div style="position:absolute;bottom:0;left:0;right:0;height:4px;background:rgba(0,0,0,0.5);z-index:5"><div style="width:${item.porcentaje}%;height:100%;background:var(--accent)"></div></div>
+                            <img src="${item.poster || 'https://via.placeholder.com/240x135/141414/fff?text=TV'}" onerror="this.src='https://via.placeholder.com/240x135/141414/fff?text=TV'">
+                            <div class="card-overlay"><div class="card-title">${item.nombre}</div><div class="card-info"><i class="fas fa-clock"></i> ${Math.floor(item.timestamp/60)}min vistos</div></div>
+                        `;
+                        card.onclick = () => {
+                            if (item.tipo === 'canal') { const c = todosLosCanales.find(x => x.id === item.contenidoId); if (c) abrirReproductor(c); }
+                            else if (item.tipo === 'serie') window.location.href = `ver-series.html?id=${item.contenidoId}`;
+                            else if (item.tipo === 'pelicula') window.location.href = `genero.html?id=${item.contenidoId}`;
+                        };
+                        cvContainer.appendChild(card);
                     });
-                    cvContainer.appendChild(card);
-                });
-            } else cvRow.style.display = 'none';
+                } else cvRow.style.display = 'none';
+            } catch (e) { console.error('Error cargar continuar viendo:', e); }
 
             // Mi Lista
-            const ml = await NubaraCore.obtenerMiLista();
-            const mlRow = document.getElementById('miListaRow');
-            const mlContainer = document.getElementById('rowMiLista');
-            if (ml.length > 0) {
-                mlRow.style.display = 'block';
-                mlContainer.innerHTML = '';
-                ml.forEach(item => {
-                    const card = NubaraCore.crearCardMiLista(item, () => {
-                        if (item.tipo === 'canal') { const c = todosLosCanales.find(x => x.id === item.contenidoId); if (c) abrirReproductor(c); }
-                        else if (item.tipo === 'serie') window.location.href = `ver-series.html?id=${item.contenidoId}`;
-                        else if (item.tipo === 'pelicula') window.location.href = `genero.html?id=${item.contenidoId}`;
-                    }, async (it) => {
-                        await NubaraCore.toggleMiLista(it.contenidoId, it.tipo, it.nombre);
-                        cargarSeccionesEspeciales();
+            try {
+                const mlSnap = await db.collection('miLista').doc(userId).collection('items').orderBy('fecha', 'desc').get();
+                const ml = [];
+                mlSnap.forEach(doc => ml.push({ id: doc.id, ...doc.data() }));
+                const mlRow = document.getElementById('miListaRow');
+                const mlContainer = document.getElementById('rowMiLista');
+                if (ml.length > 0) {
+                    mlRow.style.display = 'block';
+                    mlContainer.innerHTML = '';
+                    ml.forEach(item => {
+                        const card = document.createElement('div');
+                        card.className = (item.tipo === 'pelicula' || item.tipo === 'serie') ? 'card movie-card' : 'card';
+                        card.style.position = 'relative';
+                        card.innerHTML = `
+                            <button class="remove-btn" style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.8);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;z-index:10;font-size:12px" onclick="event.stopPropagation();quitarDeMiLista('${item.id}','${item.tipo}','${item.nombre.replace(/'/g,"\\'")}')"><i class="fas fa-times"></i></button>
+                            <img src="${item.poster || 'https://via.placeholder.com/180x270/141414/fff?text=?'}" onerror="this.src='https://via.placeholder.com/180x270/141414/fff?text=?'">
+                            <div class="card-overlay"><div class="card-title">${item.nombre}</div><div class="card-info"><i class="fas fa-${item.tipo==='pelicula'?'film':item.tipo==='serie'?'tv':'broadcast-tower'}"></i> ${item.tipo}</div></div>
+                        `;
+                        card.onclick = () => {
+                            if (item.tipo === 'canal') { const c = todosLosCanales.find(x => x.id === item.contenidoId); if (c) abrirReproductor(c); }
+                            else if (item.tipo === 'serie') window.location.href = `ver-series.html?id=${item.contenidoId}`;
+                            else if (item.tipo === 'pelicula') window.location.href = `genero.html?id=${item.contenidoId}`;
+                        };
+                        mlContainer.appendChild(card);
                     });
-                    mlContainer.appendChild(card);
-                });
-            } else mlRow.style.display = 'none';
+                } else mlRow.style.display = 'none';
+            } catch (e) { console.error('Error cargar mi lista:', e); }
+        }
+
+        async function quitarDeMiLista(contenidoId, tipo, nombre) {
+            const userId = getUserId();
+            await db.collection('miLista').doc(userId).collection('items').doc(contenidoId).delete();
+            showToast('💔 Eliminado de Mi Lista');
+            cargarSeccionesEspeciales();
         }
 
         function renderizarHero() {
@@ -490,10 +522,8 @@
                 reproducirDirecto(url);
             }
             const userData = JSON.parse(localStorage.getItem('nubaraPlayUser'));
-            if (NubaraCore.db && userData) {
-                NubaraCore.db.collection('reproducciones').add({ contenidoId: canal.id, contenidoNombre: canal.nombre, tipo: 'canal', userId: userData.codigo || userData.nombre || 'anonimo', fecha: new Date() }).catch(() => {});
-            }
-            if (canal.id && NubaraCore.db) { NubaraCore.db.collection("canales").doc(canal.id).update({ visitas: (canal.visitas||0)+1 }).catch(() => {}); }
+            if (userData) { db.collection('reproducciones').add({ contenidoId: canal.id, contenidoNombre: canal.nombre, tipo: 'canal', userId: userData.codigo || userData.nombre || 'anonimo', fecha: new Date() }).catch(() => {}); }
+            if (canal.id) { db.collection("canales").doc(canal.id).update({ visitas: (canal.visitas||0)+1 }).catch(() => {}); }
         }
 
         function abrirReproductorDesdeEvento(eventoId) {
@@ -521,7 +551,6 @@
             if (document.fullscreenElement) document.exitFullscreen();
         }
 
-        function toggleShortcuts() { const overlay = document.getElementById('shortcutsOverlay'); overlay.classList.toggle('visible'); if (overlay.classList.contains('visible')) setTimeout(() => overlay.classList.remove('visible'), 5000); }
         function togglePiP() { const video = document.getElementById('embyVideo'); if (document.pictureInPictureElement) document.exitPictureInPicture(); else if (document.pictureInPictureEnabled) video.requestPictureInPicture(); }
         function showToast(msg) { const toast = document.getElementById('toast'); toast.textContent = msg; toast.classList.add('visible'); setTimeout(() => toast.classList.remove('visible'), 2000); }
 
@@ -532,25 +561,30 @@
             if (e.key === 'm' || e.key === 'M') { if (player) { player.muted(!player.muted()); showToast(player.muted() ? '🔇 Mute' : '🔊 Unmute'); } }
         });
 
-        // Búsqueda global
+        // 🔍 BÚSQUEDA GLOBAL
         async function buscarGlobal(query) {
             const resultsDiv = document.getElementById('searchResults');
             if (!query || query.length < 2) { resultsDiv.classList.remove('visible'); return; }
-            const resultados = await NubaraCore.buscarGlobal(query);
+            const q = query.toLowerCase();
             let html = '';
-            if (resultados.canales.length > 0) {
-                html += '<h4>📺 Canales</h4>';
-                resultados.canales.slice(0, 3).forEach(c => { html += `<div class="search-item" onclick="abrirReproductor(todosLosCanales.find(x=>x.id==='${c.id}'));document.getElementById('searchResults').classList.remove('visible')">${c.nombre} <small style="color:var(--text-muted)">(${c.categoria||''})</small></div>`; });
-            }
-            if (resultados.series.length > 0) {
-                html += '<h4>🎬 Series</h4>';
-                resultados.series.slice(0, 3).forEach(s => { html += `<div class="search-item" onclick="window.location.href='ver-series.html?id=${s.id}'">${s.nombre} <small style="color:var(--text-muted)">(${s.anio||''})</small></div>`; });
-            }
-            if (resultados.peliculas.length > 0) {
-                html += '<h4>🎥 Películas</h4>';
-                resultados.peliculas.slice(0, 3).forEach(p => { html += `<div class="search-item" onclick="window.location.href='genero.html?id=${p.id}'">${p.titulo||p.nombre} <small style="color:var(--text-muted)">(${p.anio||''})</small></div>`; });
-            }
-            if (html === '') html = '<div class="search-empty">Sin resultados</div>';
+            try {
+                const canalesFiltrados = todosLosCanales.filter(c => (c.nombre||'').toLowerCase().includes(q) || (c.categoria||'').toLowerCase().includes(q)).slice(0, 3);
+                const seriesFiltradas = todasLasSeries.filter(s => (s.nombre||'').toLowerCase().includes(q) || (s.genero||'').toLowerCase().includes(q)).slice(0, 3);
+                const pelisFiltradas = todasLasPeliculas.filter(p => ((p.titulo||p.nombre||'').toLowerCase().includes(q)) || (p.genero||'').toLowerCase().includes(q)).slice(0, 3);
+                if (canalesFiltrados.length > 0) {
+                    html += '<h4>📺 Canales</h4>';
+                    canalesFiltrados.forEach(c => { html += `<div class="search-item" onclick="abrirReproductor(todosLosCanales.find(x=>x.id==='${c.id}'));document.getElementById('searchResults').classList.remove('visible')">${c.nombre} <small style="color:var(--text-muted)">(${c.categoria||''})</small></div>`; });
+                }
+                if (seriesFiltradas.length > 0) {
+                    html += '<h4>🎬 Series</h4>';
+                    seriesFiltradas.forEach(s => { html += `<div class="search-item" onclick="window.location.href='ver-series.html?id=${s.id}'">${s.nombre} <small style="color:var(--text-muted)">(${s.anio||''})</small></div>`; });
+                }
+                if (pelisFiltradas.length > 0) {
+                    html += '<h4>🎥 Películas</h4>';
+                    pelisFiltradas.forEach(p => { html += `<div class="search-item" onclick="window.location.href='genero.html?id=${p.id}'">${p.titulo||p.nombre} <small style="color:var(--text-muted)">(${p.anio||''})</small></div>`; });
+                }
+                if (html === '') html = '<div class="search-empty">Sin resultados</div>';
+            } catch (e) { html = '<div class="search-empty">Error en búsqueda</div>'; }
             resultsDiv.innerHTML = html;
             resultsDiv.classList.add('visible');
         }
